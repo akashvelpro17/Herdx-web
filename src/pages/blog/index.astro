@@ -123,9 +123,14 @@ const breadcrumbs = [
         ))}
       </div>
 
-      <p id="no-articles-msg" class="empty-msg" hidden>
-        No matching articles found. Try clearing your search term or switching back to All.
-      </p>
+      <p id="blog-results-status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <div id="no-articles-msg" class="empty-msg" hidden>
+        <p>No matching articles found. Try clearing your search term or switching back to All.</p>
+        <button type="button" id="reset-blog-filters" class="btn btn-ghost-dark btn--sm" style="margin-top: 12px;">
+          Reset Filters
+        </button>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -135,13 +140,15 @@ const breadcrumbs = [
     const grid = document.getElementById('articles-grid');
     const search = document.getElementById('blog-search-input');
     const emptyMsg = document.getElementById('no-articles-msg');
+    const statusEl = document.getElementById('blog-results-status');
+    const resetBtn = document.getElementById('reset-blog-filters');
     const buttons = [...document.querySelectorAll('.cf-btn')];
     if (!grid) return;
 
     const cards = [...grid.querySelectorAll('.article-card')];
     let currentCat = 'all';
 
-    const applyFilter = () => {
+    const applyFilter = (announce = true) => {
       const q = (search?.value || '').trim().toLowerCase();
       let shown = 0;
       cards.forEach((card) => {
@@ -154,6 +161,9 @@ const breadcrumbs = [
         if (visible) shown++;
       });
       if (emptyMsg) emptyMsg.hidden = shown > 0;
+      if (announce && statusEl) {
+        statusEl.textContent = `${shown} article${shown === 1 ? '' : 's'} shown.`;
+      }
     };
 
     buttons.forEach((btn) => {
@@ -164,7 +174,15 @@ const breadcrumbs = [
       });
     });
 
-    search?.addEventListener('input', applyFilter);
+    search?.addEventListener('input', () => applyFilter());
+
+    resetBtn?.addEventListener('click', () => {
+      currentCat = 'all';
+      if (search) search.value = '';
+      buttons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all'));
+      applyFilter();
+      search?.focus();
+    });
   })();
 </script>
 
@@ -247,6 +265,7 @@ const breadcrumbs = [
   }
 
   .cf-btn {
+    min-height: 40px;
     padding: 9px 16px;
     border-radius: var(--r-pill);
     border: 1px solid var(--line);
@@ -256,6 +275,11 @@ const breadcrumbs = [
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cf-btn:active {
+    transform: scale(0.96);
   }
 
   .cf-btn.is-active {
@@ -265,12 +289,13 @@ const breadcrumbs = [
   }
 
   .search-box input {
+    min-height: 40px;
     padding: 9px 16px;
     border-radius: var(--r-pill);
     border: 1.5px solid var(--line);
     background: var(--white);
     font-family: var(--font-sans);
-    font-size: 0.92rem;
+    font-size: 1rem;
     min-width: 220px;
   }
 

@@ -81,16 +81,26 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
 <style>
   .cookie-banner {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 16px;
+    bottom: 16px;
     z-index: 300;
-    max-width: 480px;
+    max-width: 400px;
     background: var(--white);
     border: 1px solid var(--line);
     border-top: 4px solid var(--teal-deep);
-    border-radius: var(--r);
-    padding: 18px 20px;
+    border-radius: 20px;
+    padding: 16px 18px;
     box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 600px) {
+    .cookie-banner {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: none;
+      padding: 14px 16px;
+    }
   }
 
   .cb-inner {

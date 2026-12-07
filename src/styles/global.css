@@ -81,6 +81,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
@@ -105,6 +106,12 @@ h4 {
   line-height: 1.12;
   letter-spacing: -0.012em;
   color: var(--teal-ink);
+  text-wrap: balance;
+}
+
+p,
+.lead {
+  text-wrap: pretty;
 }
 
 h1 {
@@ -345,6 +352,11 @@ summary:focus-visible {
 
 .arrow {
   transition: transform 0.2s ease;
+}
+
+.btn:active,
+.btn-pill-cta:active {
+  transform: scale(0.96);
 }
 
 .btn:hover .arrow {
@@ -592,6 +604,8 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
 }
 
 .photo-contain {
@@ -631,6 +645,10 @@ summary:focus-visible {
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
+}
+
+.data-table td {
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table th {

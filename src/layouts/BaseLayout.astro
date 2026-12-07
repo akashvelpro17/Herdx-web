@@ -156,6 +156,7 @@ const {
             if (mobileBtn && mobileDrawer && !mobileDrawer.hidden) {
               mobileBtn.setAttribute('aria-expanded', 'false');
               mobileDrawer.hidden = true;
+              document.body.style.overflow = '';
               mobileBtn.setAttribute('aria-label', 'Open navigation menu');
               mobileBtn.focus();
             }
@@ -166,16 +167,33 @@ const {
           if (!e.target.closest('.has-dropdown')) closeAllDropdowns();
         });
 
-        // Mobile drawer
+        // Mobile drawer with scroll lock and resize cleanup
         const mobileBtn = document.getElementById('mobile-menu-toggle');
         const mobileDrawer = document.getElementById('mobile-drawer');
         if (mobileBtn && mobileDrawer) {
+          const setDrawer = (open) => {
+            mobileBtn.setAttribute('aria-expanded', String(open));
+            mobileDrawer.hidden = !open;
+            document.body.style.overflow = open ? 'hidden' : '';
+            mobileBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          };
+
           mobileBtn.addEventListener('click', () => {
-            const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
-            mobileBtn.setAttribute('aria-expanded', String(!expanded));
-            mobileDrawer.hidden = expanded;
-            mobileBtn.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+            const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+            setDrawer(!isOpen);
           });
+
+          mobileDrawer.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setDrawer(false));
+          });
+
+          window.addEventListener(
+            'resize',
+            () => {
+              if (window.innerWidth > 960 && !mobileDrawer.hidden) setDrawer(false);
+            },
+            { passive: true }
+          );
         }
       })();
     </script>
