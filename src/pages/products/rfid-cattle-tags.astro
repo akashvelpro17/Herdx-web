@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { TAG_SPECS } from '../../data/products';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema, productSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: 'RFID Cattle Tags', href: '/products/rfid-cattle-tags/' },
+];
+
+const tagYellow = getAsset('/images/hardware/rfid-tags-yellow.webp');
+const tagPink = getAsset('/images/hardware/rfid-tags-pink.webp');
+const tagBlue = getAsset('/images/hardware/rfid-tags-blue.webp');
+const pairedSet = getAsset('/images/hardware/paired-uhf-lf-840-tags.webp');
+const applicator = getAsset('/images/hardware/tag-applicator.webp');
+const qrScan = getAsset('/images/hardware/adding-cattle-tags.webp');
+
+const tagFaqs = [
+  {
+    id: 'tag-battery',
+    question: 'Do HerdX® RFID cattle ear tags ever need batteries?',
+    directAnswer: 'No. HerdX® ear tags use passive Ultra-High-Frequency (UHF) technology and never require batteries or charging.',
+  },
+  {
+    id: 'tag-usda',
+    question: 'Does HerdX® offer tags compatible with USDA interstate EID requirements?',
+    directAnswer:
+      'Yes. HerdX® offers the UHF & LF 840 USDA Paired Tag Set combining an official USDA 840 LF button tag with a long-range HerdX® UHF ear tag.',
+    relatedLink: { label: 'Read USDA EID Mandate Guide', href: '/blog/usda-eid-mandate-for-interstate-cattle-movement/' },
+  },
+  {
+    id: 'tag-colors',
+    question: 'Can I customize tag colors, sizes, or ranch text?',
+    directAnswer:
+      'Yes. HerdX® offers Standard (4 1/8" × 3") and Compact (3 1/8" × 2 3/8") UHF tags in multiple colors, plus customizable back printing with your ranch name and details.',
+  },
+  {
+    id: 'tag-applicator',
+    question: 'What applicator do I need to put HerdX® tags in cattle ears?',
+    directAnswer:
+      'HerdX® tags work with a red or blue universal tag applicator, and spare darts/buttons are included with tags and sold separately on shop.herdx.com.',
+  },
+];
+---
+
+<BaseLayout
+  title="RFID Cattle Ear Tags — Passive UHF & USDA 840 Paired Tags | HerdX®"
+  description="Durable passive UHF RFID cattle ear tags and paired UHF + USDA 840 LF tag sets with QR barcodes, visual numbering, and up to 60 ft read range depending on reader setup."
+  canonicalPath="/products/rfid-cattle-tags/"
+  ogImage="/images/hardware/paired-uhf-lf-840-tags.webp"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    productSchema({
+      name: 'HerdX® Passive UHF RFID Cattle Ear Tags',
+      description:
+        'Battery-free passive UHF RFID cattle ear tags and paired UHF / USDA 840 LF tag sets for fast livestock counting, chute records, and Area Monitoring.',
+      url: '/products/rfid-cattle-tags/',
+      image: '/images/hardware/paired-uhf-lf-840-tags.webp',
+    }),
+    faqSchema(tagFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Ready to Tag and Track Your Herd?"
+  ctaDescription="Order RFID cattle ear tags on the official HerdX® Store or start a 14-day free trial of HerdView® to test QR and tag workflows."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="RFID Livestock Identification"
+    title="Every Animal. A Connected Identity."
+    description="Built to withstand mud, weather, and brush for the life of the animal. HerdX® passive UHF ear tags pair bold visual numbers and QR codes with long-range electronic identification—connecting straight to HerdView®."
+    breadcrumbs={breadcrumbs}
+    image="/images/hardware/paired-uhf-lf-840-tags.webp"
+    imageAlt={pairedSet.alt}
+    containImage={true}
+    primaryCta={{
+      label: 'Shop RFID Tags',
+      href: EXTERNAL_URLS.shopProducts.uhfTagsStandard,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <!-- Tag Formats & Colors -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">Available Tag Options</span>
+        <h2>Tag formats for calves, cows, stockers, and USDA interstate compliance.</h2>
+        <p class="lead">
+          Each tag carries a unique 15-digit electronic ID with extra-large printed last 4 digits and a scannable QR code on the front panel.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="tag-card">
+          <div class="tag-img">
+            <img src={tagYellow.src} alt={tagYellow.alt} width={tagYellow.width} height={tagYellow.height} loading="lazy" />
+          </div>
+          <div class="tag-body">
+            <h3>UHF Cattle Tags (4 1/8" × 3")</h3>
+            <p>Full-size passive UHF ear tag engineered for maximum visual readability in pastures, pens, and alleys. Listed at $4.75/tag on shop.herdx.com.</p>
+            <a href={EXTERNAL_URLS.shopProducts.uhfTagsStandard} target="_blank" rel="noopener noreferrer" class="btn btn-teal btn--sm">
+              Shop Standard Tags ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="tag-card">
+          <div class="tag-img">
+            <img src={tagPink.src} alt={tagPink.alt} width={tagPink.width} height={tagPink.height} loading="lazy" />
+          </div>
+          <div class="tag-body">
+            <h3>Compact UHF Tags (3 1/8" × 2 3/8")</h3>
+            <p>Smaller-profile UHF ear tag well suited for young calves and smaller ears, available in yellow, pink, blue, and custom color runs. Listed at $3.49/tag.</p>
+            <a href={EXTERNAL_URLS.shopProducts.uhfTagsCompact} target="_blank" rel="noopener noreferrer" class="btn btn-teal btn--sm">
+              Shop Compact Tags ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="tag-card">
+          <div class="tag-img">
+            <img src={pairedSet.src} alt={pairedSet.alt} width={pairedSet.width} height={pairedSet.height} loading="lazy" />
+          </div>
+          <div class="tag-body">
+            <h3>UHF &amp; USDA 840 LF Paired Set</h3>
+            <p>Pairs an official USDA 840 LF button ear tag for interstate compliance with a long-range HerdX® UHF tag for rapid herd counts and Area Monitoring. Listed at $5.75/set.</p>
+            <a href={EXTERNAL_URLS.shopProducts.pairedTags840} target="_blank" rel="noopener noreferrer" class="btn btn-teal btn--sm">
+              Shop Paired 840 Sets ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top: 28px;">
+        <div class="card-surface split-mini">
+          <img src={tagBlue.src} alt={tagBlue.alt} width={tagBlue.width} height={tagBlue.height} loading="lazy" />
+          <div>
+            <h3>Color-Code by Year, Pen, or Sire</h3>
+            <p>Choose from select ear tag colors to keep age classes, groups, and breeding lines easy to tell apart from across the pasture.</p>
+          </div>
+        </div>
+        <div class="card-surface split-mini">
+          <img src={applicator.src} alt={applicator.alt} width={applicator.width} height={applicator.height} loading="lazy" />
+          <div>
+            <h3>Universal Tag Applicator &amp; Spare Darts</h3>
+            <p>Compatible with standard red or blue universal taggers. Order a HerdX® Tag Applicator ($29.95) or spare darts ($0.30) on <a href={EXTERNAL_URLS.shopProducts.tagApplicator} target="_blank" rel="noopener noreferrer">shop.herdx.com ↗</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Identification Workflow -->
+  <section class="section section-cream">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow eyebrow--green">Under 10 Seconds Per Animal</span>
+        <h2>Connect tags to HerdView® on the chute or from the truck.</h2>
+        <ol class="tag-workflow">
+          <li><strong>Apply the tag:</strong> Snap the tamper-evident button and tag together using a universal applicator.</li>
+          <li><strong>Scan QR or UHF RFID:</strong> Open HerdView® and scan the front QR barcode with your smartphone camera, or read tags in bulk using a Handheld Reader, R6 Sled, or HSR® Smart Reader.</li>
+          <li><strong>Capture every event:</strong> Log treatments, weights, breeding, pasture transfers, and water-trough attendance against that animal’s permanent record.</li>
+        </ol>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+          <a href={EXTERNAL_URLS.shopProducts.uhfTagsStandard} target="_blank" rel="noopener noreferrer" class="btn btn-green">
+            Shop RFID Tags ↗
+          </a>
+          <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+            Start Free Trial
+          </a>
+        </div>
+      </div>
+
+      <div class="photo-contain">
+        <img src={qrScan.src} alt={qrScan.alt} width={qrScan.width} height={qrScan.height} loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Specifications -->
+  <section class="section section-white">
+    <div class="wrap">
+      <SpecTable
+        title="HerdX® RFID Cattle Tag Specifications"
+        specs={TAG_SPECS}
+        note="Read range varies based on reader model, antenna setup, terrain, and operating environment."
+      />
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Tag FAQs</span>
+      <h2 style="margin-bottom: 24px;">Frequently asked questions about HerdX® RFID tags.</h2>
+      <FaqAccordion items={tagFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 34px;
+  }
+
+  .tag-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tag-img {
+    background: var(--cream);
+    padding: 22px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tag-img img {
+    max-height: 200px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .tag-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .tag-body h3 {
+    margin-bottom: 10px;
+  }
+
+  .tag-body p {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+
+  .split-mini {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .split-mini img {
+    width: 110px;
+    height: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .tag-workflow {
+    margin-top: 20px;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .split-mini {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+:root {
+  /* Verified HerdX Brand & Editorial Palette (Strictly Preserved) */
+  --teal-brand: #00b8b0;
+  --teal: #39b5ad;
+  --teal-bright: #46c6bd;
+  --teal-deep: #146e67;
+  --teal-ink: #0f4f4a;
+  --panel-teal: #4db3ac;
+
+  --green: #6a9759;
+  --green-deep: #44754f;
+  --panel-green: #7d9d6c;
+
+  --amber: #f4aa42;
+  --amber-brand: #fbad18;
+  --amber-bright: #ffbe5c;
+  --amber-deep: #8f5700;
+
+  --terra: #e75d3b;
+  --terra-brand: #f15b25;
+  --terra-deep: #b93b1f;
+
+  --white: #ffffff;
+  --cream: #f8f6f1;
+  --cream-2: #efece5;
+  --sand: #c3b9a9;
+  --line: #dedad1;
+  --black: #131313;
+  --charcoal: #191917;
+  --text: #222b2a;
+  --text-soft: #4e5a58;
+
+  /* Derived SaaS Surface Tints (strictly from HerdX palette) */
+  --tint-teal: rgba(0, 184, 176, 0.08);
+  --tint-green: rgba(106, 151, 89, 0.09);
+  --tint-amber: rgba(251, 173, 24, 0.12);
+  --tint-terra: rgba(231, 93, 59, 0.09);
+
+  /* Typography (Strictly Preserved) */
+  --font-display: 'Zilla Slab', 'Clarendon', Georgia, serif;
+  --font-clarendon: 'Clarendon', 'Zilla Slab', Georgia, serif;
+  --font-sans: 'DM Sans', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radii */
+  --maxw: 1240px;
+  --r-sm: 10px;
+  --r: 18px;
+  --r-lg: 26px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 6px 18px -6px rgba(15, 79, 74, 0.1);
+  --shadow-md: 0 20px 46px -22px rgba(15, 79, 74, 0.18);
+  --shadow-lg: 0 32px 64px -26px rgba(15, 79, 74, 0.26);
+
+  /* Spacing rhythm */
+  --section-py: clamp(4.2rem, 6.5vw, 6.2rem);
+  --header-h: 96px;
+}

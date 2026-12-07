@@ -1,0 +1,480 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../data/site';
+import type { SolutionOperation } from '../data/solutions';
+import { getAsset } from '../utils/assets';
+import { breadcrumbSchema, faqSchema } from '../utils/seo';
+
+interface Props {
+  solution: SolutionOperation;
+  seoTitle: string;
+  seoDescription: string;
+  secondaryImage: string;
+  secondaryAlt: string;
+  verificationNotice?: string;
+}
+
+const {
+  solution,
+  seoTitle,
+  seoDescription,
+  secondaryImage,
+  secondaryAlt,
+  verificationNotice,
+} = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Solutions', href: '/solutions/' },
+  { name: solution.shortTitle, href: solution.href },
+];
+
+const sideImg = getAsset(secondaryImage, secondaryAlt);
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  canonicalPath={solution.href}
+  ogImage={solution.image}
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(solution.faqs.map((f) => ({ question: f.question, answer: f.answer }))),
+  ]}
+  ctaHeading={`See HerdX® on Your ${solution.shortTitle} Operation`}
+  ctaDescription={`Start a 14-day free trial of HerdView® or schedule a live demo to walk through ${solution.shortTitle.toLowerCase()} workflows with our team.`}
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow={solution.eyebrow}
+    title={solution.heroHeadline}
+    description={solution.heroSummary}
+    breadcrumbs={breadcrumbs}
+    image={solution.image}
+    imageAlt={solution.imageAlt}
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <!-- Overlapping SaaS Highlights Bar (Cattlytics interior page pattern) -->
+  <div class="sol-strip-wrap">
+    <div class="wrap">
+      <div class="sol-highlight-bar">
+        <div class="shb-item">
+          <span class="shb-k">Software Platform</span>
+          <span class="shb-v">iOS · Android · Web (Offline Sync)</span>
+        </div>
+        <div class="shb-item">
+          <span class="shb-k">UHF Tag Compatibility</span>
+          <span class="shb-v">Passive UHF + USDA 840 Paired</span>
+        </div>
+        <div class="shb-item">
+          <span class="shb-k">Evaluation Access</span>
+          <span class="shb-v">14-Day Free Trial · No Card Required</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {verificationNotice && (
+    <div class="wrap" style="margin-top: 20px;">
+      <div class="review-notice">
+        <strong>Editorial Scope Note:</strong> {verificationNotice}
+      </div>
+    </div>
+  )}
+
+  <!-- Operational Pain Points Split Bento -->
+  <section class="section">
+    <div class="wrap split-grid">
+      <div>
+        <span class="pill-badge pill-badge--terra">Operational Context</span>
+        <h2>Where record gaps cost {solution.shortTitle.toLowerCase()} teams time and margin.</h2>
+        <ul class="check-grid sol-pain-grid">
+          {solution.painPoints.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sol-bento-media">
+        <div class="photo-contain sol-side-frame">
+          <img
+            src={sideImg.src}
+            alt={secondaryAlt}
+            width={sideImg.width}
+            height={sideImg.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="sol-media-chip">
+          <span class="hsc-tag">{solution.shortTitle} Ready</span>
+          <span>Connected Chute, Pasture &amp; Web Records</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2x2 Hairline Capabilities Matrix (Cattlytics Enterprise/Solutions grid pattern) -->
+  <section class="section section-white" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-intro-center">
+        <span class="pill-badge">Verified Platform Capabilities</span>
+        <h2>Built for every workflow in <span class="hl-underline">{solution.title.toLowerCase()}.</span></h2>
+      </div>
+
+      <div class="cap-matrix">
+        {solution.capabilities.map((cap, idx) => (
+          <div class="cap-cell">
+            <span class="cap-cell-num">0{idx + 1}</span>
+            <h3>{cap.title}</h3>
+            <p>{cap.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Operational Workflow -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-intro-center">
+        <span class="pill-badge pill-badge--green">Operational Workflow</span>
+        <h2>Four steps from arrival to closeout.</h2>
+      </div>
+
+      <div class="grid-4">
+        {solution.workflowSteps.map((w) => (
+          <div class="wf-card">
+            <span class="wf-num">{w.step}</span>
+            <h3>{w.title}</h3>
+            <p>{w.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Hardware & Software Dark Bento -->
+  <section class="section-dark-pad">
+    <div class="wrap">
+      <div class="rec-island">
+        <div class="rec-island-head">
+          <span class="pill-badge pill-badge--dark">Hardware &amp; Software Pairing</span>
+          <h2>Build the exact {solution.shortTitle.toLowerCase()} kit your crew needs.</h2>
+        </div>
+
+        <div class="grid-3">
+          {solution.recommendedProducts.map((rec) => (
+            <div class="rec-dark-card">
+              <h3>{rec.name}</h3>
+              <p>{rec.reason}</p>
+              <a href={rec.href} class="rec-dark-link">Explore product →</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution FAQs -->
+  <section class="section">
+    <div class="wrap" style="max-width: 880px;">
+      <div class="section-intro-center">
+        <span class="pill-badge">{solution.shortTitle} FAQs</span>
+        <h2>Common questions from {solution.shortTitle.toLowerCase()} producers.</h2>
+      </div>
+      <FaqAccordion
+        items={solution.faqs.map((f, idx) => ({
+          id: `${solution.slug}-faq-${idx}`,
+          question: f.question,
+          directAnswer: f.answer,
+        }))}
+        openFirst={true}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sol-strip-wrap {
+    margin-top: -28px;
+    position: relative;
+    z-index: 4;
+  }
+
+  .sol-highlight-bar {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 28px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .shb-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid var(--line);
+    padding-right: 16px;
+  }
+
+  .shb-item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .shb-k {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+
+  .shb-v {
+    font-weight: 700;
+    color: var(--teal-ink);
+    font-size: 0.98rem;
+  }
+
+  .review-notice {
+    background: #fff7e6;
+    border: 1px solid #e3c27a;
+    border-radius: var(--r);
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    color: #5b3b00;
+  }
+
+  .section-intro-center {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 40px;
+  }
+
+  .sol-pain-grid {
+    margin-top: 22px;
+    grid-template-columns: 1fr;
+  }
+
+  .sol-bento-media {
+    position: relative;
+  }
+
+  .sol-side-frame {
+    border-radius: 24px;
+  }
+
+  .sol-media-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--teal-ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hsc-tag {
+    padding: 3px 10px;
+    border-radius: var(--r-pill);
+    background: var(--tint-green);
+    color: var(--green-deep);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+  .cap-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .cap-cell {
+    padding: 34px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .cap-cell:nth-child(even) {
+    border-right: none;
+  }
+
+  .cap-cell:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .cap-cell-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--tint-teal);
+    color: var(--teal-deep);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .cap-cell h3 {
+    margin-bottom: 10px;
+    font-size: 1.32rem;
+  }
+
+  .cap-cell p {
+    color: var(--text-soft);
+    line-height: 1.62;
+  }
+
+  .wf-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .wf-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--amber-brand);
+    color: var(--black);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .wf-card h3 {
+    font-size: 1.18rem;
+    margin-bottom: 8px;
+  }
+
+  .wf-card p {
+    font-size: 0.94rem;
+    color: var(--text-soft);
+  }
+
+  .section-dark-pad {
+    padding: clamp(2rem, 4vw, 3.5rem) 0;
+  }
+
+  .rec-island {
+    background: var(--charcoal);
+    color: var(--white);
+    border-radius: 32px;
+    padding: clamp(2.6rem, 5vw, 4.2rem) clamp(1.5rem, 4vw, 3.5rem);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .rec-island-head {
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  .rec-island-head h2 {
+    color: var(--white);
+    margin-bottom: 0;
+  }
+
+  .rec-dark-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .rec-dark-card:hover {
+    border-color: var(--teal-brand);
+    transform: translateY(-2px);
+  }
+
+  .rec-dark-card h3 {
+    color: var(--white);
+    margin-bottom: 10px;
+    font-size: 1.24rem;
+  }
+
+  .rec-dark-card p {
+    color: #c8d2cf;
+    font-size: 0.94rem;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+
+  .rec-dark-link {
+    color: var(--amber-bright);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+
+  .rec-dark-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 860px) {
+    .sol-highlight-bar {
+      grid-template-columns: 1fr;
+    }
+
+    .shb-item {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+      padding-right: 0;
+      padding-bottom: 12px;
+    }
+
+    .shb-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cap-matrix {
+      grid-template-columns: 1fr;
+    }
+
+    .cap-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--line) !important;
+    }
+
+    .cap-cell:last-child {
+      border-bottom: none !important;
+    }
+  }
+</style>

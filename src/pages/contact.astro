@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { EXTERNAL_URLS, SITE } from '../data/site';
+import { breadcrumbSchema } from '../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact Us', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="Contact HerdX® — Sales, Product Inquiries & Customer Support"
+  description="Contact HerdX® in Dallas, TX for cattle management software questions, RFID tag and reader quotes, technical support, or live demonstration scheduling."
+  canonicalPath="/contact/"
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+  showGlobalCta={false}
+>
+  <PageHero
+    eyebrow="Contact HerdX®"
+    title="Let’s Talk About Your Operation."
+    description="Reach the right team quickly—whether you are comparing software plans, ordering UHF tags and readers, booking a live demo, or calling for technical assistance."
+    breadcrumbs={breadcrumbs}
+    image="/images/ranch/barn-smartphone.webp"
+    imageAlt="Producer checking cattle RFID ear tag records on a smartphone in a barn"
+  />
+
+  <section class="section section-sand">
+    <div class="wrap contact-grid">
+      <div class="contact-pathways">
+        <span class="eyebrow">Direct Pathways</span>
+        <h2>Connect directly by phone, email, or online scheduling.</h2>
+
+        <div class="path-cards">
+          <div class="card-surface path-item">
+            <h3>Sales &amp; Product Inquiries</h3>
+            <p>
+              Questions on HerdView® software, herd size setup, or reader quotes:<br />
+              <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a> ·{' '}
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </p>
+          </div>
+
+          <div class="card-surface path-item">
+            <h3>Schedule a Live Demo</h3>
+            <p>Pick a calendar slot directly for a guided HerdView® &amp; RFID walkthrough.</p>
+            <a href="/schedule-demo/" class="btn btn-teal btn--sm">Schedule Live Demo →</a>
+          </div>
+
+          <div class="card-surface path-item">
+            <h3>Start 14-Day Free Trial</h3>
+            <p>Register your HerdView® organization online with no payment required during the trial.</p>
+            <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer" class="btn btn-green btn--sm">
+              Start Free Trial ↗
+            </a>
+          </div>
+
+          <div class="card-surface path-item">
+            <h3>Technical Support &amp; Store Orders</h3>
+            <p>
+              Setup guides, onboarding help, and shop.herdx.com hardware orders:<br />
+              Store Phone: <a href={SITE.storePhoneHref}><strong>{SITE.storePhone}</strong></a> ·{' '}
+              <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;">
+              <a href="/support/" style="font-weight: 600;">Support Center →</a>
+              <a href={EXTERNAL_URLS.shop} target="_blank" rel="noopener noreferrer" style="font-weight: 600;">
+                HerdX® Store ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="card-surface path-item">
+            <h3>Dallas Headquarters</h3>
+            <p>
+              {SITE.legalName}<br />
+              <a href={SITE.address.mapsUrl} target="_blank" rel="noopener noreferrer">{SITE.address.full} ↗</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .path-cards {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .path-item {
+    padding: 20px 22px;
+  }
+
+  .path-item h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+
+  .path-item p {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .path-item p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 960px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,285 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { articleSchema, breadcrumbSchema } from '../utils/seo';
+import { getAsset } from '../utils/assets';
+
+interface RelatedPost {
+  title: string;
+  description: string;
+  href: string;
+  category: 'Blog' | 'News';
+  publishDate: string;
+  author: string;
+  heroImage: string;
+  heroAlt: string;
+  readingMinutes: number;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  section: 'blog' | 'news';
+  category: 'Blog' | 'News';
+  publishDate: string;
+  updatedDate: string;
+  author: string;
+  heroImage: string;
+  heroAlt: string;
+  readingMinutes: number;
+  tags: string[];
+  relatedPosts: RelatedPost[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  section,
+  category,
+  publishDate,
+  updatedDate,
+  author,
+  heroImage,
+  heroAlt,
+  readingMinutes,
+  tags,
+  relatedPosts,
+} = Astro.props;
+
+const img = getAsset(heroImage, heroAlt);
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog & News', href: '/blog/' },
+  { name: title, href: canonicalPath },
+];
+
+const formattedDate = new Date(`${publishDate}T00:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout
+  title={`${title} | HerdX®`}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogImage={heroImage}
+  ogType="article"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    articleSchema({
+      headline: title,
+      description,
+      url: canonicalPath,
+      image: heroImage,
+      datePublished: publishDate,
+      dateModified: updatedDate,
+      authorName: author,
+      section: category,
+    }),
+  ]}
+  ctaHeading="Put Better Cattle Records to Work"
+  ctaDescription="Explore how HerdView® software, RFID cattle tags, and Smart Readers fit into your daily cattle operations."
+>
+  <article class="article-shell">
+    <header class="article-head">
+      <div class="wrap article-head-inner">
+        <Breadcrumbs items={breadcrumbs} variant="light" />
+        <div class="article-meta-top">
+          <span class="tag-pill">{category}</span>
+          <time datetime={publishDate}>{formattedDate}</time>
+          <span>· {readingMinutes} min read</span>
+          <span>· By {author}</span>
+        </div>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+      </div>
+    </header>
+
+    <div class="wrap article-hero-img">
+      <img
+        src={img.src}
+        alt={heroAlt || img.alt}
+        width={img.width}
+        height={img.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <div class="wrap article-body-grid">
+      <div class="prose article-content">
+        <slot />
+
+        {tags.length > 0 && (
+          <div class="article-tags">
+            <span class="eyebrow">Topics</span>
+            <div class="tag-list">
+              {tags.map((t) => (
+                <span class="tag-pill">{t}</span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <aside class="article-sidebar" aria-label="Related HerdX tools">
+        <div class="side-box">
+          <span class="eyebrow">HerdX® Ecosystem</span>
+          <h3>Connect Every Record</h3>
+          <p>
+            Manage individual cattle inventory, health treatments, breeding logs, and Area Monitoring alerts in one platform.
+          </p>
+          <ul class="side-links">
+            <li><a href="/products/cattle-management-software/">HerdView® Software →</a></li>
+            <li><a href="/products/rfid-cattle-tags/">RFID Cattle Tags →</a></li>
+            <li><a href="/products/smart-reader/">Smart Reader (HSR®) →</a></li>
+            <li><a href="/solutions/">Operation Solutions →</a></li>
+          </ul>
+          <div class="side-ctas">
+            <a href="/free-trial/" class="btn btn-green btn--sm">14-Day Free Trial</a>
+            <a href="/schedule-demo/" class="btn btn-ghost-dark btn--sm">Schedule Live Demo</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {relatedPosts.length > 0 && (
+      <section class="section section-sand">
+        <div class="wrap">
+          <span class="eyebrow">Keep Reading</span>
+          <h2 style="margin-bottom: 26px;">More Insights &amp; HerdX® News</h2>
+          <div class="grid-3">
+            {relatedPosts.map((post) => (
+              <ArticleCard {...post} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .article-head {
+    background: linear-gradient(180deg, #f3faf9 0%, var(--cream-2) 100%);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 32px 32px;
+    padding: calc(var(--header-h) + 2.2rem) 0 46px;
+  }
+
+  .article-head-inner {
+    max-width: 920px;
+  }
+
+  .article-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 14px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+
+  .article-head h1 {
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    margin-bottom: 14px;
+  }
+
+  .article-hero-img {
+    margin-top: 28px;
+    max-width: 920px;
+  }
+
+  .article-hero-img img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+
+  .article-body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 48px;
+    padding-top: 40px;
+    padding-bottom: 64px;
+    align-items: start;
+  }
+
+  .article-tags {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .article-sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  .side-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal-deep);
+    border-radius: var(--r);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .side-box h3 {
+    margin-bottom: 10px;
+  }
+
+  .side-box p {
+    font-size: 0.94rem;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+  }
+
+  .side-links {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .side-links a {
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--teal-deep);
+  }
+
+  .side-links a:hover {
+    text-decoration: underline;
+  }
+
+  .side-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .article-body-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .article-sidebar {
+      position: static;
+    }
+  }
+</style>

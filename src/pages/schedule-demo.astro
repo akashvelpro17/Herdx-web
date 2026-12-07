@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { EXTERNAL_URLS, SITE } from '../data/site';
+import { getAsset } from '../utils/assets';
+import { breadcrumbSchema } from '../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Schedule Live Demo', href: '/schedule-demo/' },
+];
+
+const demoImg = getAsset('/images/app/herdview-ecosystem.webp');
+---
+
+<BaseLayout
+  title="Schedule Live Demo — HerdX® Cattle Management & RFID Technology"
+  description="Schedule a personalized live demonstration of HerdView® cattle management software, RFID ear tags, Smart Readers, and Area Monitoring with the HerdX® team."
+  canonicalPath="/schedule-demo/"
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+  showGlobalCta={false}
+>
+  <PageHero
+    eyebrow="Personalized Product Walkthrough"
+    title="See HerdX® in Action."
+    description="Explore how HerdView® software, UHF RFID ear tags, and HerdX® readers fit your cattle operation in a live session tailored to your herd size and workflow."
+    breadcrumbs={breadcrumbs}
+    image="/images/app/herdview-ecosystem.webp"
+    imageAlt={demoImg.alt}
+    containImage={true}
+    primaryCta={{
+      label: 'Book Time on Calendly',
+      href: EXTERNAL_URLS.demoBooking,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Start Free Trial Instead',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+  />
+
+  <section class="section section-sand">
+    <div class="wrap demo-grid">
+      <div>
+        <span class="eyebrow">What We Cover</span>
+        <h2>Walk through what matters on your ranch or feedlot.</h2>
+        <p class="lead" style="margin-bottom: 24px;">
+          Pick a time using the HerdX® scheduling calendar, and our cattle technology team will tailor the demonstration to your operation type—no pressure and no jargon.
+        </p>
+
+        <ul class="demo-checklist">
+          <li>
+            <strong>Cattle management software overview:</strong> Live walkthrough of inventory, health and treatment logging, breeding/calving or pen closeouts on phone, tablet, and web.
+          </li>
+          <li>
+            <strong>Your operational workflows:</strong> How HerdView® handles chute day, offline pasture counts, source comparison, and multi-site transfers.
+          </li>
+          <li>
+            <strong>RFID tags and readers:</strong> Selecting between passive UHF tags, paired USDA 840 sets, Handheld / Sled readers, and solar-powered HSR® Area Monitoring.
+          </li>
+          <li>
+            <strong>Questions &amp; next steps:</strong> Direct answers on installation, crew training, existing record imports, and store purchasing.
+          </li>
+        </ul>
+
+        <div class="demo-alt-box">
+          <h3>Prefer to explore on your own or reach us by phone?</h3>
+          <p>
+            Start a <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer">14-day free trial ↗</a>{' '}
+            with no payment required, call us directly at <a href={SITE.phoneHref}>{SITE.phone}</a>, or{' '}
+            <a href="/contact/">send a message on our Contact page</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="calendly-card">
+        <div class="cal-head">
+          <span class="eyebrow" style="margin-bottom: 6px;">Live Booking Calendar</span>
+          <h3>Choose a Date &amp; Time</h3>
+          <p>
+            Powered by HerdX’s verified Calendly booking schedule. If the embedded scheduler does not display in your browser,{' '}
+            <a href={EXTERNAL_URLS.demoBooking} target="_blank" rel="noopener noreferrer">
+              open the booking calendar directly ↗
+            </a>.
+          </p>
+        </div>
+
+        <div
+          class="calendly-inline-widget"
+          data-url={`${EXTERNAL_URLS.demoBooking}?hide_gdpr_banner=1`}
+          style="min-width: 280px; height: 680px;"
+        >
+          <noscript>
+            <div style="padding: 24px;">
+              <a href={EXTERNAL_URLS.demoBooking} target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                Open HerdX® Demo Calendar on Calendly ↗
+              </a>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+<style>
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 4vw, 3.6rem);
+    align-items: start;
+  }
+
+  .demo-checklist {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .demo-alt-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green-deep);
+    border-radius: var(--r);
+    padding: 22px 24px;
+  }
+
+  .demo-alt-box h3 {
+    font-size: 1.18rem;
+    margin-bottom: 8px;
+  }
+
+  .demo-alt-box p {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+
+  .calendly-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .cal-head {
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--cream);
+  }
+
+  .cal-head h3 {
+    margin-bottom: 6px;
+  }
+
+  .cal-head p {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 960px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

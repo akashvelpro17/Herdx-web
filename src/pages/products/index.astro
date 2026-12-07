@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import EcosystemDiagram from '../../components/EcosystemDiagram.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { PRODUCTS_CATALOG } from '../../data/products';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+];
+
+const softwareProducts = PRODUCTS_CATALOG.filter((p) => p.category === 'Software & Analytics');
+const hardwareProducts = PRODUCTS_CATALOG.filter((p) => p.category === 'RFID Hardware');
+const connectedSolutions = PRODUCTS_CATALOG.filter((p) => p.category === 'Connected Solutions');
+
+const productFaqs = [
+  {
+    id: 'prod-bundle',
+    question: 'Do I have to buy all HerdX® hardware at once?',
+    directAnswer:
+      'No. You can start with HerdView® software and passive UHF ear tags scanned via smartphone camera, then add Handheld Readers, R6 Sled Readers, or Smart Readers anytime.',
+  },
+  {
+    id: 'prod-store',
+    question: 'Where do I purchase HerdX® RFID tags, readers, and accessories?',
+    directAnswer:
+      'All HerdX® hardware, ear tags, applicators, solar panels, cables, and mounts are ordered through the official external HerdX® Store at shop.herdx.com.',
+    relatedLink: { label: 'Open HerdX® Store', href: EXTERNAL_URLS.shop },
+  },
+  {
+    id: 'prod-compatibility',
+    question: 'Do HerdView® software and readers work across iOS, Android, and desktop web?',
+    directAnswer:
+      'Yes. HerdView® runs on iPhone/iPad (iOS), Android devices, and desktop web browsers, and pairs with both the Android HHR™ and the BYOD R6 Sled Reader.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cattle Management Software & RFID Livestock Hardware | HerdX® Products"
+  description="Explore the connected HerdX® product ecosystem: HerdView® cattle management software, HerdView® Insights, passive UHF RFID ear tags, Smart Reader (HSR®), Handheld & Sled readers, and Area Monitoring."
+  canonicalPath="/products/"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(productFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Need Help Selecting the Right HerdX® Hardware?"
+  ctaDescription="Start a 14-day free trial of HerdView® or schedule a live demo to discuss tag types, reader placement, and herd workflows."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="Connected Product Ecosystem"
+    title="One Connected System. Built Around Your Herd."
+    description="HerdX® combines cloud cattle management software, passive UHF RFID ear tags, rugged portable and solar-powered readers, and automated Area Monitoring—all engineered to share the same animal record."
+    breadcrumbs={breadcrumbs}
+    image="/images/app/herdview-ecosystem.webp"
+    imageAlt="HerdView connected livestock technology ecosystem diagram"
+    containImage={true}
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Shop Hardware ↗',
+      href: EXTERNAL_URLS.shop,
+      external: true,
+    }}
+  />
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">How the Pieces Connect</span>
+        <h2>From ear tag to actionable herd insights.</h2>
+      </div>
+      <EcosystemDiagram />
+    </div>
+  </section>
+
+  <!-- Software & Analytics -->
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--green">Software &amp; Analytics</span>
+        <h2>HerdView® Software &amp; Insights</h2>
+        <p class="lead">
+          Manage inventory, chute treatments, breeding, feed batches, and closeout performance across iOS, Android, and desktop web.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {softwareProducts.map((p) => {
+          const img = getAsset(p.image, p.imageAlt);
+          return (
+            <article class="prod-card">
+              <div class="prod-img">
+                <img src={img.src} alt={p.imageAlt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+              </div>
+              <div class="prod-body">
+                <h3>{p.name}</h3>
+                <p class="prod-tagline">{p.tagline}</p>
+                <p class="prod-desc">{p.description}</p>
+                <ul class="prod-list">
+                  {p.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+                {p.priceNote && <p class="prod-note">{p.priceNote}</p>}
+                <div class="prod-actions">
+                  <a href={p.href} class="btn btn-teal">Learn More →</a>
+                  {p.shopUrl && (
+                    <a href={p.shopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+                      {p.shopLabel || 'Shop Now ↗'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--terra">RFID Hardware</span>
+        <h2>Tags &amp; Readers Built for Weather, Mud, and Chute Day</h2>
+        <p class="lead">
+          Every HerdX® hardware device connects directly to HerdView®. Purchase tags, readers, mounts, and accessories on our official external store.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {hardwareProducts.map((p) => {
+          const img = getAsset(p.image, p.imageAlt);
+          return (
+            <article class="prod-card">
+              <div class="prod-img">
+                <img src={img.src} alt={p.imageAlt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+              </div>
+              <div class="prod-body">
+                <h3>{p.name}</h3>
+                <p class="prod-tagline">{p.tagline}</p>
+                <p class="prod-desc">{p.description}</p>
+                <ul class="prod-list">
+                  {p.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+                {p.priceNote && <p class="prod-note">{p.priceNote}</p>}
+                <div class="prod-actions">
+                  <a href={p.href} class="btn btn-teal btn--sm">Learn More →</a>
+                  {p.shopUrl && (
+                    <a href={p.shopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark btn--sm">
+                      {p.shopLabel || 'Shop Now ↗'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Connected Solutions -->
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">Connected Monitoring</span>
+        <h2>24/7 Intelligent Area Monitoring</h2>
+      </div>
+
+      {connectedSolutions.map((p) => {
+        const img = getAsset(p.image, p.imageAlt);
+        return (
+          <article class="split-grid prod-feature-wide">
+            <div class="media-frame">
+              <img src={img.src} alt={p.imageAlt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+            </div>
+            <div>
+              <h3>{p.name}</h3>
+              <p class="prod-tagline">{p.tagline}</p>
+              <p class="prod-desc">{p.description}</p>
+              <ul class="prod-list">
+                {p.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+              <div class="prod-actions">
+                <a href={p.href} class="btn btn-teal">Explore Area Monitoring →</a>
+                {p.shopUrl && (
+                  <a href={p.shopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+                    {p.shopLabel}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Product Selection Guide -->
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">Selection Guide</span>
+        <h2>Which HerdX® setup fits your operation best?</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Operation Goal</th>
+              <th scope="col">Recommended Setup</th>
+              <th scope="col">Primary Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Digital herd records without fixed hardware</td>
+              <td>HerdView® Software + UHF Tags (phone QR scan)</td>
+              <td>Low entry cost, offline pasture records, breeding &amp; treatments</td>
+            </tr>
+            <tr>
+              <td>Fast headcounts &amp; pen sorting from cab or alley</td>
+              <td>HerdView® + UHF Tags + Android HHR™ or R6 Sled Reader</td>
+              <td>30+ ft UHF scan distance, instant animal lookup &amp; transfers</td>
+            </tr>
+            <tr>
+              <td>24/7 water/feed attendance alerts &amp; automated chute gates</td>
+              <td>HerdView® + UHF Tags + Solar HSR® Smart Reader + Insights</td>
+              <td>Absence/detection alerts before visual signs, zero trench wiring</td>
+            </tr>
+            <tr>
+              <td>Interstate cattle movement compliance + fast UHF counts</td>
+              <td>HerdView® + Paired UHF &amp; USDA 840 LF Tag Set</td>
+              <td>Combines official 840 LF ID with long-range UHF herd counting</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Product FAQs</span>
+      <h2 style="margin-bottom: 24px;">Common questions across software and hardware.</h2>
+      <FaqAccordion items={productFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 34px;
+  }
+
+  .prod-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .prod-img {
+    background: var(--cream);
+    padding: 24px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prod-img img {
+    max-height: 210px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .prod-body {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .prod-body h3 {
+    margin-bottom: 8px;
+  }
+
+  .prod-tagline {
+    font-weight: 600;
+    color: var(--teal-ink);
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+  }
+
+  .prod-desc {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    margin-bottom: 14px;
+  }
+
+  .prod-list {
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  .prod-list li {
+    margin-bottom: 6px;
+  }
+
+  .prod-note {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--cream-2);
+  }
+
+  .prod-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .prod-feature-wide {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(22px, 3.5vw, 36px);
+  }
+</style>

@@ -1,0 +1,183 @@
+---
+import { getAsset } from '../utils/assets';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  category: 'Blog' | 'News';
+  publishDate: string;
+  author: string;
+  heroImage: string;
+  heroAlt: string;
+  readingMinutes: number;
+}
+
+const {
+  title,
+  description,
+  href,
+  category,
+  publishDate,
+  author,
+  heroImage,
+  heroAlt,
+  readingMinutes,
+} = Astro.props;
+
+const img = getAsset(heroImage, heroAlt);
+const formattedDate = new Date(`${publishDate}T00:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article class="article-card" data-category={category.toLowerCase()}>
+  <a href={href} class="ac-thumb">
+    <img
+      src={img.src}
+      alt={heroAlt || img.alt}
+      width={img.width}
+      height={img.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <div class="ac-body">
+    <div class="ac-meta">
+      <span class={`ac-badge ac-badge--${category.toLowerCase()}`}>{category}</span>
+      <time datetime={publishDate}>{formattedDate}</time>
+      <span>· {readingMinutes} min read</span>
+    </div>
+    <h3>
+      <a href={href}>{title}</a>
+    </h3>
+    <p>{description}</p>
+    <div class="ac-foot">
+      <span class="ac-author">By {author}</span>
+      <a href={href} class="ac-read">Read article →</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .ac-thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--cream-2);
+  }
+
+  .ac-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .article-card:hover .ac-thumb img {
+    transform: scale(1.03);
+  }
+
+  .ac-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .ac-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-bottom: 10px;
+  }
+
+  .ac-badge {
+    padding: 2px 9px;
+    border-radius: var(--r-pill);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ac-badge--blog {
+    background: rgba(68, 117, 79, 0.14);
+    color: var(--green-deep);
+  }
+
+  .ac-badge--news {
+    background: rgba(20, 110, 103, 0.14);
+    color: var(--teal-ink);
+  }
+
+  .ac-body h3 {
+    font-size: 1.24rem;
+    line-height: 1.24;
+    margin-bottom: 10px;
+  }
+
+  .ac-body h3 a {
+    color: var(--teal-ink);
+    text-decoration: none;
+  }
+
+  .ac-body h3 a:hover {
+    color: var(--teal-deep);
+    text-decoration: underline;
+  }
+
+  .ac-body p {
+    font-size: 0.93rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+
+  .ac-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cream-2);
+    font-size: 0.85rem;
+  }
+
+  .ac-author {
+    color: var(--text-soft);
+  }
+
+  .ac-read {
+    font-weight: 600;
+    color: var(--teal-deep);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ac-read:hover {
+    text-decoration: underline;
+  }
+</style>

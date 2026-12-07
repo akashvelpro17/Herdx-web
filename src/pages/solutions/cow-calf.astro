@@ -1,0 +1,14 @@
+---
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import { SOLUTIONS_DATA } from '../../data/solutions';
+
+const solution = SOLUTIONS_DATA.find((s) => s.slug === 'cow-calf')!;
+---
+
+<SolutionTemplate
+  solution={solution}
+  seoTitle="Cow-Calf Management Software & Cattle Breeding Records | HerdX®"
+  seoDescription="Track breeding, pregnancy checks, calving history, parentage, treatments, and weaning weights offline or online with HerdView® cow-calf management software and RFID tags."
+  secondaryImage="/images/app/herdview-inventory-mockup.webp"
+  secondaryAlt="HerdView cattle management software showing individual cow-calf records"
+/>

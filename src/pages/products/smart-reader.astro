@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { HSR_SPECS } from '../../data/products';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema, productSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: 'Smart Reader (HSR®)', href: '/products/smart-reader/' },
+];
+
+const hsrBundle = getAsset('/images/hardware/hsr-bundle.webp');
+const hsrAntenna = getAsset('/images/hardware/hsr-secondary-antenna.webp');
+const hsrSolar = getAsset('/images/hardware/hsr-solar-panel.webp');
+const hsrInstall = getAsset('/images/hardware/hsr-client-install.webp');
+
+const hsrFaqs = [
+  {
+    id: 'hsr-power-faq',
+    question: 'Do I need underground wiring or Wi-Fi to run the HSR® Smart Reader?',
+    directAnswer:
+      'No. The HSR® uses rechargeable Li-Ion batteries powered by a 30W solar panel or 12V DC charger and transmits Area Monitoring data via built-in cellular connectivity.',
+  },
+  {
+    id: 'hsr-battery-faq',
+    question: 'How long does the HSR® battery last on a full charge?',
+    directAnswer:
+      'From a full charge, the HSR® delivers up to 72 hours in Monitoring Mode and up to 28 hours in Rapid Counting Mode.',
+  },
+  {
+    id: 'hsr-mesh-faq',
+    question: 'Can multiple HSR® units or secondary antennas cover wide gates or alleys?',
+    directAnswer:
+      'Yes. Built-in Bluetooth allows multiple HSR® units to mesh together, and you can connect an optional Secondary Antenna with 6 ft or 20 ft cables to widen coverage.',
+  },
+  {
+    id: 'hsr-weather-faq',
+    question: 'Is the HSR® durable enough for year-round pasture and feedlot weather?',
+    directAnswer:
+      'Yes. The HSR® features an IP65-rated sealed enclosure with embedded antennas engineered to withstand rain, mud, dust, and extreme ranch temperatures.',
+  },
+];
+---
+
+<BaseLayout
+  title="HerdView® Smart Reader (HSR®) — Solar UHF Cattle RFID Reader | HerdX®"
+  description="Capture cattle counts, chute reads, and 24/7 water-trough Area Monitoring with the solar-powered, IP65-rated HerdView® Smart Reader (HSR®)."
+  canonicalPath="/products/smart-reader/"
+  ogImage="/images/hardware/hsr-bundle.webp"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    productSchema({
+      name: 'HerdView® Smart Reader (HSR®)',
+      description:
+        'All-in-one IP65 weatherproof UHF RFID livestock reader with solar/12V battery power, cellular connectivity, Bluetooth meshing, and Intelligent Area Monitoring.',
+      url: '/products/smart-reader/',
+      image: '/images/hardware/hsr-bundle.webp',
+    }),
+    faqSchema(hsrFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Put the HerdView® Smart Reader to Work"
+  ctaDescription="Order the HSR® or Smart Reader Bundle on shop.herdx.com or schedule a live demo for placement and setup guidance."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="HerdView® Smart Reader (HSR®) · RFID Journal Awards Finalist"
+    title="Capture Cattle Data Where It Happens."
+    description="Forget running power trenches or Wi-Fi repeaters to remote pastures. The portable, solar-capable HSR® mounts in 20–30 minutes at chutes, gates, or water troughs to power rapid headcounts and 24/7 Area Monitoring."
+    breadcrumbs={breadcrumbs}
+    image="/images/hardware/hsr-bundle.webp"
+    imageAlt={hsrBundle.alt}
+    containImage={true}
+    primaryCta={{
+      label: 'Shop Smart Reader',
+      href: EXTERNAL_URLS.shopProducts.smartReader,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <!-- Core Capabilities -->
+  <section class="section section-sand">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow">Built for Remote Pastures &amp; Active Chutes</span>
+        <h2>Plug-and-play UHF reading—stationary or on the move.</h2>
+        <p class="lead" style="margin-bottom: 18px;">
+          Weighing approximately 10 lbs with single-bolt bracket removal, the HSR® can sit above a water trough for daily Area Monitoring, then move to a holding pen, chute, or pickup rack for receiving and shipping counts.
+        </p>
+        <ul class="hsr-bullets">
+          <li><strong>No Trenching Required:</strong> Runs off rechargeable Li-Ion batteries paired with a 30W solar panel or 12V DC power.</li>
+          <li><strong>Cellular &amp; Bluetooth Connectivity:</strong> Sends Area Monitoring data to HerdView® over cellular, or syncs locally via Bluetooth to your phone when out of signal.</li>
+          <li><strong>Mesh Multiple Readers:</strong> Connect multiple HSR® units via Bluetooth to widen alleys and prevent missed reads in fast-moving groups.</li>
+          <li><strong>Configurable Detection Zones:</strong> Tune read settings for tight chute gates or wider trough areas.</li>
+        </ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+          <a href={EXTERNAL_URLS.shopProducts.smartReaderBundle} target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+            Shop Smart Reader Bundle ↗
+          </a>
+          <a href="/support/" class="btn btn-ghost-dark">View 3-Step Setup Guide →</a>
+        </div>
+      </div>
+
+      <div class="photo-contain">
+        <img src={hsrInstall.src} alt={hsrInstall.alt} width={hsrInstall.width} height={hsrInstall.height} loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem Accessories -->
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--green">Expandable Accessories</span>
+        <h2>Complete field kits available on the HerdX® Store.</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-surface acc-card">
+          <img src={hsrSolar.src} alt={hsrSolar.alt} width={hsrSolar.width} height={hsrSolar.height} loading="lazy" />
+          <h3>30W Solar Panel Package</h3>
+          <p>Powers continuous day-and-night HSR® Li-Ion charging in off-grid pastures with dedicated pole mounting hardware ($295.00).</p>
+          <a href={EXTERNAL_URLS.shopProducts.solarPanel} target="_blank" rel="noopener noreferrer">View on Store ↗</a>
+        </div>
+
+        <div class="card-surface acc-card">
+          <img src={hsrAntenna.src} alt={hsrAntenna.alt} width={hsrAntenna.width} height={hsrAntenna.height} loading="lazy" />
+          <h3>Secondary Antenna</h3>
+          <p>Connects via 6 ft or 20 ft coaxial cable to expand the read zone across wider water troughs, gates, and chutes ($595.00).</p>
+          <a href={EXTERNAL_URLS.shopProducts.secondaryAntenna} target="_blank" rel="noopener noreferrer">View on Store ↗</a>
+        </div>
+
+        <div class="card-surface acc-card">
+          <img src={hsrBundle.src} alt={hsrBundle.alt} width={hsrBundle.width} height={hsrBundle.height} loading="lazy" />
+          <h3>HSR® Complete Bundle</h3>
+          <p>Combines the HSR® Smart Reader, solar package, secondary antenna, mounts, and cabling ready to bolt onto your trough post ($3,320.00).</p>
+          <a href={EXTERNAL_URLS.shopProducts.smartReaderBundle} target="_blank" rel="noopener noreferrer">Shop Bundle ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs Table -->
+  <section class="section section-white">
+    <div class="wrap">
+      <SpecTable title="HerdView® Smart Reader (HSR®) Specifications" specs={HSR_SPECS} />
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Smart Reader FAQs</span>
+      <h2 style="margin-bottom: 24px;">Frequently asked questions about the HSR®.</h2>
+      <FaqAccordion items={hsrFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 34px;
+  }
+
+  .hsr-bullets {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .acc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .acc-card img {
+    height: 180px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto 8px;
+  }
+
+  .acc-card p {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .acc-card a {
+    font-weight: 600;
+    color: var(--teal-deep);
+    text-decoration: none;
+  }
+
+  .acc-card a:hover {
+    text-decoration: underline;
+  }
+</style>

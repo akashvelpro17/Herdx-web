@@ -1,0 +1,14 @@
+---
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import { SOLUTIONS_DATA } from '../../data/solutions';
+
+const solution = SOLUTIONS_DATA.find((s) => s.slug === 'feedlots')!;
+---
+
+<SolutionTemplate
+  solution={solution}
+  seoTitle="Feedlot Management Software & UHF Cattle Tracking | HerdX®"
+  seoDescription="Manage feedlot pen inventory, chute processing, treatment protocols, feed management, average daily gain, and Profit/Loss closeouts with HerdX® and HerdView®."
+  secondaryImage="/images/app/epicenter-desktop.webp"
+  secondaryAlt="HerdView desktop application showing pen inventory and feedlot tracking"
+/>

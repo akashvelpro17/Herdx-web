@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { FAQ_CATEGORIES } from '../data/faqs';
+import { breadcrumbSchema, faqSchema } from '../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQs', href: '/faqs/' },
+];
+
+const allFlatFaqs = FAQ_CATEGORIES.flatMap((cat) =>
+  cat.items.map((item) => ({
+    question: item.question,
+    answer: item.details ? `${item.directAnswer} ${item.details}` : item.directAnswer,
+  }))
+);
+---
+
+<BaseLayout
+  title="Frequently Asked Questions — HerdX® Software, Tags & Readers"
+  description="Answers to common questions about HerdView® cattle management software, the 14-day free trial, UHF RFID cattle tags, Smart Readers (HSR®), Handheld Readers, and Area Monitoring."
+  canonicalPath="/faqs/"
+  schemas={[breadcrumbSchema(breadcrumbs), faqSchema(allFlatFaqs)]}
+  ctaHeading="Still Have Questions About Your Herd Setup?"
+  ctaDescription="Try HerdView® free for 14 days or schedule a live demo to speak directly with our cattle technology team."
+>
+  <PageHero
+    eyebrow="Resources · Frequently Asked Questions"
+    title="HerdX® Frequently Asked Questions."
+    description="Straight, producer-focused answers covering software, free trials, pricing, RFID ear tags, Smart Readers, Handheld Readers, Area Monitoring, and customer support."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <nav class="faq-jump-bar" aria-label="FAQ categories">
+    <div class="wrap faq-jump-inner">
+      {FAQ_CATEGORIES.map((cat) => (
+        <a href={`#${cat.id}`}>{cat.title}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="section section-sand">
+    <div class="wrap faq-stack">
+      {FAQ_CATEGORIES.map((cat, idx) => (
+        <section class="faq-cat-block" id={cat.id}>
+          <div class="faq-cat-head">
+            <span class="eyebrow">0{idx + 1} · Category</span>
+            <h2>{cat.title}</h2>
+            <p>{cat.description}</p>
+          </div>
+          <FaqAccordion items={cat.items} openFirst={idx === 0} />
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-jump-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: var(--header-h);
+    z-index: 60;
+  }
+
+  .faq-jump-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .faq-jump-inner a {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--teal-ink);
+    text-decoration: none;
+  }
+
+  .faq-jump-inner a:hover {
+    color: var(--teal-deep);
+    text-decoration: underline;
+  }
+
+  .faq-stack {
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .faq-cat-head {
+    margin-bottom: 20px;
+  }
+
+  .faq-cat-head p {
+    color: var(--text-soft);
+    margin-top: 6px;
+  }
+</style>

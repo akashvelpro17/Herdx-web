@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: 'Area Monitoring', href: '/products/area-monitoring/' },
+];
+
+const feederPhoto = getAsset('/images/ranch/cattle-at-feeder-hsr.webp');
+const troughPhoto = getAsset('/images/ranch/water-trough-cattle.webp');
+const insightsPhoto = getAsset('/images/app/herdview-insights.webp');
+
+const amFaqs = [
+  {
+    id: 'am-how',
+    question: 'What is HerdView® Intelligent Area Monitoring and what does it measure?',
+    directAnswer:
+      'Intelligent Area Monitoring logs UHF RFID tag visits at designated zones—most commonly water troughs or feed bunks—and sends automated absence and detection alerts when an animal’s attendance pattern changes.',
+  },
+  {
+    id: 'am-gps',
+    question: 'Is Area Monitoring a continuous GPS location tracker or a veterinary diagnosis?',
+    directAnswer:
+      'No. Area Monitoring is zone-based attendance tracking at fixed reader locations such as water or feed points, not continuous GPS pasture mapping and not a substitute for veterinary diagnosis.',
+    details:
+      'It flags animals that stop appearing at their expected water or feed station so ranchers and pen riders know which head to inspect visually sooner.',
+  },
+  {
+    id: 'am-requirements',
+    question: 'What hardware and connectivity do I need for Area Monitoring?',
+    directAnswer:
+      'You need HerdX® UHF RFID cattle tags, at least one HSR® Smart Reader mounted at the water or feed location with cellular coverage, and an active HerdView® account.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cattle Area Monitoring — 24/7 Water & Feed Activity Alerts | HerdX®"
+  description="Monitor cattle attendance at water troughs and feed bunks 24/7 using HerdX® UHF tags, solar-powered HSR® Smart Readers, and HerdView® absence alerts."
+  canonicalPath="/products/area-monitoring/"
+  ogImage="/images/ranch/cattle-at-water-hsr.webp"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(amFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Put Another Set of Eyes on Every Water Point"
+  ctaDescription="Pair solar HSR® Smart Readers with HerdView® to receive daily water and feed attendance alerts straight in your pocket."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="Intelligent Area Monitoring"
+    title="Know When Your Herd’s Routine Changes."
+    description="When cattle stop coming to water or feed on their usual schedule, it is often one of the earliest signs an animal needs a closer look. HerdX® pairs passive UHF tags with solar HSR® readers to watch designated troughs and alert your crew automatically."
+    breadcrumbs={breadcrumbs}
+    image="/images/ranch/cattle-at-water-hsr.webp"
+    imageAlt="HerdView Smart Reader mounted over cattle water trough on ranch"
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Shop HSR® Bundle ↗',
+      href: EXTERNAL_URLS.shopProducts.smartReaderBundle,
+      external: true,
+    }}
+  />
+
+  <!-- Visual 4-step System Diagram -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">How RFID Area Monitoring Works</span>
+        <h2>Four connected pieces from water trough to pocket alert.</h2>
+      </div>
+
+      <div class="am-diagram" role="region" aria-label="Area Monitoring system flow">
+        <div class="am-step">
+          <span class="am-num">01</span>
+          <h3>Tagged Cattle</h3>
+          <p>Each head wears a battery-free HerdX® passive UHF ear tag with a unique 15-digit electronic ID.</p>
+        </div>
+        <div class="am-step">
+          <span class="am-num">02</span>
+          <h3>Designated Location</h3>
+          <p>Cattle visit your designated water trough, mineral feeder, or feed bunk throughout the day.</p>
+        </div>
+        <div class="am-step">
+          <span class="am-num">03</span>
+          <h3>Solar HSR® Reader</h3>
+          <p>The pole-mounted IP65 HSR® logs tag visits and visit duration automatically via 30W solar power &amp; cellular cloud telemetry.</p>
+        </div>
+        <div class="am-step">
+          <span class="am-num">04</span>
+          <h3>HerdView® Alerts</h3>
+          <p>HerdView® flags missing visits (absence alerts) and return detections in mobile notifications and HerdView® Insights.</p>
+        </div>
+      </div>
+
+      <div class="scope-clarifier" role="note" aria-label="What Area Monitoring is and is not">
+        <h3>Clear Scope: Zone Attendance vs. GPS &amp; Diagnosis</h3>
+        <p>
+          HerdView® Intelligent Area Monitoring detects animal attendance within the UHF read zone of a fixed or pole-mounted HSR® reader (such as a water trough or feed bunk) and highlights changes in attendance duration or missed visits. It does <strong>not</strong> continuously track animal GPS coordinates across open acreage and does <strong>not</strong> diagnose medical conditions—it directs your crew’s eyes to the right head sooner.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trough & Feeder Scenarios -->
+  <section class="section section-cream">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow eyebrow--green">Water Troughs &amp; Feed Bunks</span>
+        <h2>Deploy permanently in feedlot pens or move as pastures rotate.</h2>
+        <p class="lead" style="margin-bottom: 18px;">
+          Because the HSR® mounts with a single bolt and runs on rechargeable Li-Ion battery + 30W solar, intensive grazers can even move the reader onto a new paddock water tank or trailer in minutes.
+        </p>
+        <ul class="am-bullets">
+          <li><strong>Receiving &amp; High-Risk Calves:</strong> Confirm stressed incoming cattle find water and feed promptly after unloading.</li>
+          <li><strong>Feedlot Pen Watchlists:</strong> Support pen riders by surfacing animals missing bunk or water attendance before severe outward symptoms show.</li>
+          <li><strong>Time-Spent &amp; Recovery Reports:</strong> Review daily visit durations, absence alerts, and detection recovery inside <a href="/products/herdview-insights/">HerdView® Insights</a>.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2" style="gap: 16px;">
+        <div class="media-frame">
+          <img src={troughPhoto.src} alt={troughPhoto.alt} width={troughPhoto.width} height={troughPhoto.height} loading="lazy" />
+        </div>
+        <div class="media-frame">
+          <img src={feederPhoto.src} alt={feederPhoto.alt} width={feederPhoto.width} height={feederPhoto.height} loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights Dashboard Preview -->
+  <section class="section section-white">
+    <div class="wrap split-grid">
+      <div class="photo-contain">
+        <img src={insightsPhoto.src} alt={insightsPhoto.alt} width={insightsPhoto.width} height={insightsPhoto.height} loading="lazy" />
+      </div>
+
+      <div>
+        <span class="eyebrow">Reporting Inside HerdView® Insights</span>
+        <h2>Review absence alerts, enclosure trends, and daily visit durations.</h2>
+        <p style="color: var(--text-soft); margin: 14px 0 22px;">
+          Every Area Monitoring account includes HerdView® Insights web dashboards displaying monitored head counts, absence alerts, detection recovery notices, average visit length, standard-deviation outliers, and tag-by-day presence records.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="/products/smart-reader/" class="btn btn-teal">Smart Reader (HSR®) Specs →</a>
+          <a href="/products/herdview-insights/" class="btn btn-ghost-dark">Explore Insights</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Area Monitoring FAQs</span>
+      <h2 style="margin-bottom: 24px;">Frequently asked questions about Area Monitoring.</h2>
+      <FaqAccordion items={amFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 32px;
+  }
+
+  .am-diagram {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .am-step {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal-deep);
+    border-radius: var(--r);
+    padding: 24px 20px;
+  }
+
+  .am-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--teal-deep);
+    margin-bottom: 8px;
+  }
+
+  .am-step h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .am-step p {
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  .scope-clarifier {
+    margin-top: 26px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber-brand);
+    border-radius: var(--r);
+    padding: 22px 26px;
+  }
+
+  .scope-clarifier h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .scope-clarifier p {
+    color: var(--text-soft);
+    font-size: 0.96rem;
+  }
+
+  .am-bullets {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  @media (max-width: 1024px) {
+    .am-diagram {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .am-diagram {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

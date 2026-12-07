@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EXTERNAL_URLS } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found | HerdX®"
+  description="The page you requested could not be found on HerdX.com. Explore our cattle management software, RFID tags, readers, solutions, and support resources."
+  canonicalPath="/404.html"
+  noindex={true}
+  showGlobalCta={false}
+>
+  <section class="section section-cream notfound-wrap">
+    <div class="wrap" style="max-width: 720px; text-align: center;">
+      <span class="eyebrow eyebrow--terra">Error 404</span>
+      <h1>We couldn’t find that page.</h1>
+      <p class="lead" style="margin: 16px auto 30px;">
+        The link may have moved during our site update. Choose one of the core HerdX® destinations below to get back on track.
+      </p>
+
+      <div class="nf-actions">
+        <a href="/" class="btn btn-teal">Back to Homepage</a>
+        <a href="/solutions/" class="btn btn-ghost-dark">Explore Solutions</a>
+        <a href="/products/" class="btn btn-ghost-dark">Browse Products</a>
+        <a href={EXTERNAL_URLS.shop} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+          Shop Hardware ↗
+        </a>
+        <a href="/support/" class="btn btn-ghost-dark">Customer Support</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound-wrap {
+    padding: calc(var(--header-h) + 4rem) 0 clamp(5rem, 10vw, 8rem);
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

@@ -1,0 +1,16 @@
+Legacy Path,Destination URL,Status,Notes
+/ranches-feedlots/,/solutions/,301,Legacy staging operation overview mapped to new Solutions overview
+/herd-management-app/,/products/cattle-management-software/,301,Legacy HerdView Mobile App URL mapped to flagship Software page
+/rfid-cattle-tags/,/products/rfid-cattle-tags/,301,Legacy RFID Cattle Tags URL mapped to Products RFID Tags page
+/herd-analytics/,/products/herdview-insights/,301,Legacy Herd Analytics URL mapped to HerdView Insights page
+/herdview-smart-reader/,/products/smart-reader/,301,Legacy Smart Reader URL mapped to Products Smart Reader page
+/herdview-handheld-reader-hhrtm/,/products/handheld-reader/,301,Legacy Handheld Reader URL mapped to Products Handheld Reader page
+/rfid-installation/,/support/,301,Legacy 3-step HSR installation guide integrated into Customer Support page
+/herdview-campaign/,/free-trial/,301,Legacy campaign landing page mapped to Free Trial conversion page
+/special-offer/,/free-trial/,301,Legacy WooCommerce upsell URL mapped to Free Trial conversion page
+/shop/,https://shop.herdx.com/,301,Storefront remains external on Shopify
+/cart/,https://shop.herdx.com/,301,External store handles cart and checkout
+/checkout/,https://shop.herdx.com/,301,External store handles checkout
+/my-account/,https://webapp.herdx.com/,301,Customer portal remains external on webapp.herdx.com
+/blog/*,/blog/*,200,All 9 published blog URLs preserved 1:1 without redirects
+/news/*,/news/*,200,All 4 published news URLs preserved 1:1 without redirects

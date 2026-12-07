@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { EXTERNAL_URLS, SITE } from '../data/site';
+import { getAsset } from '../utils/assets';
+import { breadcrumbSchema } from '../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Support', href: '/support/' },
+];
+
+const hsrInstallImg = getAsset('/images/hardware/hsr-client-install.webp');
+
+const supportFaqs = [
+  {
+    id: 'sup-training',
+    question: 'Does HerdX® provide setup training for new customers?',
+    directAnswer:
+      'Yes. HerdX® provides step-by-step installation guides, training sessions, and ongoing phone and email support to help get your system running smoothly.',
+  },
+  {
+    id: 'sup-login',
+    question: 'Where do existing customers log in to HerdView®?',
+    directAnswer:
+      'Existing HerdView® users sign in on the web at webapp.herdx.com or through the HerdView® iOS and Android mobile apps.',
+    relatedLink: { label: 'Open Customer Login', href: EXTERNAL_URLS.customerLogin },
+  },
+  {
+    id: 'sup-orders',
+    question: 'Who do I contact about tag or reader store orders and shipping?',
+    directAnswer:
+      `For shop.herdx.com order questions, contact HerdX® Store Support at ${SITE.storePhone} or email ${SITE.supportEmail}.`,
+  },
+];
+---
+
+<BaseLayout
+  title="Customer Support & RFID Installation Guide | HerdX®"
+  description="Get practical setup help, 3-step Smart Reader (HSR®) installation guidance, HerdView® software onboarding, customer login links, and phone/email support from HerdX®."
+  canonicalPath="/support/"
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+  ctaEyebrow="Explore HerdX®"
+  ctaHeading="Need Software Access or a Guided Walkthrough?"
+  ctaDescription="Start a 14-day free trial of HerdView® or schedule a live demo with our cattle technology team."
+>
+  <PageHero
+    eyebrow="Customer Support & Setup"
+    title="We’re Here to Help You Keep Moving."
+    description="Direct access to HerdX® installation steps, software onboarding, reader guidance, and our Dallas support team."
+    breadcrumbs={breadcrumbs}
+    tone="charcoal"
+    primaryCta={{
+      label: 'Contact Support',
+      href: '/contact/?inquiry=support',
+    }}
+    secondaryCta={{
+      label: 'Customer Login ↗',
+      href: EXTERNAL_URLS.customerLogin,
+      external: true,
+    }}
+  />
+
+  <!-- Quick Support Channels -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="grid-3">
+        <div class="card-surface sup-card">
+          <span class="eyebrow">Direct Assistance</span>
+          <h2>Call or Email HerdX® Support</h2>
+          <p>
+            Main &amp; Software Support: <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a><br />
+            Store &amp; Order Support: <a href={SITE.storePhoneHref}><strong>{SITE.storePhone}</strong></a><br />
+            Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+          </p>
+          <a href="/contact/" class="btn btn-teal btn--sm">Contact Support →</a>
+        </div>
+
+        <div class="card-surface sup-card">
+          <span class="eyebrow eyebrow--green">Existing Customers</span>
+          <h2>Account &amp; App Access</h2>
+          <p>
+            Access HerdView® desktop web and HerdView® Insights directly, or download HerdView® on the Apple App Store and Google Play Store.
+          </p>
+          <a href={EXTERNAL_URLS.customerLogin} target="_blank" rel="noopener noreferrer" class="btn btn-teal btn--sm">
+            Customer Login ↗
+          </a>
+        </div>
+
+        <div class="card-surface sup-card">
+          <span class="eyebrow eyebrow--terra">Hardware &amp; Store</span>
+          <h2>Orders, Tags &amp; Accessories</h2>
+          <p>
+            Order replacement darts, tag applicators, extra mounts, antenna cables, Li-Po batteries, or additional tags through the HerdX® Store.
+          </p>
+          <a href={EXTERNAL_URLS.shop} target="_blank" rel="noopener noreferrer" class="btn btn-teal btn--sm">
+            Visit HerdX® Store ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Installation Guide (recovered from /rfid-installation/) -->
+  <section class="section section-cream" id="installation">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow">Quick Setup Guide</span>
+        <h2>Setting Up the HerdView® Smart Reader (HSR®) in Three Simple Steps</h2>
+        <p class="lead" style="margin-bottom: 22px;">
+          Most installations finish in under a day with no trenching, Wi-Fi boosters, or base stations.
+        </p>
+
+        <ol class="setup-steps">
+          <li>
+            <strong>Step 1 — Mount the HSR® &amp; Solar Panel:</strong> Attach the base bracket to the Smart Reader and the mount to the solar panel frame, then clamp both to a pole near your water trough, chute, or gate (typically 20–30 minutes).
+          </li>
+          <li>
+            <strong>Step 2 — Activate Inside the HerdView® App:</strong> Power up the HSR® and follow the guided activation prompt in HerdView® on your phone or tablet.
+          </li>
+          <li>
+            <strong>Step 3 — Scan HerdView® Ear Tags:</strong> Open HerdView® and scan the unique QR barcodes on your tags using your phone camera or connect a Handheld/Sled reader to register cattle.
+          </li>
+        </ol>
+
+        <div class="place-tip">
+          <h3>Recommended HSR® Placement</h3>
+          <p>
+            While the HSR® works over any chute, pen, or pasture gate, placing it at a <strong>water trough</strong> lets Intelligent Area Monitoring track daily hydration visits. When you need portable counting elsewhere, remove the single bolt and carry the reader where needed.
+          </p>
+        </div>
+      </div>
+
+      <div class="photo-contain">
+        <img
+          src={hsrInstallImg.src}
+          alt={hsrInstallImg.alt}
+          width={hsrInstallImg.width}
+          height={hsrInstallImg.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Support FAQs</span>
+      <h2 style="margin-bottom: 24px;">Common support &amp; onboarding questions.</h2>
+      <FaqAccordion items={supportFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sup-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .sup-card p {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    flex: 1;
+    margin-bottom: 8px;
+  }
+
+  .setup-steps {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .place-tip {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal-deep);
+    border-radius: var(--r);
+    padding: 20px 22px;
+  }
+
+  .place-tip h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+
+  .place-tip p {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+</style>

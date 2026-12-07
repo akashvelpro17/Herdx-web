@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema, softwareAppSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: 'HerdView® Insights', href: '/products/herdview-insights/' },
+];
+
+const insightsImg = getAsset('/images/app/herdview-insights.webp');
+const ipadMockup = getAsset('/images/app/ipad-mockup.webp');
+
+const insightsFaqs = [
+  {
+    id: 'ins-access',
+    question: 'How do I access HerdView® Insights and is it sold separately?',
+    directAnswer:
+      'HerdView® Insights is included inside the HerdView® web desktop portal (webapp.herdx.com) with an active HerdView® account, and is bundled with the HerdView® Mobile App & Data Insights annual subscription.',
+  },
+  {
+    id: 'ins-download',
+    question: 'Can I download and filter reports in HerdView® Insights?',
+    directAnswer:
+      'Yes. You can filter and sort reports by ranch site, enclosure type (pen or pasture), specific enclosure, HSR® reader, date range, or Tag ID, and download data files directly to your computer.',
+  },
+  {
+    id: 'ins-metrics',
+    question: 'What Area Monitoring reports are shown in HerdView® Insights?',
+    directAnswer:
+      'Area Monitoring reports show animals monitored, absence and detection alerts, daily time spent at readers, statistical spread (standard deviation outliers), and daily activity trends.',
+  },
+];
+---
+
+<BaseLayout
+  title="HerdView® Insights — Cattle Performance Analytics & Reporting | HerdX®"
+  description="Turn inventory, treatment history, weights, closeouts, and Area Monitoring reads into clear operational decisions with HerdView® Insights cloud analytics."
+  canonicalPath="/products/herdview-insights/"
+  ogImage="/images/app/herdview-insights.webp"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    softwareAppSchema({
+      name: 'HerdView® Insights',
+      description:
+        'Cloud-based livestock reporting and analytics studio included in the HerdView® web portal for Area Monitoring, treatments, inventory, ADG, and closeout analysis.',
+      url: '/products/herdview-insights/',
+      image: '/images/app/herdview-insights.webp',
+    }),
+    faqSchema(insightsFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="See HerdView® Insights With Your Herd Data"
+  ctaDescription="Start a 14-day free trial of HerdView® or schedule a live demo to walk through live Area Monitoring and closeout dashboards."
+>
+  <PageHero
+    eyebrow="Cattle Performance Analytics"
+    title="Turn Herd Data Into Better Decisions."
+    description="HerdView® Insights is a cloud-based analytics studio included with an active HerdView® web account. Drill down into inventory, treatment efficacy, weights, closeouts, and daily Area Monitoring behavior without spreadsheet work."
+    breadcrumbs={breadcrumbs}
+    image="/images/app/herdview-insights.webp"
+    imageAlt={insightsImg.alt}
+    containImage={true}
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">Built Around Producer Questions</span>
+        <h2>Clear answers to the operational questions that protect margin.</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-surface q-card">
+          <h3>“Which animals haven’t shown up at water or feed today?”</h3>
+          <p>
+            When paired with <a href="/products/smart-reader/">HSR® Smart Readers</a>, Area Monitoring reports list absence alerts, detection recovery logs, and daily time spent by Tag ID and enclosure so crews know where to look first.
+          </p>
+        </div>
+
+        <div class="card-surface q-card">
+          <h3>“Which cattle sources are actually gaining and staying healthy?”</h3>
+          <p>
+            Compare cattle groups by source, purchase lot, weight gain, and average daily gain (ADG) across backgrounding and feedlot periods before your next buying cycle.
+          </p>
+        </div>
+
+        <div class="card-surface q-card">
+          <h3>“What are medicine spend and retreat rates costing per pen?”</h3>
+          <p>
+            Review treatment frequency, retreat outcomes, withdrawal compliance, and medicine cost per animal linked directly from chute-side HerdView® logs.
+          </p>
+        </div>
+
+        <div class="card-surface q-card">
+          <h3>“What did the whole lot return at closeout?”</h3>
+          <p>
+            Audit counting sessions, transfers, feed batch allocations, loadout head counts, and Profit/Loss closeout summaries—then download reports directly to your computer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow eyebrow--green">Included With HerdView® Web</span>
+        <h2>Filter from organization level down to a single ear tag.</h2>
+        <ul class="ins-list">
+          <li><strong>Granular Filtering:</strong> Filter by date range, organization, ranch site, enclosure type (pen or pasture), specific enclosure, HSR® reader ID, or one or more Tag IDs.</li>
+          <li><strong>Time Spent &amp; Bell-Curve Outliers:</strong> Inspect average visit duration, median spread, and standard-deviation anomalies across enclosures.</li>
+          <li><strong>Full Module Coverage:</strong> Covers Inventory, Treatments, Health, Counting Sessions, Transfers, and Area Monitoring.</li>
+          <li><strong>Downloadable Reports:</strong> Export filtered records anytime for accountants, partners, or veterinary audits.</li>
+        </ul>
+      </div>
+
+      <div class="photo-contain">
+        <img src={ipadMockup.src} alt={ipadMockup.alt} width={ipadMockup.width} height={ipadMockup.height} loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Insights FAQs</span>
+      <h2 style="margin-bottom: 24px;">Questions about HerdView® Insights.</h2>
+      <FaqAccordion items={insightsFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 34px;
+  }
+
+  .q-card {
+    border-top: 4px solid var(--teal-deep);
+  }
+
+  .q-card h3 {
+    margin-bottom: 10px;
+  }
+
+  .q-card p {
+    color: var(--text-soft);
+  }
+
+  .ins-list {
+    margin-top: 18px;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+</style>

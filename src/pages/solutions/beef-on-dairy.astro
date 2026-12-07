@@ -1,0 +1,15 @@
+---
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import { SOLUTIONS_DATA } from '../../data/solutions';
+
+const solution = SOLUTIONS_DATA.find((s) => s.slug === 'beef-on-dairy')!;
+---
+
+<SolutionTemplate
+  solution={solution}
+  seoTitle="Beef-on-Dairy Cattle Management & Traceability | HerdX®"
+  seoDescription="Track beef-on-dairy calves from origin through calf ranch and growing pens with RFID identification, health logs, multi-site transfers, and connected HerdView® records."
+  secondaryImage="/images/hardware/paired-uhf-lf-840-tags.webp"
+  secondaryAlt="HerdX paired UHF and USDA 840 LF RFID ear tag set for cattle traceability"
+  verificationNotice="Positioned strictly around verified HerdX capabilities (calf ID, origin tracking, treatments, weight logs, transfers, and USDA 840 paired tags). HerdX does not advertise dairy parlor milk-yield control or genomic prediction on this page; flagged in docs/UNVERIFIED-INFORMATION.md for final HerdX team sign-off."
+/>

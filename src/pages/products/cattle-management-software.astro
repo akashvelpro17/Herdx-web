@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema, softwareAppSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: 'HerdView® Software', href: '/products/cattle-management-software/' },
+];
+
+const desktopImg = getAsset('/images/app/epicenter-desktop.webp');
+const mobileImg = getAsset('/images/app/herdview-mobile-app.webp');
+const healthImg = getAsset('/images/app/herdview-animal-health.webp');
+const treatImg = getAsset('/images/app/herdview-treatment.webp');
+const dashboardImg = getAsset('/images/app/herdview-dashboard.webp');
+
+const softwareFaqs = [
+  {
+    id: 'sw-platforms',
+    question: 'What devices run HerdView® cattle management software?',
+    directAnswer:
+      'HerdView® runs on iPhone and iPad (iOS), Android smartphones and tablets, the Android Handheld Reader (HHR™), and desktop web browsers via webapp.herdx.com.',
+  },
+  {
+    id: 'sw-offline',
+    question: 'What features work offline when I have no cell signal at the pasture or barn?',
+    directAnswer:
+      'Adding cattle to inventory, counting sessions, scanning tags, selecting multiple animals, and logging outgoing or receiving transfers all work offline and sync automatically once signal returns.',
+  },
+  {
+    id: 'sw-limits',
+    question: 'Are there limits on users, ranch sites, pens, or head counts?',
+    directAnswer:
+      'No. HerdView® supports unlimited crew logins, multiple ranch locations under one organization, unlimited pens/pastures, and herds from 10 head to 100K+.',
+  },
+  {
+    id: 'sw-branding',
+    question: 'How do HerdX® and HerdView® relate?',
+    directAnswer:
+      'HerdX® is the livestock technology company, and HerdView® is the flagship cattle management software application and analytics suite inside the HerdX® platform.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cattle Management App & Livestock Software (HerdView®) | HerdX®"
+  description="Manage cattle inventory, individual animal records, health and treatments, breeding, chute sessions, feed, and closeouts with HerdView® cattle management software on iOS, Android, and Web."
+  canonicalPath="/products/cattle-management-software/"
+  ogImage="/images/app/ipad-dashboard.webp"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    softwareAppSchema({
+      name: 'HerdView® by HerdX®',
+      description:
+        'Connected cattle management software for inventory, treatments, breeding, feeding, RFID scanning, and operational insights on iOS, Android, and Web.',
+      url: '/products/cattle-management-software/',
+      image: '/images/app/ipad-dashboard.webp',
+    }),
+    faqSchema(softwareFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Try HerdView® Free for 14 Days"
+  ctaDescription="No payment is required during your 14-day free trial. Create your account in minutes or schedule a guided walkthrough."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="Cattle Management App · iOS · Android · Web"
+    title="Your Entire Herd. One Powerful Platform."
+    description="HerdView® brings cattle inventory, health treatments, breeding records, chute sessions, feed management, and HerdView® Insights together on your phone, tablet, and desktop computer—online or offline."
+    breadcrumbs={breadcrumbs}
+    image="/images/app/ipad-dashboard.webp"
+    imageAlt="HerdView cattle management app running on an iPad Pro"
+    containImage={true}
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <!-- Accessible Feature Jump Links -->
+  <nav class="subnav-bar" aria-label="Software feature groups">
+    <div class="wrap subnav-inner">
+      <a href="#animal-management">Animal Management</a>
+      <a href="#health-reproduction">Health &amp; Reproduction</a>
+      <a href="#daily-operations">Daily Operations</a>
+      <a href="#business-performance">Business &amp; Performance</a>
+      <a href="#hardware-sync">Hardware Integration</a>
+      <a href="#pricing-trial">Trial &amp; Pricing</a>
+    </div>
+  </nav>
+
+  <!-- 1. Animal Management -->
+  <section class="section section-sand" id="animal-management">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow">01 · Animal Management</span>
+        <h2>Every head, every pasture, one searchable ledger.</h2>
+        <p class="lead" style="margin-bottom: 18px;">
+          Build complete lifetime animal records across multiple ranches under one organization with unlimited crew logins.
+        </p>
+        <ul class="feat-list">
+          <li><strong>Perpetual Herd Inventory:</strong> Real-time head counts across pens, pastures, and sites with instant add/edit for individuals or lots.</li>
+          <li><strong>Individual Animal Records:</strong> Search and filter by HerdX® 15-digit EID, visual tag, lot ID, pen, or secondary USDA 840 tag number.</li>
+          <li><strong>Pen &amp; Pasture Management:</strong> Track cattle movement between enclosures with zero restrictions on site or pen count.</li>
+          <li><strong>Fast Identification &amp; QR Camera Scan:</strong> Scan HerdX® tag QR/barcodes with your smartphone camera or pair Bluetooth/handheld RFID readers.</li>
+        </ul>
+      </div>
+
+      <div class="photo-contain">
+        <img
+          src={mobileImg.src}
+          alt={mobileImg.alt}
+          width={mobileImg.width}
+          height={mobileImg.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Health & Reproduction -->
+  <section class="section section-cream" id="health-reproduction">
+    <div class="wrap split-grid">
+      <div class="photo-contain">
+        <img
+          src={treatImg.src}
+          alt={treatImg.alt}
+          width={treatImg.width}
+          height={treatImg.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div>
+        <span class="eyebrow eyebrow--terra">02 · Health &amp; Reproduction</span>
+        <h2>Keep treatment histories, protocols, and breeding straight.</h2>
+        <p class="lead" style="margin-bottom: 18px;">
+          Stop hunting for pasture notebooks when deciding who needs a retreat, withdrawal check, or breeding follow-up.
+        </p>
+        <ul class="feat-list">
+          <li><strong>Treatment &amp; Medication Records:</strong> Log drugs, dosages, medicine inventory, cost per head, and withdrawal periods on each animal.</li>
+          <li><strong>Express &amp; Regular Chute Modes:</strong> Run rapid express chute-side protocols or detailed health attribute and diagnosis logs.</li>
+          <li><strong>Breeding, Pregnancy &amp; Parentage:</strong> Record natural or AI breeding, pregnancy checks, calving history, and dam/sire lineage.</li>
+          <li><strong>Area Monitoring Health Watchlists:</strong> Receive automated behavioral absence alerts when paired with HSR® Smart Readers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Daily Operations -->
+  <section class="section section-white" id="daily-operations">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow eyebrow--green">03 · Daily Operations</span>
+        <h2>Built for chute day, pasture counts, and truck loadouts.</h2>
+        <ul class="feat-list">
+          <li><strong>Chute Sessions:</strong> Pre-load standard protocols and update records automatically across every crew device as cattle move through the headgate.</li>
+          <li><strong>Rapid Counting Sessions:</strong> Verify pen and pasture head counts offline or online in seconds with UHF RFID readers.</li>
+          <li><strong>Smart Sorting &amp; Transfers:</strong> Flag animals for pull/sort decisions and log incoming or outgoing transfers while maintaining data continuity.</li>
+          <li><strong>Feed Management:</strong> Track feed inventory, rations, and batch usage and tie feed costs directly to cattle groups.</li>
+        </ul>
+      </div>
+
+      <div class="photo-contain">
+        <img
+          src={healthImg.src}
+          alt={healthImg.alt}
+          width={healthImg.width}
+          height={healthImg.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Business & Performance -->
+  <section class="section section-sand" id="business-performance">
+    <div class="wrap split-grid">
+      <div class="photo-contain">
+        <img
+          src={desktopImg.src}
+          alt={desktopImg.alt}
+          width={desktopImg.width}
+          height={desktopImg.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div>
+        <span class="eyebrow">04 · Business &amp; Performance</span>
+        <h2>Desktop, tablet, and mobile working off the exact same truth.</h2>
+        <ul class="feat-list">
+          <li><strong>Live Operational Dashboards:</strong> Review animals monitored, open tasks, treatments due, and pen status at a glance.</li>
+          <li><strong>Weight &amp; Average Daily Gain (ADG):</strong> Track weights over time and compare cattle source performance.</li>
+          <li><strong>Closeout &amp; Data Exports:</strong> Generate Profit/Loss closeout reports, evaluate medicine cost per head, and export CSV/reports anytime.</li>
+          <li><strong>Multi-Language Support:</strong> Switch interfaces cleanly for English, Spanish, and French ranch crews.</li>
+        </ul>
+        <div style="margin-top: 22px;">
+          <a href="/products/herdview-insights/" class="btn btn-teal">Explore HerdView® Insights →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Connected Hardware + Pricing & Getting Started -->
+  <section class="section section-cream" id="hardware-sync">
+    <div class="wrap">
+      <div class="split-grid">
+        <div class="card-surface">
+          <span class="eyebrow">Connected RFID Hardware</span>
+          <h3>Pairs seamlessly with HerdX® tags &amp; readers</h3>
+          <p style="margin-bottom: 16px; color: var(--text-soft);">
+            Start with phone-camera QR scanning, then add <a href="/products/handheld-reader/">Handheld / R6 Sled Readers</a> for 30+ ft portable scanning or <a href="/products/smart-reader/">HSR® Smart Readers</a> for automated water-trough and chute monitoring.
+          </p>
+          <img
+            src={dashboardImg.src}
+            alt={dashboardImg.alt}
+            width={dashboardImg.width}
+            height={dashboardImg.height}
+            style="border-radius: var(--r); border: 1px solid var(--line);"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="card-surface" id="pricing-trial">
+          <span class="eyebrow eyebrow--green">Trial &amp; Commercial Availability</span>
+          <h3>14-Day Free Trial — No Payment Required</h3>
+          <ul class="feat-list" style="margin-top: 14px; margin-bottom: 22px;">
+            <li><strong>Trial Terms:</strong> 14-day free evaluation period with no payment required during the trial.</li>
+            <li><strong>Unlimited Scale:</strong> Unlimited crew logins, ranch locations, pens, and head counts inside your account.</li>
+            <li><strong>Store Listing:</strong> Annual HerdView® App &amp; Data Insights subscription is currently listed at $228.00/year on <a href={EXTERNAL_URLS.shopProducts.softwareAnnual} target="_blank" rel="noopener noreferrer">shop.herdx.com ↗</a> (note: legacy staging pages referenced plans starting at $9.99/mo; confirm final tier structure with sales during your trial).</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer" class="btn btn-green">
+              Start Free Trial →
+            </a>
+            <a href="/schedule-demo/" class="btn btn-ghost-dark">Schedule Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Software FAQs</span>
+      <h2 style="margin-bottom: 24px;">Frequently asked questions about HerdView®.</h2>
+      <FaqAccordion items={softwareFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .subnav-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: var(--header-h);
+    z-index: 60;
+  }
+
+  .subnav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .subnav-inner a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--teal-ink);
+    text-decoration: none;
+  }
+
+  .subnav-inner a:hover {
+    color: var(--teal-deep);
+    text-decoration: underline;
+  }
+
+  .feat-list {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+</style>

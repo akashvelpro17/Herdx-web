@@ -1,0 +1,69 @@
+---
+import { SITE } from '../data/site';
+import { organizationSchema, websiteSchema } from '../utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  preloadHero?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/images/hero/hero-ranch-poster.webp',
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+  preloadHero = false,
+} = Astro.props;
+
+const canonicalUrl = canonicalPath.startsWith('http')
+  ? canonicalPath
+  : `${SITE.domain}${canonicalPath}`;
+
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
+
+const graphData = {
+  '@context': 'https://schema.org',
+  '@graph': [organizationSchema(), websiteSchema(), ...schemas],
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/icons/herdx-x-brand.svg" />
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="HerdX®" />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@HerdXInc" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Font Preloads -->
+<link rel="preload" href="/fonts/dm-sans-400-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/zilla-slab-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+{preloadHero && (
+  <link rel="preload" href="/images/hero/hero-ranch-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+)}
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graphData)} />

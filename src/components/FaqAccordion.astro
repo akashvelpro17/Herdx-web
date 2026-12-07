@@ -1,0 +1,134 @@
+---
+interface Item {
+  id?: string;
+  question: string;
+  directAnswer: string;
+  details?: string;
+  relatedLink?: { label: string; href: string };
+}
+
+interface Props {
+  items: Item[];
+  openFirst?: boolean;
+}
+
+const { items, openFirst = false } = Astro.props;
+---
+
+<div class="faq-list">
+  {items.map((item, idx) => (
+    <details class="faq-item" id={item.id} open={openFirst && idx === 0 ? true : undefined}>
+      <summary class="faq-q">
+        <span>{item.question}</span>
+        <span class="faq-plus" aria-hidden="true"></span>
+      </summary>
+      <div class="faq-a">
+        <p class="faq-direct"><strong>{item.directAnswer}</strong></p>
+        {item.details && <p>{item.details}</p>}
+        {item.relatedLink && (
+          <p class="faq-more">
+            <a
+              href={item.relatedLink.href}
+              target={item.relatedLink.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.relatedLink.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              {item.relatedLink.label} <span aria-hidden="true">{item.relatedLink.href.startsWith('http') ? '↗' : '→'}</span>
+            </a>
+          </p>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    cursor: pointer;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 600;
+    color: var(--teal-ink);
+    list-style: none;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .faq-plus::before,
+  .faq-plus::after {
+    content: '';
+    position: absolute;
+    background: var(--teal-deep);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .faq-plus::before {
+    top: 9px;
+    left: 2px;
+    right: 2px;
+    height: 2px;
+  }
+
+  .faq-plus::after {
+    left: 9px;
+    top: 2px;
+    bottom: 2px;
+    width: 2px;
+  }
+
+  .faq-item[open] .faq-plus::after {
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+
+  .faq-a {
+    padding: 0 24px 22px;
+    border-top: 1px solid var(--cream-2);
+    color: var(--text-soft);
+    font-size: 0.98rem;
+  }
+
+  .faq-a p {
+    margin-top: 12px;
+  }
+
+  .faq-direct {
+    color: var(--text);
+  }
+
+  .faq-more a {
+    font-weight: 600;
+    color: var(--teal-deep);
+    text-decoration: none;
+  }
+
+  .faq-more a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import { SOLUTIONS_DATA } from '../../data/solutions';
+
+const solution = SOLUTIONS_DATA.find((s) => s.slug === 'backgrounders')!;
+---
+
+<SolutionTemplate
+  solution={solution}
+  seoTitle="Stocker & Backgrounding Cattle Management Software | HerdX®"
+  seoDescription="Track cattle receiving, RFID counts, treatment costs, weight gain, average daily gain (ADG), source performance, and closeouts with HerdX® backgrounder solutions."
+  secondaryImage="/images/ranch/cattle-at-water-hsr.webp"
+  secondaryAlt="HerdView Smart Reader monitoring cattle at pasture water trough"
+/>

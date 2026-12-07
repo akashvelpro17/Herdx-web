@@ -1,0 +1,60 @@
+---
+import type { ProductSpec } from '../data/products';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  specs: ProductSpec[];
+  note?: string;
+}
+
+const { title, eyebrow = 'Verified Specifications', specs, note } = Astro.props;
+---
+
+<div class="spec-block">
+  <span class="eyebrow">{eyebrow}</span>
+  <h2>{title}</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <caption class="sr-only">{title}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Specification</th>
+          <th scope="col">Verified Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        {specs.map((row) => (
+          <tr>
+            <th scope="row" class="spec-label">{row.label}</th>
+            <td>{row.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {note && <p class="spec-note">{note}</p>}
+</div>
+
+<style>
+  .spec-block h2 {
+    margin-bottom: 22px;
+  }
+
+  .spec-label {
+    background: transparent !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.96rem !important;
+    font-weight: 600 !important;
+    color: var(--teal-ink);
+    width: 34%;
+  }
+
+  .spec-note {
+    margin-top: 12px;
+    font-size: 0.86rem;
+    color: var(--text-soft);
+  }
+</style>

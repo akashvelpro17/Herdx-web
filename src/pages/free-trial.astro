@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../data/site';
+import { getAsset } from '../utils/assets';
+import { breadcrumbSchema, faqSchema } from '../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Free Trial', href: '/free-trial/' },
+];
+
+const trialFaqs = [
+  {
+    id: 'trial-length',
+    question: 'How long is the HerdView® free trial and is payment required to start?',
+    directAnswer:
+      'The HerdView® free trial runs for 14 days, and no payment is required during the 14-day trial period.',
+    details:
+      'In accordance with the HerdX® Application End-User License Agreement, following the 14-day trial period you are given the option to subscribe to continue using the HerdView® application.',
+  },
+  {
+    id: 'trial-hardware',
+    question: 'Do I need HerdX® RFID hardware to try the software?',
+    directAnswer:
+      'No. You can test animal inventory, treatment logging, health records, and HerdView® Insights during your free trial using iOS, Android, or desktop web before ordering tags or readers.',
+  },
+  {
+    id: 'trial-limits',
+    question: 'Are there limits on crew logins, sites, or head counts?',
+    directAnswer:
+      'HerdView® supports unlimited users, ranch sites, pens/pastures, and cattle records inside your organization.',
+  },
+];
+
+const appPreview = getAsset('/images/app/ipad-dashboard.webp');
+const mobilePreview = getAsset('/images/app/herdview-inventory-mockup.webp');
+---
+
+<BaseLayout
+  title="14-Day Free Trial — Cattle Management Software | HerdX®"
+  description="Start a 14-day free trial of HerdView® cattle management software with no payment required during the trial period. Manage inventory, health records, treatments, and reporting."
+  canonicalPath="/free-trial/"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(trialFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  showGlobalCta={false}
+>
+  <PageHero
+    eyebrow="14-Day Free Trial · No Payment Required"
+    title="Start Managing Your Herd With HerdX®."
+    description="Create your HerdView® organization in minutes and evaluate cattle inventory, health and treatment logging, daily chute workflows, and web reporting for 14 days—with no payment required during the trial."
+    breadcrumbs={breadcrumbs}
+    image="/images/app/ipad-dashboard.webp"
+    imageAlt="HerdView cattle management software dashboard running on tablet"
+    containImage={true}
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">What You Can Evaluate</span>
+        <h2>Explore the full HerdView® workflow on iOS, Android, and Web.</h2>
+        <p class="lead">
+          Your free trial gives your team direct access to the production HerdView® application at{' '}
+          <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer">webapp.herdx.com</a>{' '}
+          so you can test real ranch records with zero obligation.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-surface">
+          <h3>Animal Inventory &amp; Records</h3>
+          <p>
+            Set up ranch sites, pens, and pastures, create individual animal profiles, link secondary visual or USDA 840 IDs, and import existing records.
+          </p>
+        </div>
+        <div class="card-surface">
+          <h3>Health, Treatments &amp; Protocols</h3>
+          <p>
+            Configure common medications, track treatment dates and withdrawal periods, and test Express or Regular chute processing modes.
+          </p>
+        </div>
+        <div class="card-surface">
+          <h3>Operational Reporting &amp; Insights</h3>
+          <p>
+            Review herd counts, treatment logs, transfers, and downloadable reports in HerdView® Insights on your desktop web browser.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="wrap split-grid">
+      <div>
+        <span class="eyebrow eyebrow--green">Verified Trial Terms &amp; Steps</span>
+        <h2>How the 14-day HerdView® free trial works.</h2>
+        <ol class="trial-steps">
+          <li>
+            <strong>1. Create your account:</strong> Register at{' '}
+            <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer">webapp.herdx.com/#/signup</a>{' '}
+            using your email and organization details.
+          </li>
+          <li>
+            <strong>2. Explore for 14 days without payment:</strong> Add your crew logins, set up pens/pastures, and test mobile + web workflows. No payment is required during the 14-day evaluation period.
+          </li>
+          <li>
+            <strong>3. Add RFID tags or hardware when ready:</strong> If you want UHF ear tags, Handheld/Sled readers, or Smart Readers for Area Monitoring, order directly from{' '}
+            <a href={EXTERNAL_URLS.shop} target="_blank" rel="noopener noreferrer">shop.herdx.com ↗</a>.
+          </li>
+          <li>
+            <strong>4. Choose your post-trial plan:</strong> After 14 days, HerdX® provides the option to activate a paid subscription (or review terms before subscribing).
+          </li>
+        </ol>
+
+        <div class="trial-cta-row">
+          <a
+            href={EXTERNAL_URLS.freeTrialSignup}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-green btn--lg"
+          >
+            Start Free Trial →
+          </a>
+          <a href="/schedule-demo/" class="btn btn-ghost-dark btn--lg">
+            Schedule Live Demo
+          </a>
+        </div>
+      </div>
+
+      <div class="photo-contain">
+        <img
+          src={mobilePreview.src}
+          alt={mobilePreview.alt}
+          width={mobilePreview.width}
+          height={mobilePreview.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Trial Questions</span>
+      <h2 style="margin-bottom: 24px;">Frequently asked questions about the free trial.</h2>
+      <FaqAccordion items={trialFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 36px;
+  }
+
+  .section-intro h2 {
+    margin-bottom: 12px;
+  }
+
+  .card-surface h3 {
+    margin-bottom: 10px;
+  }
+
+  .card-surface p {
+    color: var(--text-soft);
+  }
+
+  .trial-steps {
+    margin: 22px 0 28px;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text);
+  }
+
+  .trial-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+</style>

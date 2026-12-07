@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { breadcrumbSchema } from '../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy Policy', href: '/privacy-policy/' },
+];
+
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'collected', label: 'What Information Is Collected' },
+  { id: 'use', label: 'How Information Is Used' },
+  { id: 'sharing', label: 'Sharing Personal Information' },
+  { id: 'security', label: 'Security' },
+  { id: 'cookies', label: 'Cookies' },
+  { id: 'accuracy', label: 'Accuracy & Changes' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy | HerdX®"
+  description="Review the HerdX® website Privacy Policy covering information collection, usage, security, cookies, and account updates."
+  canonicalPath="/privacy-policy/"
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+  showGlobalCta={false}
+>
+  <PageHero
+    eyebrow="Legal Documentation"
+    title="Privacy Policy"
+    description="Recovered from the existing HerdX® policy (last updated June 19, 2023) with improved readability and structured navigation."
+    breadcrumbs={breadcrumbs}
+    tone="charcoal"
+  />
+
+  <section class="section section-sand">
+    <div class="wrap legal-grid">
+      <aside class="legal-toc" aria-label="Privacy policy sections">
+        <div class="toc-box">
+          <h2>Contents</h2>
+          <ul>
+            {sections.map((s) => (
+              <li><a href={`#${s.id}`}>{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="legal-doc prose">
+        <div class="legal-flag" role="note">
+          <strong>Pre-Launch Legal Review Notice:</strong> The text below preserves the existing approved Privacy Policy from the prior HerdX® site verbatim in meaning (updating the staging email reference to <code>info@herdx.com</code>). Before final launch, legal review is recommended to clean up legacy hospitality template wording in sections 3.2, 3.4, and 4.4 (e.g., references to “venue, golf club, restaurant”) and verify alignment with the 2026 HerdView® App EULA and active cookie/GTM settings.
+        </div>
+
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>
+            The terms used in this Privacy Policy shall have the same meaning as those used in the <a href="/terms-conditions/">Terms and Conditions</a>.
+          </p>
+          <p>
+            At HerdX we respect your privacy and we take care to protect the information you provide to us. This policy describes how information is gathered and used by HerdX in the operation of this Website.
+          </p>
+        </section>
+
+        <section id="collected">
+          <h2>What Information Is Collected</h2>
+          <p>
+            We ask you for information to help identify you, including, but not limited to, first and last name, date of birth, home or other physical address, email address or other contact information. This is all information which we consider to be “Personal Information” and you will be asked to provide this when you open an account and occasionally at other times when you use the Website or app.
+          </p>
+          <h3>Other Information You Should Consider</h3>
+          <ul>
+            <li>If you contact us, we may keep a record of that correspondence.</li>
+            <li>We may also ask you to complete surveys that we use for research purposes, although you do not have to respond to them.</li>
+            <li>Details of transactions you carry out through our site and of the fulfilment of your orders.</li>
+            <li>Details of your visits to our site (including, but not limited to, traffic data, location data, weblogs and other communication data, whether this is required for our own billing purposes or otherwise) and the resources that you access.</li>
+          </ul>
+        </section>
+
+        <section id="use">
+          <h2>What Types of Information Do We and Our Affiliates Collect From You?</h2>
+          <p>By entering your Personal Information on the Website and mobile application, you accept that HerdX may retain your Personal Information and use it to:</p>
+          <ul>
+            <li>Process your registration on our Sites, including verifying your information to ensure its accuracy and validity.</li>
+            <li>Fulfill your requests (e.g., to allow you to order food through our venue, golf club, restaurant and other partners, and have it delivered to you, or to provide you with information that you request). <em>[Flagged for legal cleanup]</em></li>
+            <li>Fulfill your purchases (e.g., to process credit card payments in connection with your order).</li>
+            <li>Customize content on our Sites (e.g., the venue, golf club, restaurant and other partners that will deliver to your location). <em>[Flagged for legal cleanup]</em></li>
+            <li>Send you important information regarding the Sites, such as certain changes to our terms, conditions, policies and/or other administrative information. Because this information may be material to your use of the Sites, you may not opt out of receiving such communications.</li>
+            <li>Inform you of products, programs, services and promotions that we believe may be of interest to you and to permit you to participate in sweepstakes, contests and similar promotions (collectively, “Promotions”).</li>
+            <li>Permit you to refer us to your friends so that we may send them a promotional offer through the Sites. If you wish to use this feature, you may be required to provide us with, and we may use, your friend’s name and email address.</li>
+            <li>Support internal business purposes, such as data analysis, audits, developing new products, enhancing our website, improving our services, identifying usage trends and determining the effectiveness of our promotional campaigns.</li>
+            <li>Support purposes disclosed at the time you provide your Personal Information or as otherwise set forth in this Privacy Policy.</li>
+          </ul>
+        </section>
+
+        <section id="sharing">
+          <h2>How Do We and Our Affiliates Share Your Personal Information With Others?</h2>
+          <ul>
+            <li>To provide services, or to enable third-party service providers to provide services, such as payment processing, website hosting, data analysis, infrastructure provisioning, IT services, customer service, email delivery services, and other similar services.</li>
+            <li>To third parties such as attorneys, collection agencies, tribunals or law enforcement authorities pursuant to valid requests in connection with alleged violations of HerdX’s Terms of Use or other alleged contract violations, actual or alleged infringement, actual or suspected harm to persons or property, or alleged violations of laws, rules or regulations.</li>
+            <li>To detect, prevent or otherwise address actual or suspected fraud, security or technical issues, and to verify your purchase to holder(s) of any credit card(s) or other payment account(s) used to place order(s) through your account.</li>
+            <li>As required to fulfill your order (e.g., to our restaurant partners to enable them to fulfill your order). <em>[Flagged for legal cleanup]</em></li>
+            <li>To identify you to any person to whom you send messages through the Sites and Applications.</li>
+            <li>To third-party sponsors of Promotions, or otherwise in accordance with the rules applicable to such Promotions.</li>
+            <li>To an affiliate or other third party in the event of any reorganization, merger, sale, joint venture, assignment, transfer or other disposition of all or any portion of our business, assets or stock.</li>
+            <li>As we believe to be appropriate under applicable law, to comply with legal process, respond to public and government authorities, enforce our terms and conditions, protect operations, rights, privacy, safety or property, pursue remedies, and for recordkeeping purposes.</li>
+          </ul>
+          <p>
+            <strong>Unsubscribe:</strong> If you do not wish to receive marketing-related emails from us, you may unsubscribe from receiving them by clicking on the “unsubscribe” link at the bottom of any of those emails. If at any time you wish us to stop processing your information for the above purposes, please contact us at <a href="mailto:info@herdx.com">info@herdx.com</a> (updated from staging address) and we will take the appropriate steps to stop doing so. Please note that this may mean that your account will have to be closed.
+          </p>
+        </section>
+
+        <section id="security">
+          <h2>Security</h2>
+          <p>
+            The Personal Information that you are required to give during the HerdX registration process is encrypted for protection. All of our users’ information, not just sensitive information, is stored on servers in secure operating environments. You expressly consent to us transferring your Personal Information to, and storing it on, servers located outside of the United States, United Kingdom and/or the European Economic Area (“Other Territories”). As part of this process we may transfer your personal information to our holding and subsidiary companies, any of our partners, associated parties and service providers.
+          </p>
+          <p>
+            Unfortunately, the transmission of information via the internet is not completely secure. Although we will do our best to protect your personal data, we cannot guarantee the security of your data transmitted to our Website; any transmission is at your own risk. Once we have received your information, we will use strict procedures and security features to try to prevent unauthorized access.
+          </p>
+        </section>
+
+        <section id="cookies">
+          <h2>Cookies</h2>
+          <p>
+            This website uses cookies to better the user’s experience while visiting the website. Cookies are small files saved to the user’s computer’s hard drive that track, save and store information about the user’s interactions and usage of the website. Users who wish to deny the use and saving of cookies may adjust their browser security settings or manage preferences through the site’s Cookie Preferences control.
+          </p>
+          <p>
+            Where analytics tracking such as Google Analytics / Google Tag Manager is configured, cookies are only activated according to your consent choice.
+          </p>
+        </section>
+
+        <section id="accuracy">
+          <h2>Accuracy &amp; Changes to Privacy Policy</h2>
+          <p>
+            We will endeavour to ensure that the information we hold is accurate, relevant and up to date. You may update some of your Personal Information at any time by logging in and going to the “My Account” section, or by contacting <a href="mailto:info@herdx.com">info@herdx.com</a>.
+          </p>
+          <p>
+            If we decide to change our privacy policy we will post those changes here so that you are aware of any changes. If you have any questions about the security of our website, or the information we hold on you, please contact us.
+          </p>
+          <p><strong>Last update:</strong> 6/19/23 (recovered from prior website; pending post-launch legal confirmation).</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-grid {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+  }
+
+  .toc-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 20px;
+  }
+
+  .toc-box h2 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+
+  .toc-box ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  .toc-box a {
+    color: var(--teal-deep);
+    text-decoration: none;
+  }
+
+  .toc-box a:hover {
+    text-decoration: underline;
+  }
+
+  .legal-doc {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(24px, 4vw, 44px);
+  }
+
+  .legal-flag {
+    background: #fff7e6;
+    border: 1px solid #e3c27a;
+    border-left: 4px solid var(--amber-brand);
+    border-radius: var(--r-sm);
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+    color: #5b3b00;
+  }
+
+  @media (max-width: 900px) {
+    .legal-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .legal-toc {
+      position: static;
+    }
+  }
+</style>

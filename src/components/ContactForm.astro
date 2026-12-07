@@ -1,0 +1,340 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  heading?: string;
+  subcopy?: string;
+  defaultEnquiry?: string;
+}
+
+const {
+  heading = 'Send Us a Message',
+  subcopy = 'Tell us about your cattle operation and our Dallas team will follow up.',
+  defaultEnquiry = 'Product inquiry',
+} = Astro.props;
+
+const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT || '';
+---
+
+<div class="contact-form-card">
+  <h2>{heading}</h2>
+  <p class="form-sub">{subcopy}</p>
+
+  <form
+    class="herdx-form"
+    id="herdx-contact-form"
+    data-endpoint={endpoint}
+    data-email={SITE.email}
+    novalidate
+  >
+    <!-- Honeypot anti-spam -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="cf-website">Leave this field empty</label>
+      <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="cf-first">First name <span aria-hidden="true">*</span></label>
+        <input id="cf-first" name="firstName" type="text" required autocomplete="given-name" />
+        <span class="field-err" id="err-first"></span>
+      </div>
+
+      <div class="field">
+        <label for="cf-last">Last name <span aria-hidden="true">*</span></label>
+        <input id="cf-last" name="lastName" type="text" required autocomplete="family-name" />
+        <span class="field-err" id="err-last"></span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+        <input id="cf-email" name="email" type="email" required autocomplete="email" />
+        <span class="field-err" id="err-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="cf-phone">Phone (optional)</label>
+        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="cf-op">Operation type <span aria-hidden="true">*</span></label>
+        <select id="cf-op" name="operationType" required>
+          <option value="">Select operation type</option>
+          <option value="Cow-Calf">Cow-Calf Operation</option>
+          <option value="Backgrounder / Stocker">Backgrounder / Stocker</option>
+          <option value="Feedlot">Feedlot</option>
+          <option value="Beef-on-Dairy">Beef-on-Dairy</option>
+          <option value="Multi-Site / Other">Multi-Site / Other</option>
+        </select>
+        <span class="field-err" id="err-op"></span>
+      </div>
+
+      <div class="field">
+        <label for="cf-enquiry">Inquiry type <span aria-hidden="true">*</span></label>
+        <select id="cf-enquiry" name="enquiryType" required>
+          <option value="Product inquiry" selected={defaultEnquiry === 'Product inquiry'}>Product inquiry</option>
+          <option value="Sales & pricing" selected={defaultEnquiry === 'Sales & pricing'}>Sales &amp; pricing</option>
+          <option value="Live demo" selected={defaultEnquiry === 'Live demo'}>Live demo</option>
+          <option value="Technical support" selected={defaultEnquiry === 'Technical support'}>Technical support</option>
+          <option value="Hardware purchasing" selected={defaultEnquiry === 'Hardware purchasing'}>Hardware purchasing</option>
+        </select>
+        <span class="field-err" id="err-enquiry"></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+      <textarea id="cf-message" name="message" rows="4" required placeholder="Share your herd size, goals, or questions..."></textarea>
+      <span class="field-err" id="err-message"></span>
+    </div>
+
+    <p class="form-privacy">
+      By submitting this form, you acknowledge our <a href="/privacy-policy/">Privacy Policy</a> and{' '}
+      <a href="/terms-conditions/">Terms &amp; Conditions</a>.
+    </p>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-green" id="cf-submit">
+        <span class="submit-label">Send Message →</span>
+      </button>
+    </div>
+
+    <div class="form-status" id="cf-status" role="status" aria-live="polite" hidden></div>
+  </form>
+</div>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('herdx-contact-form');
+    if (!form) return;
+
+    const statusEl = document.getElementById('cf-status');
+    const submitBtn = document.getElementById('cf-submit');
+    const submitLabel = submitBtn?.querySelector('.submit-label');
+
+    const fields = [
+      { id: 'cf-first', err: 'err-first', msg: 'Please enter your first name.' },
+      { id: 'cf-last', err: 'err-last', msg: 'Please enter your last name.' },
+      { id: 'cf-email', err: 'err-email', msg: 'Please enter a valid email address.' },
+      { id: 'cf-op', err: 'err-op', msg: 'Please select an operation type.' },
+      { id: 'cf-enquiry', err: 'err-enquiry', msg: 'Please select an inquiry type.' },
+      { id: 'cf-message', err: 'err-message', msg: 'Please enter a short message.' },
+    ];
+
+    const clearErrors = () => {
+      fields.forEach((f) => {
+        const input = document.getElementById(f.id);
+        const errEl = document.getElementById(f.err);
+        if (input) input.removeAttribute('aria-invalid');
+        if (errEl) errEl.textContent = '';
+      });
+    };
+
+    const setStatus = (type, html) => {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.className = `form-status form-status--${type}`;
+      statusEl.innerHTML = html;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+      if (statusEl) statusEl.hidden = true;
+
+      const hp = document.getElementById('cf-website');
+      if (hp && hp.value.trim()) return;
+
+      let valid = true;
+      const payload = {};
+      for (const f of fields) {
+        const el = document.getElementById(f.id);
+        const errEl = document.getElementById(f.err);
+        const val = (el?.value || '').trim();
+        const emailBad = f.id === 'cf-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!val || emailBad) {
+          valid = false;
+          if (el) el.setAttribute('aria-invalid', 'true');
+          if (errEl) errEl.textContent = f.msg;
+        }
+        if (el?.name) payload[el.name] = val;
+      }
+      const phoneEl = document.getElementById('cf-phone');
+      payload.phone = (phoneEl?.value || '').trim();
+
+      if (!valid) {
+        setStatus('error', 'Please complete the highlighted required fields.');
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint || '';
+      const fallbackEmail = form.dataset.email || 'info@herdx.com';
+
+      if (!endpoint) {
+        const subject = encodeURIComponent(`[HerdX Contact] ${payload.enquiryType} — ${payload.firstName} ${payload.lastName}`);
+        const body = encodeURIComponent(
+          `Name: ${payload.firstName} ${payload.lastName}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'Not provided'}\nOperation: ${payload.operationType}\nInquiry: ${payload.enquiryType}\n\nMessage:\n${payload.message}`
+        );
+        setStatus(
+          'warning',
+          `<strong>Form endpoint is not yet connected in this environment.</strong> No submission was sent to a server. You can <a href="mailto:${fallbackEmail}?subject=${subject}&body=${body}">open this message in your email app (${fallbackEmail})</a>, call <a href="tel:+18444373948">(844) 437-3948</a>, or <a href="/schedule-demo/">book directly via Calendly</a>.`
+        );
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        setStatus('success', 'Thank you. Your inquiry has been received by the HerdX® team.');
+      } catch {
+        setStatus(
+          'error',
+          `We could not send your form right now. Please email <a href="mailto:${fallbackEmail}">${fallbackEmail}</a> or call <a href="tel:+18444373948">(844) 437-3948</a>.`
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Send Message →';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .contact-form-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(24px, 4vw, 38px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-form-card h2 {
+    margin-bottom: 8px;
+  }
+
+  .form-sub {
+    color: var(--text-soft);
+    margin-bottom: 24px;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--teal-ink);
+  }
+
+  .field label span {
+    color: var(--terra-deep);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-sm);
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--teal-deep);
+    background: var(--white);
+  }
+
+  .field [aria-invalid='true'] {
+    border-color: var(--terra-deep);
+    background: #fff7f5;
+  }
+
+  .field-err {
+    font-size: 0.82rem;
+    color: var(--terra-deep);
+    min-height: 1em;
+  }
+
+  .form-privacy {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .form-status {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: var(--r-sm);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .form-status--success {
+    background: #e9f5ec;
+    border: 1px solid var(--green-deep);
+    color: #194524;
+  }
+
+  .form-status--warning {
+    background: #fff6e6;
+    border: 1px solid #d18e19;
+    color: #5a3a00;
+  }
+
+  .form-status--error {
+    background: #fdeee9;
+    border: 1px solid var(--terra-deep);
+    color: #7d2310;
+  }
+
+  @media (max-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

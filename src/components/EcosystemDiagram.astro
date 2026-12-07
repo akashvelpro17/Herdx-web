@@ -1,0 +1,121 @@
+---
+const nodes = [
+  {
+    step: '01',
+    title: 'Identify with RFID Tags',
+    detail: 'Passive UHF ear tags (or paired UHF + USDA 840 LF sets) bind every animal to a unique 15-digit ID and QR code.',
+    href: '/products/rfid-cattle-tags/',
+    color: 'teal',
+  },
+  {
+    step: '02',
+    title: 'Capture via Readers or Phone',
+    detail: 'Read cattle automatically at water troughs/chutes with solar HSR® units, from the pickup with Handheld/Sled readers, or via phone camera.',
+    href: '/products/smart-reader/',
+    color: 'amber',
+  },
+  {
+    step: '03',
+    title: 'Manage in HerdView®',
+    detail: 'Inventory, chute treatments, breeding, calving, feed rations, and transfers sync across iOS, Android, and Web—online or offline.',
+    href: '/products/cattle-management-software/',
+    color: 'green',
+  },
+  {
+    step: '04',
+    title: 'Act on Insights & Alerts',
+    detail: 'Area Monitoring flags missing water/feed attendance sooner while HerdView® Insights surfaces source performance, ADG, and closeout margins.',
+    href: '/products/herdview-insights/',
+    color: 'terra',
+  },
+];
+---
+
+<div class="eco-diagram" role="region" aria-label="HerdX connected livestock ecosystem workflow">
+  {nodes.map((node) => (
+    <a href={node.href} class={`eco-node eco-node--${node.color}`}>
+      <span class="eco-step">{node.step}</span>
+      <h3>{node.title}</h3>
+      <p>{node.detail}</p>
+      <span class="eco-link">Explore →</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .eco-diagram {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .eco-node {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal-deep);
+    border-radius: var(--r);
+    padding: 24px 22px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .eco-node--amber {
+    border-top-color: var(--amber-brand);
+  }
+
+  .eco-node--green {
+    border-top-color: var(--green-deep);
+  }
+
+  .eco-node--terra {
+    border-top-color: var(--terra-deep);
+  }
+
+  .eco-node:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .eco-step {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--teal-deep);
+    margin-bottom: 10px;
+  }
+
+  .eco-node h3 {
+    font-size: 1.24rem;
+    margin-bottom: 10px;
+  }
+
+  .eco-node p {
+    font-size: 0.93rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .eco-link {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--teal-deep);
+  }
+
+  @media (max-width: 1024px) {
+    .eco-diagram {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .eco-diagram {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

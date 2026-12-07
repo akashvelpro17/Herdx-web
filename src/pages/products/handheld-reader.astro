@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { HHR_SPECS } from '../../data/products';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema, productSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: 'Handheld & Sled Readers', href: '/products/handheld-reader/' },
+];
+
+const bothImg = getAsset('/images/hardware/hhr-and-sled.webp');
+const androidHhr = getAsset('/images/hardware/handheld-reader.webp');
+const sledImg = getAsset('/images/hardware/sled-reader.webp');
+const dropImg = getAsset('/images/hardware/hhr-drop-tested.webp');
+const mouldImg = getAsset('/images/hardware/hhr-strong-mould.webp');
+const glassImg = getAsset('/images/hardware/hhr-gorilla-glass.webp');
+
+const hhrFaqs = [
+  {
+    id: 'hhr-vs-sled',
+    question: 'Should I choose the Android HHR™ or the R6 Sled Reader?',
+    directAnswer:
+      'Choose the Android HHR™ ($1,295) if you want an all-in-one rugged handheld built for wet/gloved ranch work, or the R6 Sled Reader ($945) if you want to pair UHF scanning with your own iOS or Android phone.',
+  },
+  {
+    id: 'hhr-range',
+    question: 'How far can HerdX® portable readers scan UHF cattle ear tags?',
+    directAnswer:
+      'Both portable options deliver UHF reading distances in excess of 30 feet, enabling fast counting from trucks, pens, and alleys.',
+  },
+  {
+    id: 'hhr-locator',
+    question: 'Can a Handheld Reader help me find one specific animal inside a crowded pen?',
+    directAnswer:
+      'Yes. The Animal/Tag Locator feature lets crews locate a specific tagged animal inside pens or pastures without reading every visual tag manually.',
+  },
+];
+---
+
+<BaseLayout
+  title="Handheld RFID Cattle Reader (HHR™) & R6 Sled Reader | HerdX®"
+  description="Portable UHF RFID cattle ear tag readers with 30+ ft read range in dedicated rugged Android HHR™ and iOS/Android BYOD R6 Sled Reader models."
+  canonicalPath="/products/handheld-reader/"
+  ogImage="/images/hardware/handheld-reader.webp"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    productSchema({
+      name: 'HerdView® Handheld Reader (HHR™) & R6 Sled Reader',
+      description:
+        'Portable long-range UHF RFID cattle ear tag readers with 30+ ft read distance for counting sessions, chute work, animal location, and transfers.',
+      url: '/products/handheld-reader/',
+      image: '/images/hardware/handheld-reader.webp',
+    }),
+    faqSchema(hhrFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Carry HerdView® Into Every Pen & Pasture"
+  ctaDescription="Shop the Android HHR™ or R6 Sled Reader on shop.herdx.com or schedule a live demo to see portable scanning in action."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="Portable UHF RFID Readers"
+    title="Cattle Identification. Wherever You Work."
+    description="Compact, rugged, and built for over 30 feet of UHF reading distance. Count herds from the pickup cab, pull records chute-side, and locate individual cattle in pens using either the all-in-one Android HHR™ or the R6 Sled Reader paired with your own phone."
+    breadcrumbs={breadcrumbs}
+    image="/images/hardware/hhr-and-sled.webp"
+    imageAlt={bothImg.alt}
+    containImage={true}
+    primaryCta={{
+      label: 'Shop Handheld Reader',
+      href: EXTERNAL_URLS.shopProducts.handheldReader,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Shop R6 Sled Reader ↗',
+      href: EXTERNAL_URLS.shopProducts.sledReader,
+      external: true,
+    }}
+  />
+
+  <!-- Two Distinct Reader Models -->
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">Two Portable Models</span>
+        <h2>Choose a dedicated ranch handheld or bring your own phone.</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="model-card">
+          <div class="model-img">
+            <img src={androidHhr.src} alt={androidHhr.alt} width={androidHhr.width} height={androidHhr.height} loading="lazy" />
+          </div>
+          <div class="model-body">
+            <span class="tag-pill">Option 01 · Dedicated Device ($1,295.00)</span>
+            <h3>Android Handheld Reader (HHR™)</h3>
+            <p>
+              All-in-one rugged UHF RFID reader running HerdView® natively on an integrated Android touchscreen engineered for dusty chutes and wet gloves.
+            </p>
+            <ul>
+              <li>Over 30-foot UHF read range</li>
+              <li>Corning® Gorilla® Glass touch display usable with wet or gloved hands</li>
+              <li>Drop-tested 4.92 ft (1.5 m) onto concrete &amp; 1,000 tumble tested</li>
+            </ul>
+            <a href={EXTERNAL_URLS.shopProducts.handheldReader} target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+              Shop Android Handheld ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="model-card" id="sled-reader">
+          <div class="model-img">
+            <img src={sledImg.src} alt={sledImg.alt} width={sledImg.width} height={sledImg.height} loading="lazy" />
+          </div>
+          <div class="model-body">
+            <span class="tag-pill">Option 02 · BYOD iOS &amp; Android ($945.00)</span>
+            <h3>R6 Sled Reader (Sled HHR™)</h3>
+            <p>
+              Pairs wirelessly with your existing iPhone, iPad, or Android smartphone or tablet so crews can run full HerdView® mobile workflows with high-speed UHF range.
+            </p>
+            <ul>
+              <li>Works with both Apple iOS and Android devices</li>
+              <li>Full access to Inventory, Counting Sessions, Transfers &amp; Tag Locator</li>
+              <li>Compact, balanced grip for pasture and alley work</li>
+            </ul>
+            <a href={EXTERNAL_URLS.shopProducts.sledReader} target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+              Shop R6 Sled Reader ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Durability Highlights -->
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--terra">Engineered for Ranch Conditions</span>
+        <h2>Built to survive concrete drops, dust, and wet gloves.</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-surface dur-card">
+          <img src={dropImg.src} alt={dropImg.alt} width={dropImg.width} height={dropImg.height} loading="lazy" />
+          <h3>Drop-Tested Hardware</h3>
+          <p>Main body withstands drops onto concrete from up to 4.92 ft (1.5 m) and 1,000 consecutive 1.6 ft (0.5 m) tumbles.</p>
+        </div>
+
+        <div class="card-surface dur-card">
+          <img src={mouldImg.src} alt={mouldImg.alt} width={mouldImg.width} height={mouldImg.height} loading="lazy" />
+          <h3>Shock-Proof Two-K Enclosure</h3>
+          <p>Molded Two-K injection housing with anti-fingerprint coated scan head glass protects electronics from alley impacts.</p>
+        </div>
+
+        <div class="card-surface dur-card">
+          <img src={glassImg.src} alt={glassImg.alt} width={glassImg.width} height={glassImg.height} loading="lazy" />
+          <h3>Glove &amp; Wet-Screen Ready</h3>
+          <p>Corning® Gorilla® Glass capacitive touch panel responds reliably with wet fingers or work gloves in all weather.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="section section-white">
+    <div class="wrap">
+      <SpecTable title="Handheld &amp; R6 Sled Reader Specifications" specs={HHR_SPECS} />
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Handheld Reader FAQs</span>
+      <h2 style="margin-bottom: 24px;">Common questions about portable readers.</h2>
+      <FaqAccordion items={hhrFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 34px;
+  }
+
+  .model-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .model-img {
+    background: var(--cream);
+    padding: 26px;
+    height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .model-img img {
+    max-height: 240px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .model-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    align-items: flex-start;
+  }
+
+  .model-body p {
+    color: var(--text-soft);
+  }
+
+  .model-body ul {
+    padding-left: 1.2rem;
+    margin-bottom: 10px;
+    flex: 1;
+  }
+
+  .dur-card {
+    text-align: left;
+  }
+
+  .dur-card img {
+    height: 150px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto 16px;
+  }
+
+  .dur-card h3 {
+    margin-bottom: 8px;
+  }
+
+  .dur-card p {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+  }
+</style>

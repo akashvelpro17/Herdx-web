@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  const newsPosts = all.filter((entry) => entry.data.section === 'news');
+  return newsPosts.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, all },
+  }));
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+
+const relatedPosts = all
+  .filter((p) => p.id !== entry.id)
+  .sort((a, b) => b.data.publishDate.localeCompare(a.data.publishDate))
+  .slice(0, 3)
+  .map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    href: `/${p.data.section}/${p.data.slug}/`,
+    category: p.data.category,
+    publishDate: p.data.publishDate,
+    author: p.data.author,
+    heroImage: p.data.heroImage,
+    heroAlt: p.data.heroAlt,
+    readingMinutes: p.data.readingMinutes,
+  }));
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalPath={`/news/${entry.data.slug}/`}
+  section={entry.data.section}
+  category={entry.data.category}
+  publishDate={entry.data.publishDate}
+  updatedDate={entry.data.updatedDate}
+  author={entry.data.author}
+  heroImage={entry.data.heroImage}
+  heroAlt={entry.data.heroAlt}
+  readingMinutes={entry.data.readingMinutes}
+  tags={entry.data.tags}
+  relatedPosts={relatedPosts}
+>
+  <Content />
+</ArticleLayout>

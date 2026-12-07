@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { EXTERNAL_URLS } from '../../data/site';
+import { OPERATION_CAPABILITY_MATRIX, SOLUTIONS_DATA } from '../../data/solutions';
+import { getAsset } from '../../utils/assets';
+import { breadcrumbSchema, faqSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Solutions', href: '/solutions/' },
+];
+
+const solFaqs = [
+  {
+    id: 'sol-fit',
+    question: 'Does HerdX® require different software for cow-calf vs. feedlot operations?',
+    directAnswer:
+      'No. Every operation runs inside HerdView® using the workflows suited to its sector—from calving and breeding records to feed rations, pen counts, and closeout reporting.',
+  },
+  {
+    id: 'sol-scale',
+    question: 'What herd sizes can HerdX® support?',
+    directAnswer:
+      'HerdX® supports operations from 10 head up to 100,000+ head across single or multiple ranch and yard locations with unlimited crew logins.',
+  },
+  {
+    id: 'sol-hardware',
+    question: 'Can I start with HerdView® software and add RFID readers later?',
+    directAnswer:
+      'Yes. Producers can begin with HerdView® and QR/barcode tag scanning on a smartphone, then add Handheld Readers, Sled Readers, or solar HSR® Smart Readers as needed.',
+  },
+];
+---
+
+<BaseLayout
+  title="Cattle Management Solutions by Operation | HerdX®"
+  description="Explore HerdX® cattle management solutions for cow-calf operations, backgrounders and stockers, feedlots, and beef-on-dairy producers."
+  canonicalPath="/solutions/"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(solFaqs.map((f) => ({ question: f.question, answer: f.directAnswer }))),
+  ]}
+  ctaHeading="Find the Right Setup for Your Herd"
+  ctaDescription="Start a 14-day free trial of HerdView® or schedule a live walkthrough tailored to your cattle operation."
+  ctaShowShop={true}
+>
+  <PageHero
+    eyebrow="Cattle Management Solutions"
+    title="Built for the Way You Raise Cattle."
+    description="Whether you manage spring-calving cows on pasture, precondition stocker calves, run feedlot bunks, or trace beef-on-dairy calves across facilities, HerdX® connects animal IDs, health logs, weights, and reporting in one platform."
+    breadcrumbs={breadcrumbs}
+    image="/images/ranch/cattle-ranch-field-tags.webp"
+    imageAlt="Cattle herd wearing yellow HerdX RFID ear tags on green pasture"
+    primaryCta={{
+      label: 'Start Free Trial',
+      href: EXTERNAL_URLS.freeTrialSignup,
+      external: true,
+    }}
+    secondaryCta={{
+      label: 'Schedule Live Demo',
+      href: '/schedule-demo/',
+    }}
+  />
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow">Operations We Serve</span>
+        <h2>Four operation workflows backed by one connected platform.</h2>
+        <p class="lead">
+          Select an operation type below to explore dedicated workflows, hardware pairings, and common questions.
+        </p>
+      </div>
+
+      <div class="solutions-stack">
+        {SOLUTIONS_DATA.map((sol, idx) => {
+          const img = getAsset(sol.image, sol.imageAlt);
+          const reverse = idx % 2 === 1;
+          return (
+            <article class={`sol-feature ${reverse ? 'is-reversed' : ''}`}>
+              <div class="sol-media">
+                <img
+                  src={img.src}
+                  alt={sol.imageAlt}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="sol-copy">
+                <span class="eyebrow">{sol.shortTitle}</span>
+                <h3>{sol.title}: {sol.heroHeadline}</h3>
+                <p>{sol.heroSummary}</p>
+                <ul class="sol-caps">
+                  {sol.capabilities.slice(0, 3).map((c) => (
+                    <li><strong>{c.title}:</strong> {c.detail}</li>
+                  ))}
+                </ul>
+                <div class="sol-actions">
+                  <a href={sol.href} class="btn btn-teal">Explore {sol.shortTitle} →</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--green">Scalable From 10 to 100K+ Head</span>
+        <h2>How HerdX® adapts as your herd or facility grows.</h2>
+        <p class="lead">
+          Start lean with smartphone camera QR scanning and the HerdView® app, add R6 Sled or Android HHR™ portable UHF readers when counting larger groups, and deploy solar HSR® Smart Readers at water troughs or chutes for automated 24/7 Area Monitoring.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Verified Capability</th>
+              <th scope="col">Cow-Calf</th>
+              <th scope="col">Backgrounders</th>
+              <th scope="col">Feedlots</th>
+              <th scope="col">Beef-on-Dairy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {OPERATION_CAPABILITY_MATRIX.map((row) => (
+              <tr>
+                <th scope="row" style="background: transparent; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); color: var(--teal-ink);">
+                  {row.capability}
+                </th>
+                <td>{row.cowCalf}</td>
+                <td>{row.backgrounders}</td>
+                <td>{row.feedlots}</td>
+                <td>{row.beefOnDairy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap" style="max-width: 900px;">
+      <span class="eyebrow">Solutions FAQs</span>
+      <h2 style="margin-bottom: 24px;">Questions about matching HerdX® to your operation.</h2>
+      <FaqAccordion items={solFaqs} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-intro {
+    max-width: 760px;
+    margin-bottom: 36px;
+  }
+
+  .solutions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .sol-feature {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(20px, 3vw, 34px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sol-feature.is-reversed .sol-media {
+    order: 2;
+  }
+
+  .sol-media {
+    border-radius: var(--r);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .sol-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sol-copy h3 {
+    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    margin-bottom: 12px;
+  }
+
+  .sol-copy p {
+    color: var(--text-soft);
+    margin-bottom: 16px;
+  }
+
+  .sol-caps {
+    padding-left: 1.2rem;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 900px) {
+    .sol-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .sol-feature.is-reversed .sol-media {
+      order: 0;
+    }
+  }
+</style>

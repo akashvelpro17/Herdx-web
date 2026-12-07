@@ -1,0 +1,183 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import GlobalCta from '../components/GlobalCta.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  preloadHero?: boolean;
+  showGlobalCta?: boolean;
+  ctaEyebrow?: string;
+  ctaHeading?: string;
+  ctaDescription?: string;
+  ctaTone?: 'terra' | 'teal' | 'charcoal';
+  ctaShowShop?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+  preloadHero = false,
+  showGlobalCta = true,
+  ctaEyebrow,
+  ctaHeading,
+  ctaDescription,
+  ctaTone = 'terra',
+  ctaShowShop = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      ogType={ogType}
+      noindex={noindex}
+      schemas={schemas}
+      preloadHero={preloadHero}
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Header currentPath={canonicalPath} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+      {showGlobalCta && (
+        <GlobalCta
+          eyebrow={ctaEyebrow}
+          heading={ctaHeading}
+          description={ctaDescription}
+          tone={ctaTone}
+          showShopLink={ctaShowShop}
+        />
+      )}
+    </main>
+
+    <Footer />
+    <CookieBanner />
+
+    <script is:inline>
+      (() => {
+        const header = document.getElementById('site-header');
+        const pill = header ? header.querySelector('.nav-pill') : null;
+        const updateHeader = () => {
+          if (!header) return;
+          const h = pill ? pill.offsetHeight + 24 : header.offsetHeight;
+          document.documentElement.style.setProperty('--header-h', `${h}px`);
+          header.classList.toggle('is-scrolled', window.scrollY > 24);
+        };
+        updateHeader();
+        window.addEventListener('scroll', updateHeader, { passive: true });
+        window.addEventListener('resize', updateHeader, { passive: true });
+
+        // Desktop dropdowns (keyboard + click + hover friendly)
+        const dropdownItems = [...document.querySelectorAll('.has-dropdown')];
+        const closeAllDropdowns = (except = null) => {
+          dropdownItems.forEach((item) => {
+            if (item !== except) {
+              item.classList.remove('is-open');
+              const btn = item.querySelector('.nav-trigger');
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        };
+
+        dropdownItems.forEach((item) => {
+          const btn = item.querySelector('.nav-trigger');
+          if (!btn) return;
+          let closeTimer = null;
+          let hoverOpenedAt = 0;
+
+          const open = () => {
+            clearTimeout(closeTimer);
+            closeAllDropdowns(item);
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          };
+
+          const close = () => {
+            item.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            hoverOpenedAt = 0;
+          };
+
+          btn.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is-open');
+            const justOpenedByHover = hoverOpenedAt && Date.now() - hoverOpenedAt < 350;
+            if (isOpen && !justOpenedByHover) {
+              close();
+            } else {
+              hoverOpenedAt = 0;
+              open();
+            }
+          });
+
+          item.addEventListener('mouseenter', () => {
+            if (!item.classList.contains('is-open')) {
+              hoverOpenedAt = Date.now();
+            }
+            open();
+          });
+          item.addEventListener('mouseleave', () => {
+            closeTimer = setTimeout(close, 140);
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const openItem = dropdownItems.find((item) => item.classList.contains('is-open'));
+            closeAllDropdowns();
+            if (openItem) {
+              const btn = openItem.querySelector('.nav-trigger');
+              if (btn) btn.focus();
+            }
+            const mobileBtn = document.getElementById('mobile-menu-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            if (mobileBtn && mobileDrawer && !mobileDrawer.hidden) {
+              mobileBtn.setAttribute('aria-expanded', 'false');
+              mobileDrawer.hidden = true;
+              mobileBtn.setAttribute('aria-label', 'Open navigation menu');
+              mobileBtn.focus();
+            }
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.has-dropdown')) closeAllDropdowns();
+        });
+
+        // Mobile drawer
+        const mobileBtn = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        if (mobileBtn && mobileDrawer) {
+          mobileBtn.addEventListener('click', () => {
+            const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+            mobileBtn.setAttribute('aria-expanded', String(!expanded));
+            mobileDrawer.hidden = expanded;
+            mobileBtn.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

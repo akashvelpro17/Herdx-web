@@ -1,0 +1,594 @@
+{
+  "/images/hero/hero-ranch-poster.webp": {
+    "src": "/images/hero/hero-ranch-poster.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Black Angus cattle with RFID ear tags feeding along a sunlit feedlot bunkline",
+    "bytes": 291710,
+    "source": "HerdX-Website-HQ.html (extracted)"
+  },
+  "/images/app/epicenter-desktop.webp": {
+    "src": "/images/app/epicenter-desktop.webp",
+    "width": 1058,
+    "height": 730,
+    "alt": "HerdView desktop application showing cattle inventory and herd management records",
+    "bytes": 29392,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/Epicenter-desktop.webp"
+  },
+  "/images/app/ipad-dashboard.webp": {
+    "src": "/images/app/ipad-dashboard.webp",
+    "width": 750,
+    "height": 582,
+    "alt": "HerdView cattle management software dashboard running on an iPad tablet",
+    "bytes": 39558,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/iPad-Pro-12.9-Inch.png"
+  },
+  "/images/app/ipad-mockup.webp": {
+    "src": "/images/app/ipad-mockup.webp",
+    "width": 805,
+    "height": 625,
+    "alt": "HerdView cattle tracking and performance analytics on tablet",
+    "bytes": 15442,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/iPad-Pro-12.9-Inch-Mockup-3.webp"
+  },
+  "/images/app/iphone-app-portrait.webp": {
+    "src": "/images/app/iphone-app-portrait.webp",
+    "width": 378,
+    "height": 488,
+    "alt": "HerdView mobile app running on smartphone for chute-side and pasture cattle management",
+    "bytes": 13894,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/iphone_18_pro_mockup_glacier_portrait_mb.webp"
+  },
+  "/images/app/herdview-dashboard.webp": {
+    "src": "/images/app/herdview-dashboard.webp",
+    "width": 1200,
+    "height": 687,
+    "alt": "HerdView App dashboard overview with inventory, alerts, and tasks",
+    "bytes": 68962,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/08/HerdView_App_Dashboard-1.png"
+  },
+  "/images/app/herdview-mobile-app.webp": {
+    "src": "/images/app/herdview-mobile-app.webp",
+    "width": 1100,
+    "height": 944,
+    "alt": "HerdView mobile cattle management application screens",
+    "bytes": 95008,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/08/HerdView-Mobile-App-Cattle-Management.png"
+  },
+  "/images/app/herdview-home-screen.webp": {
+    "src": "/images/app/herdview-home-screen.webp",
+    "width": 338,
+    "height": 600,
+    "alt": "HerdView App mobile home screen showing animal monitoring and inventory",
+    "bytes": 25032,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/HerdView-Home-App-Screen.png"
+  },
+  "/images/app/herdview-inventory-mockup.webp": {
+    "src": "/images/app/herdview-inventory-mockup.webp",
+    "width": 710,
+    "height": 708,
+    "alt": "HerdView App animal inventory and individual record lookup",
+    "bytes": 39070,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/HerdX-HerdView-app-mockup.png"
+  },
+  "/images/app/herdview-animal-health.webp": {
+    "src": "/images/app/herdview-animal-health.webp",
+    "width": 451,
+    "height": 800,
+    "alt": "HerdView animal health monitoring and alert screen",
+    "bytes": 28172,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdX-app-mockups-animal-health.png"
+  },
+  "/images/app/herdview-treatment.webp": {
+    "src": "/images/app/herdview-treatment.webp",
+    "width": 451,
+    "height": 800,
+    "alt": "HerdView treatment tracking and medication log mockup",
+    "bytes": 21710,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdX-app-mockups-treament.png"
+  },
+  "/images/app/herdview-insights.webp": {
+    "src": "/images/app/herdview-insights.webp",
+    "width": 1200,
+    "height": 787,
+    "alt": "HerdView Insights web data studio displaying area monitoring time-spent analytics",
+    "bytes": 88562,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/HerdView-Insights.png"
+  },
+  "/images/app/herdview-ecosystem.webp": {
+    "src": "/images/app/herdview-ecosystem.webp",
+    "width": 1400,
+    "height": 870,
+    "alt": "Connected HerdView ecosystem: RFID cattle tags, Smart Reader, solar power, and mobile app",
+    "bytes": 182806,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/08/HerdView-Ecosystem-HD.png"
+  },
+  "/images/app/herdview-inventory-screen.webp": {
+    "src": "/images/app/herdview-inventory-screen.webp",
+    "width": 338,
+    "height": 600,
+    "alt": "HerdView App individual cattle inventory list screen",
+    "bytes": 22770,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/Inventory.png"
+  },
+  "/images/hardware/hsr-front.webp": {
+    "src": "/images/hardware/hsr-front.webp",
+    "width": 500,
+    "height": 500,
+    "alt": "HerdView Smart Reader (HSR) front view",
+    "bytes": 14740,
+    "source": "https://cdn.shopify.com/s/files/1/0776/9971/1273/files/HSRFront.png?v=1690107822"
+  },
+  "/images/hardware/hsr-bundle.webp": {
+    "src": "/images/hardware/hsr-bundle.webp",
+    "width": 533,
+    "height": 548,
+    "alt": "HerdView Smart Reader Bundle with solar panel, mounts, and secondary antenna",
+    "bytes": 48154,
+    "source": "https://cdn.shopify.com/s/files/1/0776/9971/1273/files/bundle.png?v=1772658488"
+  },
+  "/images/hardware/hsr-mockup.webp": {
+    "src": "/images/hardware/hsr-mockup.webp",
+    "width": 710,
+    "height": 708,
+    "alt": "HerdView Smart Reader (HSR) product illustration",
+    "bytes": 42552,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdView-Smart-Reader-mockup.png"
+  },
+  "/images/hardware/hsr-secondary-antenna.webp": {
+    "src": "/images/hardware/hsr-secondary-antenna.webp",
+    "width": 710,
+    "height": 708,
+    "alt": "HerdView Smart Reader secondary antenna expansion unit",
+    "bytes": 36406,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdX-Secondary-Attena-Mockup.png"
+  },
+  "/images/hardware/hsr-solar-panel.webp": {
+    "src": "/images/hardware/hsr-solar-panel.webp",
+    "width": 710,
+    "height": 708,
+    "alt": "30W solar panel charger package for HerdView Smart Reader",
+    "bytes": 44264,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdX-Solar-Pannel.png"
+  },
+  "/images/hardware/hsr-client-install.webp": {
+    "src": "/images/hardware/hsr-client-install.webp",
+    "width": 270,
+    "height": 372,
+    "alt": "HerdView Smart Reader mounted on ranch post at cattle water trough",
+    "bytes": 26248,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/08/HerdX-HSR-Client.png"
+  },
+  "/images/hardware/handheld-reader.webp": {
+    "src": "/images/hardware/handheld-reader.webp",
+    "width": 1000,
+    "height": 1000,
+    "alt": "HerdView Android Handheld RFID Reader (HHR)",
+    "bytes": 108860,
+    "source": "https://cdn.shopify.com/s/files/1/0776/9971/1273/files/Handheld_Reader.png?v=1743691587"
+  },
+  "/images/hardware/sled-reader.webp": {
+    "src": "/images/hardware/sled-reader.webp",
+    "width": 1000,
+    "height": 930,
+    "alt": "HerdView R6 Sled UHF RFID Reader for iOS and Android devices",
+    "bytes": 75786,
+    "source": "https://cdn.shopify.com/s/files/1/0776/9971/1273/files/Sled-Reader.png?v=1743688715"
+  },
+  "/images/hardware/hhr-and-sled.webp": {
+    "src": "/images/hardware/hhr-and-sled.webp",
+    "width": 340,
+    "height": 400,
+    "alt": "HerdView Android Handheld Reader and R6 Sled Reader side by side",
+    "bytes": 17984,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/HHR_Sled.png"
+  },
+  "/images/hardware/hhr-drop-tested.webp": {
+    "src": "/images/hardware/hhr-drop-tested.webp",
+    "width": 700,
+    "height": 700,
+    "alt": "Drop-tested rugged construction of HerdView Handheld Reader",
+    "bytes": 31038,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/05/HHR-Drop-Tested-device.png"
+  },
+  "/images/hardware/hhr-strong-mould.webp": {
+    "src": "/images/hardware/hhr-strong-mould.webp",
+    "width": 700,
+    "height": 700,
+    "alt": "Two-K injection shock-proof housing of HerdView Handheld Reader",
+    "bytes": 55262,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/05/HHR-Strong-Mould-Design.png"
+  },
+  "/images/hardware/hhr-gorilla-glass.webp": {
+    "src": "/images/hardware/hhr-gorilla-glass.webp",
+    "width": 700,
+    "height": 700,
+    "alt": "Corning Gorilla Glass weather-ready touch display on Handheld Reader",
+    "bytes": 42080,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/05/HHR-Strong-Glass-Screen.png"
+  },
+  "/images/hardware/rfid-tags-yellow.webp": {
+    "src": "/images/hardware/rfid-tags-yellow.webp",
+    "width": 602,
+    "height": 607,
+    "alt": "HerdX yellow UHF RFID cattle ear tag with barcode and large visual number",
+    "bytes": 22386,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/RFID-Cattle-tags-y.png"
+  },
+  "/images/hardware/rfid-tags-pink.webp": {
+    "src": "/images/hardware/rfid-tags-pink.webp",
+    "width": 602,
+    "height": 607,
+    "alt": "HerdX pink UHF RFID cattle ear tag",
+    "bytes": 16174,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/RFID-Cattle-tags-p.png"
+  },
+  "/images/hardware/rfid-tags-blue.webp": {
+    "src": "/images/hardware/rfid-tags-blue.webp",
+    "width": 602,
+    "height": 607,
+    "alt": "HerdX blue UHF RFID cattle ear tag",
+    "bytes": 17712,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/04/RFID-Cattle-tags-b.png"
+  },
+  "/images/hardware/paired-uhf-lf-840-tags.webp": {
+    "src": "/images/hardware/paired-uhf-lf-840-tags.webp",
+    "width": 900,
+    "height": 525,
+    "alt": "HerdX paired UHF and USDA 840 LF RFID cattle ear tag set",
+    "bytes": 99784,
+    "source": "https://cdn.shopify.com/s/files/1/0776/9971/1273/files/White-LF_Yellow-Tags_1.png?v=1743685582"
+  },
+  "/images/hardware/paired-uhf-lf-carrier.webp": {
+    "src": "/images/hardware/paired-uhf-lf-carrier.webp",
+    "width": 1024,
+    "height": 747,
+    "alt": "HerdX paired UHF and USDA 840 LF tags in shipping carrier",
+    "bytes": 87736,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/11/HerdX®_Paired_UHF_840_LF_tags_Carrier-1024x747.jpg"
+  },
+  "/images/hardware/tag-applicator.webp": {
+    "src": "/images/hardware/tag-applicator.webp",
+    "width": 800,
+    "height": 417,
+    "alt": "HerdX universal RFID cattle ear tag applicator",
+    "bytes": 26774,
+    "source": "https://cdn.shopify.com/s/files/1/0776/9971/1273/files/taggerwithlogo.png?v=1695920901"
+  },
+  "/images/hardware/adding-cattle-tags.webp": {
+    "src": "/images/hardware/adding-cattle-tags.webp",
+    "width": 500,
+    "height": 1008,
+    "alt": "Scanning a HerdView RFID tag QR code with mobile phone camera to add an animal",
+    "bytes": 24982,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Adding-Cattle-Tags.png"
+  },
+  "/images/ranch/chute-calf-headgate.webp": {
+    "src": "/images/ranch/chute-calf-headgate.webp",
+    "width": 961,
+    "height": 1024,
+    "alt": "Calf with HerdX RFID ear tag held safely in red metal headgate during treatment",
+    "bytes": 126476,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/left-961x1024.webp"
+  },
+  "/images/ranch/water-trough-cattle.webp": {
+    "src": "/images/ranch/water-trough-cattle.webp",
+    "width": 961,
+    "height": 1024,
+    "alt": "Herd of Black Angus cattle drinking at ranch water trough under area monitoring",
+    "bytes": 136168,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/identify-pic-961x1024.webp"
+  },
+  "/images/ranch/ranch-overview-cattle.webp": {
+    "src": "/images/ranch/ranch-overview-cattle.webp",
+    "width": 961,
+    "height": 1024,
+    "alt": "Cattle herd wearing RFID tags on pasture",
+    "bytes": 98570,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/s2-leftImg-961x1024.webp"
+  },
+  "/images/ranch/feed-truck-sunset.webp": {
+    "src": "/images/ranch/feed-truck-sunset.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Feed truck dispensing grain ration into feedlot bunk at sunset",
+    "bytes": 175294,
+    "source": "https://herdx.com/wp-content/uploads/2026/11/feed-truck.png"
+  },
+  "/images/ranch/cattle-in-pasture.webp": {
+    "src": "/images/ranch/cattle-in-pasture.webp",
+    "width": 550,
+    "height": 520,
+    "alt": "Cattle herd moving across open pasture with connected HerdX tracking",
+    "bytes": 44956,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/frame_340.webp"
+  },
+  "/images/ranch/tagging-cow.webp": {
+    "src": "/images/ranch/tagging-cow.webp",
+    "width": 900,
+    "height": 627,
+    "alt": "Applying an electronic RFID ear tag to cattle at the chute",
+    "bytes": 156220,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/thumbnail-image-01.png"
+  },
+  "/images/ranch/ear-tag-closeup.webp": {
+    "src": "/images/ranch/ear-tag-closeup.webp",
+    "width": 459,
+    "height": 320,
+    "alt": "Close-up of RFID cattle ear tag for individual herd identification",
+    "bytes": 28532,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/pic-2.webp"
+  },
+  "/images/ranch/cattle-pen-reading.webp": {
+    "src": "/images/ranch/cattle-pen-reading.webp",
+    "width": 900,
+    "height": 627,
+    "alt": "Cattle moving through handling pen past HerdView RFID reader",
+    "bytes": 79024,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/thumbnail-image-03.webp"
+  },
+  "/images/ranch/tagged-herd-record.webp": {
+    "src": "/images/ranch/tagged-herd-record.webp",
+    "width": 900,
+    "height": 627,
+    "alt": "Tagged cattle herd tracked in HerdView performance and treatment records",
+    "bytes": 118880,
+    "source": "https://herdx.com/wp-content/uploads/2026/10/pic-4.webp"
+  },
+  "/images/ranch/cattle-at-water-hsr.webp": {
+    "src": "/images/ranch/cattle-at-water-hsr.webp",
+    "width": 750,
+    "height": 562,
+    "alt": "HerdView Smart Reader mounted beside cattle water trough on pasture",
+    "bytes": 97106,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdX-technology-at-water.png"
+  },
+  "/images/ranch/cattle-at-feeder-hsr.webp": {
+    "src": "/images/ranch/cattle-at-feeder-hsr.webp",
+    "width": 495,
+    "height": 662,
+    "alt": "HerdView Smart Reader mounted above pasture cattle feeder",
+    "bytes": 65320,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/HerdX-technology-on-cattle-feeder.png"
+  },
+  "/images/ranch/cowboy-herding-herdx.webp": {
+    "src": "/images/ranch/cowboy-herding-herdx.webp",
+    "width": 750,
+    "height": 335,
+    "alt": "Cowboy on horseback moving cattle wearing HerdX RFID tags",
+    "bytes": 27170,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Cattle-being-hearded-on-ranch-by-cowboy-using-HerdX-technology.png"
+  },
+  "/images/ranch/cattle-ranch-field-tags.webp": {
+    "src": "/images/ranch/cattle-ranch-field-tags.webp",
+    "width": 1400,
+    "height": 1071,
+    "alt": "Cattle herd with yellow RFID tags standing on green ranch pasture",
+    "bytes": 271824,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Cattle-in-ranch-field-with-RFID-tags.jpg"
+  },
+  "/images/ranch/cattle-eating-ranch.webp": {
+    "src": "/images/ranch/cattle-eating-ranch.webp",
+    "width": 1200,
+    "height": 743,
+    "alt": "Cattle feeding at ranch bunk",
+    "bytes": 128426,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Cattle-eating-food-on-a-ranch.jpg"
+  },
+  "/images/ranch/ranch-hand-horse.webp": {
+    "src": "/images/ranch/ranch-hand-horse.webp",
+    "width": 1100,
+    "height": 693,
+    "alt": "Ranch hand riding horseback checking pasture cattle",
+    "bytes": 80196,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Ranch-hand-on-a-horse.jpg"
+  },
+  "/images/ranch/rancher-herding-horse.webp": {
+    "src": "/images/ranch/rancher-herding-horse.webp",
+    "width": 1200,
+    "height": 681,
+    "alt": "Rancher on horseback gathering cattle herd on open range",
+    "bytes": 74498,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Rancher-hearding-cattle-on-a-horse.jpg"
+  },
+  "/images/ranch/cattle-herded-ranch.webp": {
+    "src": "/images/ranch/cattle-herded-ranch.webp",
+    "width": 1200,
+    "height": 598,
+    "alt": "Cattle herd moving down ranch alley",
+    "bytes": 60550,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Cattle-being-hearded-on-a-ranch.jpg"
+  },
+  "/images/ranch/cow-calf-meadow.webp": {
+    "src": "/images/ranch/cow-calf-meadow.webp",
+    "width": 1000,
+    "height": 668,
+    "alt": "Beef cow with young calf on green grass pasture",
+    "bytes": 107402,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/A-beef-cow-with-days-old-calf-on-a-green-grass-meadow.png"
+  },
+  "/images/ranch/angus-cornstalks.webp": {
+    "src": "/images/ranch/angus-cornstalks.webp",
+    "width": 1000,
+    "height": 667,
+    "alt": "Black Angus stocker cattle grazing on cornstalks",
+    "bytes": 136078,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Black-Angus-cows-grazing-on-cornstalks.png"
+  },
+  "/images/ranch/feedlot-angus-hay.webp": {
+    "src": "/images/ranch/feedlot-angus-hay.webp",
+    "width": 1000,
+    "height": 670,
+    "alt": "Group of Black Angus cattle at feedlot bunk",
+    "bytes": 200810,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Group-of-Black-Angus-cows-at-feedlot-eating-hay.png"
+  },
+  "/images/ranch/feedlot-neck-clamp.webp": {
+    "src": "/images/ranch/feedlot-neck-clamp.webp",
+    "width": 1000,
+    "height": 667,
+    "alt": "Calf in hydraulic chute during processing at cattle operation",
+    "bytes": 109286,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/A-calf-in-a-neck-clamp-during-processing-at-a-feedlot.png"
+  },
+  "/images/ranch/beef-on-dairy-barn.webp": {
+    "src": "/images/ranch/beef-on-dairy-barn.webp",
+    "width": 1000,
+    "height": 667,
+    "alt": "Cattle housed inside modern free-stall barn facility",
+    "bytes": 153144,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Dairy-cows-in-a-modern-free-livestock-stall.png"
+  },
+  "/images/ranch/barn-smartphone.webp": {
+    "src": "/images/ranch/barn-smartphone.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Rancher viewing cattle ear-tag data on a smartphone app in a barn",
+    "bytes": 69318,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Smart-Agritech-livestock-farming-Hands-using-a-smartphone-and-statistics-from-ear-tag-on-a-smartphone-app-in-a-modern-barn.jpg"
+  },
+  "/images/ranch/campaign-header.webp": {
+    "src": "/images/ranch/campaign-header.webp",
+    "width": 1600,
+    "height": 1068,
+    "alt": "Tagged cattle on ranch pasture at sunrise",
+    "bytes": 104974,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/08/HerdX-HerdView-Cmpaign-Header-scaled.jpg"
+  },
+  "/images/team/ken-burroughs.webp": {
+    "src": "/images/team/ken-burroughs.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Ken Burroughs, Chief Executive Officer of HerdX",
+    "bytes": 50262,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Ken-Burroughs.png"
+  },
+  "/images/team/toni-miller.webp": {
+    "src": "/images/team/toni-miller.webp",
+    "width": 600,
+    "height": 578,
+    "alt": "Toni Miller, President and Chief Financial Officer of HerdX",
+    "bytes": 17460,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2026/02/Toni-Miller.jpg"
+  },
+  "/images/team/praveen-francis.webp": {
+    "src": "/images/team/praveen-francis.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Praveen Francis, Vice President of Technology and Systems at HerdX",
+    "bytes": 12800,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Praveen-Francis.png"
+  },
+  "/images/team/candace-adams.webp": {
+    "src": "/images/team/candace-adams.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Candace Adams, Senior Project and Office Manager at HerdX",
+    "bytes": 11622,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Candace-Adams.png"
+  },
+  "/images/team/lexus-haecker.webp": {
+    "src": "/images/team/lexus-haecker.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Lexus Haecker, Animal Science and Research Specialist at HerdX",
+    "bytes": 15348,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/05/Lexus-Haecker.png"
+  },
+  "/images/team/harlan-caviness.webp": {
+    "src": "/images/team/harlan-caviness.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Harlan Caviness, Director of Sales at HerdX",
+    "bytes": 49284,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/06/Harlan-Caviness-HerdX.jpg"
+  },
+  "/images/team/andres-chenevard.webp": {
+    "src": "/images/team/andres-chenevard.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Andres Chenevard, Vice President of Global Sales and Business Development at HerdX",
+    "bytes": 44528,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2025/08/Andres-Chenevard.png"
+  },
+  "/images/team/sam-parker.webp": {
+    "src": "/images/team/sam-parker.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Sam Parker, Business Development and Customer Success Manager at HerdX",
+    "bytes": 15040,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/06/Sam-Parker.png"
+  },
+  "/images/team/ethan-koellner.webp": {
+    "src": "/images/team/ethan-koellner.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Ethan Koellner, Sales and Customer Success Representative at HerdX",
+    "bytes": 23310,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2025/09/Ethan-Koellner.png"
+  },
+  "/images/team/jaswanth-vendoti.webp": {
+    "src": "/images/team/jaswanth-vendoti.webp",
+    "width": 600,
+    "height": 543,
+    "alt": "Jaswanth Vendoti, Software Engineer at HerdX",
+    "bytes": 34320,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/07/Jaswanth-Vendoti.png"
+  },
+  "/images/blog/usda-eid-mandate.webp": {
+    "src": "/images/blog/usda-eid-mandate.webp",
+    "width": 1200,
+    "height": 713,
+    "alt": "USDA EID mandate for interstate cattle movement electronic identification ear tags",
+    "bytes": 59092,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2024/11/USDA_EID_Mandate_for_Interstate_Cattle_Movement.jpg"
+  },
+  "/images/blog/bulls-feed-trough.webp": {
+    "src": "/images/blog/bulls-feed-trough.webp",
+    "width": 1000,
+    "height": 667,
+    "alt": "Beef bulls feeding from a pasture feed trough",
+    "bytes": 150590,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Bulls-feeding-from-the-feed-trough.png"
+  },
+  "/images/blog/brown-cow-meadow.webp": {
+    "src": "/images/blog/brown-cow-meadow.webp",
+    "width": 1000,
+    "height": 685,
+    "alt": "Brown cow standing in green pasture meadow",
+    "bytes": 63832,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Fat-brown-cow-standing-on-the-meadow.png"
+  },
+  "/images/blog/grain-quality-check.webp": {
+    "src": "/images/blog/grain-quality-check.webp",
+    "width": 1000,
+    "height": 667,
+    "alt": "Cattle producer inspecting grain feed ration quality",
+    "bytes": 101020,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Farmworker-checking-the-quality-of-the-grain-for-feeding-cattle.png"
+  },
+  "/images/blog/cattle-treats-granules.webp": {
+    "src": "/images/blog/cattle-treats-granules.webp",
+    "width": 1000,
+    "height": 639,
+    "alt": "Farmer offering cattle supplemental feed cubes by hand",
+    "bytes": 70062,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Farmer-holding-dry-food-in-granules-in-hands-and-giving-them-to-cows-in-stable.png"
+  },
+  "/images/blog/cattle-heart-rate-stethoscope.webp": {
+    "src": "/images/blog/cattle-heart-rate-stethoscope.webp",
+    "width": 1000,
+    "height": 563,
+    "alt": "Stethoscope hanging on ranch barbed wire fence symbolizing cattle health monitoring",
+    "bytes": 27704,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Stethoscope-Hanging-on-Barbed-Wire-Fence.png"
+  },
+  "/images/blog/cattle-eating-hay-summer.webp": {
+    "src": "/images/blog/cattle-eating-hay-summer.webp",
+    "width": 1000,
+    "height": 667,
+    "alt": "Beef cattle eating hay ration during dry summer pasture conditions",
+    "bytes": 137384,
+    "source": "https://herdxstgdev.wpengine.com/wp-content/uploads/2023/06/Cattle-eating-hay-during-a-dry-summer.png"
+  }
+}
