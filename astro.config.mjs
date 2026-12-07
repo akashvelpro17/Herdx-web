@@ -14,6 +14,7 @@ const excludedSitemapPaths = new Set([
   '/rfid-installation/',
   '/herdview-campaign/',
   '/special-offer/',
+  '/products/area-monitoring/',
   '/shop/',
 ]);
 
@@ -35,6 +36,7 @@ export default defineConfig({
     '/rfid-installation/': '/support/',
     '/herdview-campaign/': '/free-trial/',
     '/special-offer/': '/free-trial/',
+    '/products/area-monitoring/': '/solutions/area-monitoring/',
     '/shop/': 'https://shop.herdx.com/',
   },
 });

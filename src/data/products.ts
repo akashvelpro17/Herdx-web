@@ -114,25 +114,6 @@ export const PRODUCTS_CATALOG: ProductSummary[] = [
       'Drop-tested 4.92 ft (1.5 m) onto concrete; glove-friendly Gorilla Glass',
     ],
   },
-  {
-    slug: 'area-monitoring',
-    href: '/products/area-monitoring/',
-    name: 'Intelligent Area Monitoring',
-    category: 'Connected Solutions',
-    tagline: 'Automated 24/7 water and feed attendance alerts synced to your pocket.',
-    description:
-      'Pairs HerdX® UHF ear tags, solar-powered HSR® readers at water troughs or feed bunks, and HerdView® cloud alerts to flag animals missing from their normal routine.',
-    image: '/images/ranch/cattle-at-water-hsr.webp',
-    imageAlt: 'HerdView Smart Reader monitoring cattle at a ranch water trough',
-    shopUrl: EXTERNAL_URLS.shopProducts.smartReaderBundle,
-    shopLabel: 'Shop Monitoring Bundle',
-    priceNote: 'Requires HerdX® tags, HSR® with cellular connection, and HerdView®',
-    highlights: [
-      'Flags off-pattern water or feed visits sooner',
-      'Absence and recovery detection alerts in HerdView®',
-      'Tracks daily time spent at reader zones across enclosures',
-    ],
-  },
 ];
 
 export const HSR_SPECS: ProductSpec[] = [

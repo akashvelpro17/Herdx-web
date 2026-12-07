@@ -7,6 +7,8 @@ import { OPERATION_CAPABILITY_MATRIX, SOLUTIONS_DATA } from '../../data/solution
 import { getAsset } from '../../utils/assets';
 import { breadcrumbSchema, faqSchema } from '../../utils/seo';
 
+const areaImg = getAsset('/images/ranch/cattle-at-water-hsr.webp', 'HerdView Smart Reader monitoring cattle at a ranch water trough');
+
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Solutions', href: '/solutions/' },
@@ -106,6 +108,34 @@ const solFaqs = [
             </article>
           );
         })}
+
+        <article class="sol-feature">
+          <div class="sol-media">
+            <img
+              src={areaImg.src}
+              alt={areaImg.alt}
+              width={areaImg.width}
+              height={areaImg.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="sol-copy">
+            <span class="eyebrow">Connected Solution</span>
+            <h3>Area Monitoring: Know When Your Herd’s Routine Changes.</h3>
+            <p>
+              Pair passive UHF tags with solar-powered HSR® readers at water troughs or feed bunks to log visits 24/7 and send automated absence alerts in HerdView®.
+            </p>
+            <ul class="sol-caps">
+              <li><strong>Early Exception Alerts:</strong> Flags cattle staying away from water or feed sooner.</li>
+              <li><strong>20–30 Minute Mount:</strong> Deploy solar HSR® units in remote pastures without wiring.</li>
+              <li><strong>Zone Time-Spent Insights:</strong> Track attendance trends across enclosures on mobile and web.</li>
+            </ul>
+            <div class="sol-actions">
+              <a href="/solutions/area-monitoring/" class="btn btn-teal">Explore Area Monitoring →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -134,7 +164,7 @@ const solFaqs = [
           <tbody>
             {OPERATION_CAPABILITY_MATRIX.map((row) => (
               <tr>
-                <th scope="row" style="background: transparent; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); color: var(--teal-ink);">
+                <th scope="row" style="background: transparent; text-transform: none; letter-spacing: 0; font-family: var(--font-sans); color: var(--black);">
                   {row.capability}
                 </th>
                 <td>{row.cowCalf}</td>

@@ -96,6 +96,11 @@ export const NAV_DROPDOWNS: NavDropdown[] = [
         href: '/solutions/beef-on-dairy/',
         description: 'Calf ID, origin traceability, treatment logs, and multi-site transfers.',
       },
+      {
+        label: 'Area Monitoring',
+        href: '/solutions/area-monitoring/',
+        description: 'Automated 24/7 water and feed attendance alerts with HerdView®.',
+      },
     ],
   },
   {
@@ -132,11 +137,6 @@ export const NAV_DROPDOWNS: NavDropdown[] = [
         href: '/products/handheld-reader/',
         description: 'Portable UHF scanning over 30 feet in Android or BYOD Sled models.',
       },
-      {
-        label: 'Area Monitoring',
-        href: '/products/area-monitoring/',
-        description: 'Automated 24/7 water and feed attendance alerts with HerdView®.',
-      },
     ],
   },
   {
@@ -171,6 +171,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Backgrounders & Stockers', href: '/solutions/backgrounders/' },
       { label: 'Feedlots', href: '/solutions/feedlots/' },
       { label: 'Beef-on-Dairy', href: '/solutions/beef-on-dairy/' },
+      { label: 'Area Monitoring', href: '/solutions/area-monitoring/' },
     ],
   },
   {
@@ -182,7 +183,6 @@ export const FOOTER_COLUMNS = [
       { label: 'HerdView® Insights', href: '/products/herdview-insights/' },
       { label: 'Smart Reader (HSR®)', href: '/products/smart-reader/' },
       { label: 'Handheld & Sled Readers', href: '/products/handheld-reader/' },
-      { label: 'Area Monitoring', href: '/products/area-monitoring/' },
     ],
   },
   {

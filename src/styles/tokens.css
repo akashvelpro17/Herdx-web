@@ -36,8 +36,8 @@
   --tint-amber: rgba(251, 173, 24, 0.12);
   --tint-terra: rgba(231, 93, 59, 0.09);
 
-  /* Typography (Strictly Preserved) */
-  --font-display: 'Zilla Slab', 'Clarendon', Georgia, serif;
+  /* Typography (Clarendon primary display) */
+  --font-display: 'Clarendon', 'Zilla Slab', Georgia, serif;
   --font-clarendon: 'Clarendon', 'Zilla Slab', Georgia, serif;
   --font-sans: 'DM Sans', 'Open Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
