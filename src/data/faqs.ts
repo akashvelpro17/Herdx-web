@@ -196,7 +196,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
           'An HSR® Smart Reader mounted at a designated water trough or feed bunk logs tagged cattle visits and sends absence or detection alerts when animals stop visiting on their normal routine.',
         details:
           'Because a drop in water or feed attendance is often an early behavioral indicator before outward visual signs appear, alerts notify your crew in HerdView® so you can check the specific animal sooner. Area Monitoring tracks attendance at reader zones—it is not a continuous GPS location tracker or a veterinary medical diagnosis.',
-        relatedLink: { label: 'Explore Area Monitoring', href: '/solutions/area-monitoring/' },
+        relatedLink: { label: 'Explore Area Monitoring', href: '/products/area-monitoring/' },
       },
       {
         id: 'hsr-network',
