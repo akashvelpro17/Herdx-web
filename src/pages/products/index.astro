@@ -110,7 +110,7 @@ const productFaqs = [
                 </ul>
                 {p.priceNote && <p class="prod-note">{p.priceNote}</p>}
                 <div class="prod-actions">
-                  <a href={p.href} class="btn btn-teal">Learn More →</a>
+                  <a href={p.href} class="btn btn-teal">Explore {p.name} →</a>
                   {p.shopUrl && (
                     <a href={p.shopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
                       {p.shopLabel || 'Shop Now ↗'}
@@ -153,7 +153,7 @@ const productFaqs = [
                 </ul>
                 {p.priceNote && <p class="prod-note">{p.priceNote}</p>}
                 <div class="prod-actions">
-                  <a href={p.href} class="btn btn-teal btn--sm">Learn More →</a>
+                  <a href={p.href} class="btn btn-teal btn--sm">Explore {p.name} →</a>
                   {p.shopUrl && (
                     <a href={p.shopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark btn--sm">
                       {p.shopLabel || 'Shop Now ↗'}

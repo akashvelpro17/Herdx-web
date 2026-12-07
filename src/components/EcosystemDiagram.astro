@@ -5,6 +5,7 @@ const nodes = [
     title: 'Identify with RFID Tags',
     detail: 'Passive UHF ear tags (or paired UHF + USDA 840 LF sets) bind every animal to a unique 15-digit ID and QR code.',
     href: '/products/rfid-cattle-tags/',
+    cta: 'View RFID Tags →',
     color: 'teal',
   },
   {
@@ -12,6 +13,7 @@ const nodes = [
     title: 'Capture via Readers or Phone',
     detail: 'Read cattle automatically at water troughs/chutes with solar HSR® units, from the pickup with Handheld/Sled readers, or via phone camera.',
     href: '/products/smart-reader/',
+    cta: 'View Smart Readers →',
     color: 'amber',
   },
   {
@@ -19,6 +21,7 @@ const nodes = [
     title: 'Manage in HerdView®',
     detail: 'Inventory, chute treatments, breeding, calving, feed rations, and transfers sync across iOS, Android, and Web—online or offline.',
     href: '/products/cattle-management-software/',
+    cta: 'View HerdView® Software →',
     color: 'green',
   },
   {
@@ -26,6 +29,7 @@ const nodes = [
     title: 'Act on Insights & Alerts',
     detail: 'Area Monitoring flags missing water/feed attendance sooner while HerdView® Insights surfaces source performance, ADG, and closeout margins.',
     href: '/products/herdview-insights/',
+    cta: 'View HerdView® Insights →',
     color: 'terra',
   },
 ];
@@ -37,7 +41,7 @@ const nodes = [
       <span class="eco-step">{node.step}</span>
       <h3>{node.title}</h3>
       <p>{node.detail}</p>
-      <span class="eco-link">Explore →</span>
+      <span class="eco-link">{node.cta}</span>
     </a>
   ))}
 </div>
