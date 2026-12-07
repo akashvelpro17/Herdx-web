@@ -167,10 +167,9 @@ const formattedDate = new Date(`${publishDate}T00:00:00Z`).toLocaleDateString('e
 
 <style>
   .article-head {
-    background: linear-gradient(180deg, #f3faf9 0%, var(--cream-2) 100%);
+    background: var(--cream-2);
     border-bottom: 1px solid var(--line);
-    border-radius: 0 0 32px 32px;
-    padding: calc(var(--header-h) + 2.2rem) 0 46px;
+    padding: clamp(2.2rem, 4.5vw, 3.6rem) 0 42px;
   }
 
   .article-head-inner {

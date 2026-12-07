@@ -15,6 +15,7 @@ const excludedSitemapPaths = new Set([
   '/herdview-campaign/',
   '/special-offer/',
   '/shop/',
+  '/products/area-monitoring/',
 ]);
 
 export default defineConfig({
@@ -36,5 +37,6 @@ export default defineConfig({
     '/herdview-campaign/': '/free-trial/',
     '/special-offer/': '/free-trial/',
     '/shop/': 'https://shop.herdx.com/',
+    '/products/area-monitoring/': '/solutions/area-monitoring/',
   },
 });

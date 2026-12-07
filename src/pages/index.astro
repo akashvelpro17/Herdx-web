@@ -13,8 +13,6 @@ const troughPhoto = getAsset('/images/ranch/water-trough-cattle.webp');
 const phoneHealth = getAsset('/images/app/herdview-animal-health.webp');
 const chutePhoto = getAsset('/images/ranch/chute-calf-headgate.webp');
 const ipadDashboard = getAsset('/images/app/ipad-dashboard.webp');
-const hsrBundleImg = getAsset('/images/hardware/hsr-bundle.webp');
-const pairedTagsImg = getAsset('/images/hardware/paired-uhf-lf-840-tags.webp');
 
 const solutionCards = SOLUTIONS_DATA.map((s) => ({
   ...s,
@@ -54,6 +52,7 @@ const homeFaqs = [
     directAnswer:
       'Yes. Core mobile workflows—adding animals, counting sessions, scanning tags, and transfers—work offline and sync automatically when signal returns.',
     details: 'Automated daily Area Monitoring cloud alerts from fixed HSR® units require cellular connectivity at the reader.',
+    relatedLink: { label: 'Explore Area Monitoring', href: '/solutions/area-monitoring/' },
   },
 ];
 
@@ -61,6 +60,7 @@ const showcaseTabs = [
   {
     id: 'software',
     label: 'HerdView® App',
+    meta: 'iOS · Android · Web',
     title: 'Your Entire Herd on iOS, Android, and Web',
     summary:
       'Manage individual animal records, chute treatments, breeding, weights, feed batches, and transfers with unlimited crew logins—online or offline.',
@@ -70,7 +70,6 @@ const showcaseTabs = [
       'Automatic cloud sync across phone, tablet, and desktop',
       'Export reports and group histories anytime',
     ],
-    badge: 'iOS · Android · Web',
     image: '/images/app/ipad-dashboard.webp',
     href: '/products/cattle-management-software/',
     shopHref: EXTERNAL_URLS.shopProducts.softwareAnnual,
@@ -79,6 +78,7 @@ const showcaseTabs = [
   {
     id: 'tags',
     label: 'RFID Tags',
+    meta: 'Up to 60 ft Read Range',
     title: 'Battery-Free Passive UHF & USDA 840 Tags',
     summary:
       'Tamper-evident UHF ear tags with bold visual last-4 digits and QR barcodes, available in Standard, Compact, and Paired UHF + USDA 840 LF sets.',
@@ -88,7 +88,6 @@ const showcaseTabs = [
       'Works with red or blue universal tag applicators',
       'Available in high-visibility ranch colors',
     ],
-    badge: 'Up to 60 ft Read Range',
     image: '/images/hardware/paired-uhf-lf-840-tags.webp',
     href: '/products/rfid-cattle-tags/',
     shopHref: EXTERNAL_URLS.shopProducts.uhfTagsStandard,
@@ -97,6 +96,7 @@ const showcaseTabs = [
   {
     id: 'hsr',
     label: 'Smart Reader (HSR®)',
+    meta: '20–30 Min Mount · IP65',
     title: 'Solar-Powered, Cellular & Bluetooth UHF Reader',
     summary:
       'RFID Journal Awards Best New Product finalist. Mounts at water troughs, alleys, or chutes in 20–30 minutes without wiring or Wi-Fi infrastructure.',
@@ -106,7 +106,6 @@ const showcaseTabs = [
       'Bluetooth meshing across multiple HSR® units',
       'Powers automated 24/7 water-trough monitoring',
     ],
-    badge: '20–30 Min Mount · IP65',
     image: '/images/hardware/hsr-bundle.webp',
     href: '/products/smart-reader/',
     shopHref: EXTERNAL_URLS.shopProducts.smartReader,
@@ -115,6 +114,7 @@ const showcaseTabs = [
   {
     id: 'hhr',
     label: 'Handheld & Sled',
+    meta: '30+ ft Portable Read',
     title: 'Portable Scanning Over 30 Feet Anywhere You Work',
     summary:
       'Choose the all-in-one rugged Android HHR™ with Gorilla® Glass or pair the R6 Sled Reader with your own iOS or Android device.',
@@ -124,7 +124,6 @@ const showcaseTabs = [
       'Run inventory, counting sessions, and transfers chute-side',
       'Pairs fast with your phone or standalone Android terminal',
     ],
-    badge: '30+ ft Portable Read',
     image: '/images/hardware/hhr-and-sled.webp',
     href: '/products/handheld-reader/',
     shopHref: EXTERNAL_URLS.shopProducts.handheldReader,
@@ -133,6 +132,7 @@ const showcaseTabs = [
   {
     id: 'insights',
     label: 'HerdView® Insights',
+    meta: 'Included With Web Account',
     title: 'Turn Daily Cattle Data Into Clear Operational Decisions',
     summary:
       'Included with an active HerdView® web account. Inspect absence alerts, water/feed time-spent trends, treatment outcomes, ADG, and closeouts.',
@@ -142,7 +142,6 @@ const showcaseTabs = [
       'Download reports directly for ranch and closeout review',
       'Track health treatments against weight gain over time',
     ],
-    badge: 'Included With Web Account',
     image: '/images/app/herdview-insights.webp',
     href: '/products/herdview-insights/',
     shopHref: '',
@@ -150,30 +149,42 @@ const showcaseTabs = [
   },
 ];
 
-const comparisonRows = [
+const loopSteps = [
   {
-    area: 'Chute & Pasture Recording',
-    paper: 'Handwritten later at desk',
-    legacy: 'Office PC or spotty tether',
-    herdx: 'Mobile iOS / Android, offline ready',
+    num: '01',
+    accent: 'teal',
+    title: 'Tag Once With Passive UHF or USDA 840 Sets',
+    detail:
+      'Tamper-evident UHF cattle tags pair long-range electronic identification with bold visual numbers and scannable QR codes—no tag batteries required.',
+    href: '/products/rfid-cattle-tags/',
+    cta: 'View RFID Cattle Tags →',
   },
   {
-    area: 'Headcounts & Animal Location',
-    paper: 'Manual visual gate tallies',
-    legacy: 'Slow close-proximity wand scans',
-    herdx: 'Passive UHF RFID (up to 60 ft)',
+    num: '02',
+    accent: 'amber',
+    title: 'Capture Headcounts Chute-Side or Over 30 ft Away',
+    detail:
+      'Use fixed solar HSR® readers at alleys and water troughs, Android HHR™ / R6 Sled readers from the pickup cab, or your smartphone camera for QR scans.',
+    href: '/products/smart-reader/',
+    cta: 'View Smart & Handheld Readers →',
   },
   {
-    area: 'Early Illness & Water Attendance',
-    paper: 'Spotted during visual pen checks',
-    legacy: 'No automated trough telemetry',
-    herdx: '24/7 solar HSR® Area Monitoring alerts',
+    num: '03',
+    accent: 'green',
+    title: 'Run Inventory, Health & Feeding Offline in HerdView®',
+    detail:
+      'Record treatments, withdrawal dates, calving, weights, and pen transfers across iOS, Android, and Web with unlimited crew logins.',
+    href: '/products/cattle-management-software/',
+    cta: 'Explore HerdView® App →',
   },
   {
-    area: 'Hardware & Record Integration',
-    paper: 'Manual re-entry from scratch',
-    legacy: 'Disjointed CSV imports',
-    herdx: 'Native HerdView® + UHF tag ecosystem',
+    num: '04',
+    accent: 'terra',
+    title: 'Spot Routine Changes Early With 24/7 Area Monitoring',
+    detail:
+      'Solar HSR® readers watch designated water and feed stations around the clock and send automated absence alerts when cattle stop visiting normally.',
+    href: '/solutions/area-monitoring/',
+    cta: 'Explore Area Monitoring Solution →',
   },
 ];
 ---
@@ -188,595 +199,327 @@ const comparisonRows = [
   ctaDescription="Start your 14-day free trial of HerdView® with no payment required during the trial, or schedule a live demo tailored to your cattle operation."
   ctaShowShop={true}
 >
-  <!-- SECTION 1: Floating-Header Compatible Dark SaaS Hero + Floating UI Stack -->
-  <section class="saas-hero">
-    <div class="hero-media">
-      <img
-        src={heroPoster.src}
-        alt={heroPoster.alt}
-        width={heroPoster.width}
-        height={heroPoster.height}
-        class="hero-poster-img"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <video
-        id="hero-ranch-video"
-        class="hero-video"
-        muted
-        loop
-        playsinline
-        preload="none"
-        aria-hidden="true"
-        data-desktop-src="https://herdx.com/wp-content/uploads/2026/10/HerdX-Hero.mp4"
-      ></video>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-
-    <div class="wrap saas-hero-grid">
-      <div class="hero-copy">
-        <span class="pill-badge pill-badge--dark">{SITE.tagline} · HerdView® Connected Platform</span>
-        <h1>
-          Manage Your Herd.<br />
-          Decide With <span class="hl-underline hl-underline--amber">Confidence.</span>
-        </h1>
-        <p class="hero-sub">
-          Connected livestock management software, passive UHF RFID ear tags, and solar Smart Readers built to give ranches and feedlots complete visibility from a single platform.
+  <!-- SECTION 1: Architectural Asymmetric Split Hero on Warm Ranch Cream -->
+  <section class="hx-hero">
+    <div class="wrap hx-hero-grid">
+      <div class="hx-hero-copy">
+        <span class="eyebrow eyebrow--terra">{SITE.tagline} · {SITE.secondaryTagline}</span>
+        <h1>Precision Cattle Tracking. Built for Working Ranches.</h1>
+        <p class="lead">
+          HerdX® connects offline-ready cattle management software (HerdView®), battery-free passive UHF RFID tags, and solar Smart Readers in one rugged field-to-cloud system.
         </p>
 
-        <div class="hero-actions">
+        <div class="hx-hero-actions">
           <a
             href={EXTERNAL_URLS.freeTrialSignup}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill-cta btn-pill-cta--lg"
+            class="btn btn-green btn--lg"
           >
-                        <span class="cta-badge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </span>
-            <span>Start 14-Day Free Trial</span>
+            Start 14-Day Free Trial <span class="arrow" aria-hidden="true">→</span>
             <span class="sr-only"> (opens 14-day trial registration in a new tab)</span>
           </a>
-          <a href="/schedule-demo/" class="btn btn-ghost-light btn--lg">
+          <a href="/schedule-demo/" class="btn btn-ghost-dark btn--lg">
             Schedule Live Demo
           </a>
         </div>
 
-        <div class="hero-kpis" aria-label="Key platform capabilities">
-          <div class="hk-item">
-            <div class="hk-num">10 – 100K+</div>
-            <div class="hk-lbl">Head per operation</div>
-          </div>
-          <div class="hk-item">
-            <div class="hk-num">Up to 60 ft</div>
-            <div class="hk-lbl">Passive UHF read range</div>
-          </div>
-          <div class="hk-item">
-            <div class="hk-num">14 Days Free</div>
-            <div class="hk-lbl">No payment during trial</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Floating UI Composition (strictly HerdX dashboard + capabilities) -->
-      <div class="hero-ui-stack" aria-label="HerdView software and RFID overview">
-        <div class="hero-ui-frame">
-          <div class="huf-topbar">
-            <div class="huf-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="huf-url">webapp.herdx.com · HerdView®</span>
-          </div>
-          <img
-            src={ipadDashboard.src}
-            alt="HerdView web and tablet livestock management dashboard"
-            width={ipadDashboard.width}
-            height={ipadDashboard.height}
-            class="huf-screen"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-
-        <div class="floating-widget fw-summary">
-          <div class="fw-grid">
-            <div class="fw-tile fw-tile--teal">
-              <span class="fwt-k">Pasture App</span>
-              <span class="fwt-v">Offline Ready</span>
-            </div>
-            <div class="fw-tile fw-tile--green">
-              <span class="fwt-k">UHF Readers</span>
-              <span class="fwt-v">30–60 ft Range</span>
-            </div>
-            <div class="fw-tile fw-tile--amber">
-              <span class="fwt-k">Water Trough</span>
-              <span class="fwt-v">24/7 Alerts</span>
-            </div>
-            <div class="fw-tile fw-tile--terra">
-              <span class="fwt-k">Crew Access</span>
-              <span class="fwt-v">Unlimited Logins</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="floating-pill-tag">
-          <span class="fpt-dot" aria-hidden="true"></span>
-          <span>UHF + USDA 840 Paired</span>
-        </div>
-
-        <div class="floating-x-mark" aria-hidden="true">
-          <img src="/icons/herdx-x-white.svg" alt="" width="34" height="34" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: What HerdX Enables + Overlapping Photo Stage + 4 Gain Cards -->
-  <section class="section">
-    <div class="wrap">
-      <div class="what-grid">
-        <div class="what-copy">
-          <span class="pill-badge">What Is HerdX®?</span>
-          <h2>
-            Software &amp; RFID That Turn Everyday Work Into <span class="hl-underline">Clearer Margins</span>
-          </h2>
-          <p class="lead">
-            Paper pocket notebooks and disconnected CSV files leave teams guessing when cattle move, receive treatments, or visit water less often. <strong>HerdView®</strong> pairs cloud and offline mobile workflows with battery-free passive UHF ear tags so every animal history lives in one verified record.
-          </p>
-          <div style="margin-top: 26px;">
-            <a href="/products/cattle-management-software/" class="btn-pill-cta btn-pill-cta--teal">
-                          <span class="cta-badge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </span>
-              <span>Explore HerdView® Platform</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="what-stage">
-          <div class="ws-photo">
-            <img
-              src={chutePhoto.src}
-              alt={chutePhoto.alt}
-              width={chutePhoto.width}
-              height={chutePhoto.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          <div class="ws-chips" aria-label="Supported cattle sectors">
-            <span class="ws-chip ws-chip--teal">Cow-Calf Ranches</span>
-            <span class="ws-chip">Backgrounders</span>
-            <span class="ws-chip">Feedlots</span>
-            <span class="ws-chip">Beef-on-Dairy</span>
-          </div>
-
-          <div class="ws-phone-card">
-            <img
-              src={phoneHealth.src}
-              alt="HerdView mobile animal treatment and health log screen"
-              width={phoneHealth.width}
-              height={phoneHealth.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div class="gain-block">
-        <h3>What cattle producers unlock with HerdX®</h3>
-        <div class="grid-4">
-          <div class="gain-card">
-            <span class="gc-icon gc-icon--teal" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <polyline points="12 7 12 12 15.5 14" />
-              </svg>
-            </span>
-            <div class="gc-stat">20–30 min</div>
-            <p class="gc-desc">Typical HSR® solar Smart Reader setup at gates or water troughs</p>
-          </div>
-          <div class="gain-card">
-            <span class="gc-icon gc-icon--green" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-                <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none" />
-              </svg>
-            </span>
-            <div class="gc-stat">&gt; 30 ft</div>
-            <p class="gc-desc">Portable UHF scanning distance with Android HHR™ &amp; R6 Sled</p>
-          </div>
-          <div class="gain-card">
-            <span class="gc-icon gc-icon--amber" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="16" height="10" rx="2" />
-                <line x1="22" y1="11" x2="22" y2="13" />
-                <polyline points="11 10 9 12 11 12 9 14" />
-              </svg>
-            </span>
-            <div class="gc-stat">72 hrs</div>
-            <p class="gc-desc">Autonomous HSR® monitoring runtime backed by 30W solar</p>
-          </div>
-          <div class="gain-card">
-            <span class="gc-icon gc-icon--terra" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11.2 14.2 15.5 10" />
-              </svg>
-            </span>
-            <div class="gc-stat">$0 Today</div>
-            <p class="gc-desc">Evaluate HerdView® for 14 days free with no payment required</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: Across the Cattle Value Chain (4 Tall Vertical Showcase Cards) -->
-  <section class="section section-white" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
-    <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge pill-badge--green">HerdX® Across the Cattle Value Chain</span>
-        <h2>Built for <span class="hl-underline hl-underline--green">An Operation Like Yours</span></h2>
-        <p class="lead" style="margin: 12px auto 0;">
-          One connected system built to serve single-family cow-calf pastures, stocker yards, multi-pen feedlots, and dairy calf growers.
+        <p class="hx-hero-note">
+          14-day free trial · No payment required during trial · <a href="#field-workflow">Explore how it works ↓</a>
         </p>
       </div>
 
-      <div class="chain-grid">
-        {solutionCards.map((sol) => (
-          <a href={sol.href} class="chain-card">
-            <img
-              src={sol.asset.src}
-              alt={sol.imageAlt}
-              width={sol.asset.width}
-              height={sol.asset.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="cc-scrim" aria-hidden="true"></div>
-            <div class="cc-top">
-              <span class="cc-title">{sol.shortTitle}</span>
-              <span class="cc-arrow" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-            <div class="cc-bottom">
-              <p>{sol.capabilities[0]?.title}</p>
-            </div>
-          </a>
+      <div class="hx-hero-stage">
+        <div class="hx-video-frame">
+          <img
+            src={heroPoster.src}
+            alt={heroPoster.alt}
+            width={heroPoster.width}
+            height={heroPoster.height}
+            class="hero-poster-img"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <video
+            id="hero-ranch-video"
+            class="hero-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-desktop-src="https://herdx.com/wp-content/uploads/2026/10/HerdX-Hero.mp4"
+          ></video>
+        </div>
+
+        <div class="hx-stage-caption">
+          <span>HerdView® App</span>
+          <span aria-hidden="true">·</span>
+          <span>Passive UHF &amp; USDA 840 Tags</span>
+          <span aria-hidden="true">·</span>
+          <span>Solar HSR® Readers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bordered 4-Column Hardware & Software Spec Strip -->
+  <section class="hx-spec-bar" aria-label="Verified HerdX specifications">
+    <div class="wrap hx-spec-grid">
+      <div class="hsb-item">
+        <span class="hsb-num">10 – 100K+</span>
+        <span class="hsb-lbl">Head capacity per organization</span>
+      </div>
+      <div class="hsb-item">
+        <span class="hsb-num">Up to 60 ft</span>
+        <span class="hsb-lbl">Passive UHF ear tag read range</span>
+      </div>
+      <div class="hsb-item">
+        <span class="hsb-num">20–30 min</span>
+        <span class="hsb-lbl">Solar HSR® chute or trough setup</span>
+      </div>
+      <div class="hsb-item">
+        <span class="hsb-num">14 Days Free</span>
+        <span class="hsb-lbl">Full trial with zero card required</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Sticky Field-to-Cloud Architecture Walkthrough -->
+  <section class="section section-white" id="field-workflow">
+    <div class="wrap hx-sticky-grid">
+      <div class="hx-sticky-col">
+        <span class="eyebrow">Field-to-Cloud Architecture</span>
+        <h2>One connected animal record from pasture tag to closeout report.</h2>
+        <p class="lead">
+          Replace scattered pocket notebooks with structured individual records that capture weights, treatments, and water-trough attendance automatically across chutes, pens, and pastures.
+        </p>
+
+        <div class="hx-composite">
+          <img
+            src={ipadDashboard.src}
+            alt="HerdView dashboard displaying herd inventory and daily alerts"
+            width={ipadDashboard.width}
+            height={ipadDashboard.height}
+            class="hc-tablet"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={phoneHealth.src}
+            alt="HerdView mobile animal treatment and health log screen"
+            width={phoneHealth.width}
+            height={phoneHealth.height}
+            class="hc-phone"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="hx-steps-col">
+        {loopSteps.map((step) => (
+          <article class={`hx-step-card hx-step-card--${step.accent}`}>
+            <span class="hsc-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+            <a href={step.href} class="hsc-link">{step.cta}</a>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- SECTION 4: Dark Rounded Bento Island — Software + Hardware Ecosystem -->
-  <section class="section">
+  <!-- SECTION 3: Interactive Vertical Sidebar Explorer (Hardware & Software Modules) -->
+  <section class="section section-sand" id="how-it-works">
     <div class="wrap">
-      <div class="dark-island">
-        <div class="di-head">
-          <span class="pill-badge pill-badge--dark">Complete Hardware + Software System</span>
-          <h2>Try HerdView® Free For <span class="hl-underline hl-underline--amber">14 Days</span></h2>
-          <p>
-            Start immediately with mobile and web software on your existing devices, or add battery-free UHF RFID tags and readers when you are ready.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <article class="di-card">
-            <div class="di-media">
-              <img
-                src={ipadDashboard.src}
-                alt="HerdView software web dashboard and animal analytics"
-                width={ipadDashboard.width}
-                height={ipadDashboard.height}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="di-foot">
-              <div class="di-brand">
-                <span class="di-ico di-ico--teal" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="14" rx="2" />
-                    <line x1="8" y1="21" x2="16" y2="21" />
-                    <line x1="12" y1="18" x2="12" y2="21" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>HerdView® Software</h3>
-                  <span>iOS · Android · Web · Offline Sync</span>
-                </div>
-              </div>
-              <div class="di-btns">
-                <a href={EXTERNAL_URLS.freeTrialSignup} target="_blank" rel="noopener noreferrer" class="btn btn-green btn--sm">
-                  Start Free Trial →
-                </a>
-                <a href="/products/cattle-management-software/" class="btn btn-ghost-light btn--sm">
-                  Features
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="di-card">
-            <div class="di-media di-media--hardware">
-              <img
-                src={hsrBundleImg.src}
-                alt={hsrBundleImg.alt}
-                width={hsrBundleImg.width}
-                height={hsrBundleImg.height}
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                src={pairedTagsImg.src}
-                alt={pairedTagsImg.alt}
-                width={pairedTagsImg.width}
-                height={pairedTagsImg.height}
-                class="di-sub-tag"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="di-foot">
-              <div class="di-brand">
-                <span class="di-ico di-ico--amber" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                    <circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>UHF Tags &amp; Smart Readers</h3>
-                  <span>Passive UHF · Solar HSR® · HHR™ Handheld</span>
-                </div>
-              </div>
-              <div class="di-btns">
-                <a href={EXTERNAL_URLS.shop} target="_blank" rel="noopener noreferrer" class="btn btn-green btn--sm">
-                  Shop Store ↗
-                </a>
-                <a href="/products/" class="btn btn-ghost-light btn--sm">
-                  All Hardware
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: Interactive Pill-Tab Platform Explorer (Cattlytics desk-5 pattern) -->
-  <section class="section section-white" id="how-it-works" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
-    <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge">Core Capabilities</span>
-        <h2>Record All Your Cattle Work <span class="hl-underline">In One Ecosystem</span></h2>
-        <p class="lead" style="margin: 12px auto 0;">
-          Explore every software module and hardware tool in the HerdX® platform without switching vendors.
+      <div class="hx-sec-head">
+        <span class="eyebrow eyebrow--green">Hardware &amp; Software Suite</span>
+        <h2>Inspect every component in the HerdX® system.</h2>
+        <p class="lead">
+          Start with HerdView® on your phone and scale into RFID ear tags, handheld readers, or solar HSR® stations as your operation demands.
         </p>
       </div>
 
-      <div class="pill-tabs-wrap">
-        <div class="pill-tab-track" role="tablist" aria-label="HerdX platform components">
+      <div class="hx-explorer">
+        <div class="hx-tab-rail" role="tablist" aria-label="HerdX platform components">
           {showcaseTabs.map((tab, idx) => (
             <button
               type="button"
               role="tab"
-              class={`pill-tab-btn ${idx === 0 ? 'is-active' : ''}`}
+              class={`hx-tab-btn ${idx === 0 ? 'is-active' : ''}`}
               id={`tab-btn-${tab.id}`}
               aria-selected={idx === 0 ? 'true' : 'false'}
               aria-controls={`tab-panel-${tab.id}`}
               tabindex={idx === 0 ? 0 : -1}
               data-tab={tab.id}
             >
-              {tab.label}
+              <span class="htb-label">{tab.label}</span>
+              <span class="htb-meta">{tab.meta}</span>
             </button>
           ))}
         </div>
-      </div>
 
-      {showcaseTabs.map((tab, idx) => {
-        const tImg = getAsset(tab.image, tab.title);
-        return (
-          <div
-            role="tabpanel"
-            id={`tab-panel-${tab.id}`}
-            aria-labelledby={`tab-btn-${tab.id}`}
-            class="pill-tab-panel"
-            hidden={idx !== 0}
-          >
-            <div class="ptp-grid">
-              <div class="ptp-copy">
-                <span class="pill-badge pill-badge--green">{tab.badge}</span>
-                <h3>{tab.title}</h3>
-                <p class="ptp-summary">{tab.summary}</p>
-                <ul class="check-grid ptp-checks">
-                  {tab.bullets.map((b) => (
-                    <li>{b}</li>
-                  ))}
-                </ul>
-                <div class="ptp-actions">
-                  <a href={tab.href} class="btn-pill-cta">
-                                <span class="cta-badge" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </span>
-                    <span>Explore {tab.label}</span>
-                  </a>
-                  {tab.shopHref ? (
-                    <a href={tab.shopHref} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
-                      {tab.shopLabel}
-                    </a>
-                  ) : (
-                    <a href="/free-trial/" class="btn btn-ghost-dark">Start Free Trial →</a>
-                  )}
+        <div class="hx-tab-stage">
+          {showcaseTabs.map((tab, idx) => {
+            const tImg = getAsset(tab.image, tab.title);
+            return (
+              <div
+                role="tabpanel"
+                id={`tab-panel-${tab.id}`}
+                aria-labelledby={`tab-btn-${tab.id}`}
+                class="hx-tab-panel"
+                hidden={idx !== 0}
+              >
+                <div class="htp-layout">
+                  <div class="htp-copy">
+                    <span class="tag-pill">{tab.meta}</span>
+                    <h3>{tab.title}</h3>
+                    <p class="htp-summary">{tab.summary}</p>
+                    <ul class="check-grid htp-checks">
+                      {tab.bullets.map((b) => (
+                        <li>{b}</li>
+                      ))}
+                    </ul>
+                    <div class="htp-actions">
+                      <a href={tab.href} class="btn btn-teal">Explore {tab.label} →</a>
+                      {tab.shopHref ? (
+                        <a href={tab.shopHref} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+                          {tab.shopLabel}
+                        </a>
+                      ) : (
+                        <a href="/free-trial/" class="btn btn-ghost-dark">Start Free Trial →</a>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="htp-media">
+                    <img
+                      src={tImg.src}
+                      alt={tImg.alt}
+                      width={tImg.width}
+                      height={tImg.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </div>
               </div>
-
-              <div class="ptp-stage">
-                <img
-                  src={tImg.src}
-                  alt={tImg.alt}
-                  width={tImg.width}
-                  height={tImg.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-          </div>
-        );
-      })}
+            );
+          })}
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SECTION 6: Dual Visual Spotlight (Chute Video + 24/7 Area Monitoring) & Ecosystem Architecture -->
-  <section class="section">
+  <!-- SECTION 4: Cattle Sectors & Area Monitoring Solutions Directory -->
+  <section class="section section-white">
     <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge pill-badge--terra">Built for Chute &amp; Pasture</span>
-        <h2>From Automated <span class="hl-underline hl-underline--amber">Chute Speed</span> to 24/7 Water Alerts</h2>
+      <div class="hx-sec-head">
+        <span class="eyebrow">Solutions by Operation</span>
+        <h2>Built for cow-calf pastures, stockers, feedlots, and dairy calf growers.</h2>
       </div>
 
-      <div class="grid-2 dual-spot">
-        <article class="spot-card">
-          <div class="spot-media">
-            <video
-              controls
-              playsinline
-              muted
-              preload="none"
-              poster={chutePhoto.src}
-              width="800"
-              height="450"
-            >
-              <source src="/videos/chute-scan.mp4" type="video/mp4" />
-              Your browser does not support embedded video playback.
-            </video>
-          </div>
-          <div class="spot-body">
-            <span class="pill-badge">Field Demo Video</span>
-            <h3>Process Cattle at Chute Speed Without Paperwork</h3>
-            <p>
-              Pair passive UHF tags with handheld or alley Smart Readers so every headcount, weight, and chute treatment lands straight inside HerdView®—even in zero-signal pastures.
-            </p>
-            <a href="/products/smart-reader/" class="spot-link">Inspect Smart Reader (HSR®) →</a>
-          </div>
-        </article>
-
-        <article class="spot-card">
-          <div class="spot-media spot-photo-rel">
-            <img
-              src={troughPhoto.src}
-              alt={troughPhoto.alt}
-              width={troughPhoto.width}
-              height={troughPhoto.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="spot-float-alert">
-              <span class="sfa-pill">HSR® Water Monitor</span>
-              <strong>Automated Absence &amp; Behavior Alerts</strong>
+      <div class="grid-2 hx-sector-grid">
+        {solutionCards.map((sol) => (
+          <article class="hx-sector-card">
+            <div class="hsct-media">
+              <img
+                src={sol.asset.src}
+                alt={sol.imageAlt}
+                width={sol.asset.width}
+                height={sol.asset.height}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-          </div>
-          <div class="spot-body">
-            <span class="pill-badge pill-badge--green">Area Monitoring</span>
-            <h3>Know When Herd Drinking Habits Change Automatically</h3>
-            <p>
-              Mount an autonomous HSR® unit above any water trough or feed bunk in 20–30 minutes. Spot cattle staying away from water early via HerdView® mobile and web insights.
-            </p>
-            <a href="/products/area-monitoring/" class="spot-link">Explore 24/7 Area Monitoring →</a>
-          </div>
-        </article>
+            <div class="hsct-body">
+              <span class="eyebrow" style="margin-bottom: 8px;">{sol.shortTitle}</span>
+              <h3>{sol.heroHeadline}</h3>
+              <p>{sol.capabilities[0]?.detail}</p>
+              <a href={sol.href} class="hsct-link">Explore {sol.shortTitle} Solutions →</a>
+            </div>
+          </article>
+        ))}
       </div>
 
-      <div style="margin-top: 36px;">
+      <!-- Featured Horizontal Area Monitoring Solution Card -->
+      <article class="hx-am-banner">
+        <div class="hab-media">
+          <img
+            src={troughPhoto.src}
+            alt={troughPhoto.alt}
+            width={troughPhoto.width}
+            height={troughPhoto.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="hab-copy">
+          <span class="eyebrow eyebrow--green">Connected Solution · Area Monitoring</span>
+          <h3>24/7 Water &amp; Feed Attendance Alerts</h3>
+          <p>
+            Mount a solar HSR® Smart Reader over any water trough or feed bunk in 20–30 minutes to detect cattle staying off water automatically—giving crews earlier visual inspection cues in HerdView®.
+          </p>
+          <a href="/solutions/area-monitoring/" class="btn btn-teal">Explore Area Monitoring Solution →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Dark Field Proof Showcase (Chute Video + Ecosystem Flow) -->
+  <section class="section section-dark">
+    <div class="wrap">
+      <div class="hx-sec-head hx-sec-head--light">
+        <span class="eyebrow eyebrow--light">In-Field Performance</span>
+        <h2>Tested at working chutes, remote water points, and feed alleys.</h2>
+      </div>
+
+      <div class="hx-video-proof">
+        <div class="hvp-player">
+          <video
+            controls
+            playsinline
+            muted
+            preload="none"
+            poster={chutePhoto.src}
+            width="800"
+            height="450"
+          >
+            <source src="/videos/chute-scan.mp4" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+        <div class="hvp-copy">
+          <h3>Chute Processing Without Paper Slowdowns</h3>
+          <p>
+            HerdX® passive UHF tags read cleanly past mud, squeeze chutes, and crowded alleys so weight logs, treatments, and transfers sync straight into HerdView® without manual double entry.
+          </p>
+          <div class="hvp-links">
+            <a href="/products/smart-reader/" class="btn btn-green">Inspect Smart Reader (HSR®) →</a>
+            <a href="/products/handheld-reader/" class="btn btn-ghost-light">Compare Handheld Readers</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
         <EcosystemDiagram />
       </div>
     </div>
   </section>
 
-  <!-- SECTION 7: SaaS Comparison Table + 3-Step Getting Started Cards (Cattlytics desk-9 pattern) -->
-  <section class="section section-white" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <!-- SECTION 6: Verified Producer Feedback & Centered FAQs -->
+  <section class="section section-sand">
     <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge">Why Switch to HerdX®</span>
-        <h2>Still On Paper Notebooks Or <span class="hl-underline hl-underline--green">Disconnected Spreadsheets?</span></h2>
+      <div class="hx-sec-head">
+        <span class="eyebrow eyebrow--amber">Customer Perspectives</span>
+        <h2>What cattle operators say after deploying HerdX®.</h2>
       </div>
 
-      <div class="cmp-table-wrap">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th scope="col">What Changes</th>
-              <th scope="col">Notebooks &amp; Spreadsheets</th>
-              <th scope="col">Legacy Software</th>
-              <th scope="col" class="cmp-herdx-th">HerdX® Platform</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparisonRows.map((r) => (
-              <tr>
-                <th scope="row">{r.area}</th>
-                <td class="cmp-muted">{r.paper}</td>
-                <td class="cmp-muted">{r.legacy}</td>
-                <td class="cmp-herdx-td">✓ {r.herdx}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="steps-sub">Getting started takes three clear steps</h3>
-      <div class="grid-3">
-        <div class="step-saas-card">
-          <span class="ssc-num">1</span>
-          <h4>Start Your 14-Day Free Trial</h4>
-          <p>Create your HerdView® account online in minutes with no payment card required during your trial.</p>
-        </div>
-        <div class="step-saas-card">
-          <span class="ssc-num">2</span>
-          <h4>Apply Tags or Scan QR Today</h4>
-          <p>Start immediately with phone QR scanning or pair UHF tags with a Handheld Reader or solar HSR® unit.</p>
-        </div>
-        <div class="step-saas-card">
-          <span class="ssc-num">3</span>
-          <h4>Sync Crew, Health &amp; Monitoring</h4>
-          <p>Invite unlimited team logins across iOS, Android, and Web—working offline in pastures and syncing automatically.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 8: Producer Quotes + Minimalist Centered FAQs -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge pill-badge--amber">Producer Feedback</span>
-        <h2>Built With Real Working <span class="hl-underline hl-underline--amber">Cattle Operations</span></h2>
-      </div>
-
-      <div class="grid-2 quote-grid">
+      <div class="grid-2 hx-quote-grid">
         {TESTIMONIALS.map((t) => (
-          <blockquote class="saas-quote">
-            <span class="sq-mark" aria-hidden="true">“</span>
-            <p class="sq-text">{t.quote}</p>
+          <blockquote class="hx-quote-card">
+            <p class="hqc-text">“{t.quote}”</p>
             <footer>
               <strong>{t.author}</strong>
               <span>{t.role}</span>
@@ -785,15 +528,15 @@ const comparisonRows = [
         ))}
       </div>
 
-      <div class="faq-center-wrap">
-        <div class="section-intro-center" style="margin-bottom: 28px;">
-          <span class="pill-badge">Frequently Asked Questions</span>
-          <h2>Straight Answers Before You Start</h2>
+      <div class="hx-faq-wrap">
+        <div class="hx-sec-head" style="margin-bottom: 24px;">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2>Common questions before starting your trial.</h2>
         </div>
 
         <FaqAccordion items={homeFaqs} openFirst={true} />
 
-        <div style="margin-top: 26px; text-align: center;">
+        <div style="margin-top: 24px;">
           <a href="/faqs/" class="btn btn-ghost-dark">Read All Frequently Asked Questions →</a>
         </div>
       </div>
@@ -803,9 +546,8 @@ const comparisonRows = [
 
 <script is:inline>
   (() => {
-    // Interactive 5-tab platform switcher with WAI-ARIA keyboard navigation
-    const tabBtns = [...document.querySelectorAll('.pill-tab-btn')];
-    const panels = [...document.querySelectorAll('.pill-tab-panel')];
+    const tabBtns = [...document.querySelectorAll('.hx-tab-btn')];
+    const panels = [...document.querySelectorAll('.hx-tab-panel')];
     const activateTab = (btn, shouldFocus = false) => {
       const target = btn.getAttribute('data-tab');
       tabBtns.forEach((b) => {
@@ -824,8 +566,8 @@ const comparisonRows = [
       btn.addEventListener('click', () => activateTab(btn, false));
       btn.addEventListener('keydown', (e) => {
         let nextIdx = -1;
-        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
-        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % tabBtns.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
         else if (e.key === 'Home') nextIdx = 0;
         else if (e.key === 'End') nextIdx = tabBtns.length - 1;
         if (nextIdx >= 0) {
@@ -835,7 +577,6 @@ const comparisonRows = [
       });
     });
 
-    // Progressive desktop background hero video without hurting LCP/mobile bandwidth
     const heroVideo = document.getElementById('hero-ranch-video');
     if (heroVideo && window.matchMedia('(min-width: 1024px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const conn = navigator.connection;
@@ -863,21 +604,59 @@ const comparisonRows = [
 </script>
 
 <style>
-  /* SECTION 1: Hero */
-  .saas-hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 760px;
-    padding: calc(var(--header-h) + 2.8rem) 0 clamp(3.6rem, 6vw, 5.2rem);
-    background: var(--charcoal);
-    color: var(--white);
-    border-radius: 0 0 32px 32px;
+  /* Hero */
+  .hx-hero {
+    background: var(--cream);
+    padding: clamp(2.8rem, 5vw, 4.6rem) 0 clamp(2.8rem, 5vw, 4.2rem);
   }
 
-  .hero-media {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+  .hx-hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hx-hero-copy h1 {
+    color: var(--black);
+    font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+
+  .hx-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .hx-hero-note {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+
+  .hx-hero-note a {
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  .hx-hero-stage {
+    background: var(--charcoal);
+    border-radius: 16px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hx-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #121514;
   }
 
   .hero-poster-img,
@@ -887,915 +666,485 @@ const comparisonRows = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 42%;
   }
 
   .hero-video {
     opacity: 0;
-    transition: opacity 0.9s ease;
+    transition: opacity 0.8s ease;
   }
 
   .hero-video.is-ready {
     opacity: 1;
   }
 
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-      linear-gradient(100deg, rgba(11, 46, 43, 0.92) 0%, rgba(15, 58, 53, 0.74) 52%, rgba(19, 19, 19, 0.6) 100%);
-  }
-
-  .saas-hero-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1.06fr 0.94fr;
-    gap: clamp(2.2rem, 5vw, 4rem);
-    align-items: center;
-  }
-
-  .hero-copy h1 {
-    color: var(--white);
-    font-size: clamp(2.45rem, 4.9vw, 3.95rem);
-    line-height: 1.06;
-    margin-bottom: 20px;
-  }
-
-  .hero-sub {
-    color: rgba(255, 255, 255, 0.88);
-    font-size: clamp(1.04rem, 1.6vw, 1.18rem);
-    line-height: 1.6;
-    max-width: 52ch;
-    margin-bottom: 28px;
-  }
-
-  .hero-actions {
+  .hx-stage-caption {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 34px;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 8px 4px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #d0d8d5;
   }
 
-  .hero-kpis {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 36px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .hk-num {
-    font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--white);
-    line-height: 1.15;
-  }
-
-  .hk-lbl {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.78);
-    margin-top: 3px;
-  }
-
-  /* Hero Floating UI Composition */
-  .hero-ui-stack {
-    position: relative;
-    padding: 12px 12px 66px 0;
-  }
-
-  .hero-ui-frame {
+  /* Spec Bar */
+  .hx-spec-bar {
     background: var(--white);
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.55);
-  }
-
-  .huf-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 72px 10px 14px;
-    background: var(--cream-2);
+    border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
 
-  .huf-dots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .huf-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #c7c3ba;
-  }
-
-  .huf-url {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-soft);
-  }
-
-  .huf-screen {
-    width: 100%;
-    max-height: 310px;
-    object-fit: cover;
-    object-position: top center;
-  }
-
-  .floating-widget {
-    position: relative;
-    margin: -54px 0 0 auto;
-    width: min(350px, 88%);
-    background: var(--white);
-    border-radius: 18px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.45);
-    z-index: 3;
-  }
-
-  .fw-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .fw-tile {
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .fw-tile--teal { background: var(--tint-teal); }
-  .fw-tile--green { background: var(--tint-green); }
-  .fw-tile--amber { background: var(--tint-amber); }
-  .fw-tile--terra { background: var(--tint-terra); }
-
-  .fwt-k {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    color: var(--text-soft);
-  }
-
-  .fwt-v {
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--teal-ink);
-  }
-
-  .floating-pill-tag {
-    position: absolute;
-    left: 16px;
-    bottom: 22px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--white);
-    color: var(--teal-ink);
-    padding: 8px 14px;
-    border-radius: var(--r-pill);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.45);
-    z-index: 4;
-  }
-
-  .fpt-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-  }
-
-  .floating-x-mark {
-    position: absolute;
-    right: 0;
-    top: -10px;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: var(--green-deep);
-    border: 4px solid var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.45);
-    z-index: 4;
-  }
-
-  /* SECTION 2: What HerdX Enables */
-  .section-intro-center {
-    text-align: center;
-    max-width: 780px;
-    margin: 0 auto 42px;
-  }
-
-  .what-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-
-  .what-copy h2 {
-    margin-bottom: 18px;
-  }
-
-  .what-stage {
-    position: relative;
-    padding-bottom: 34px;
-  }
-
-  .ws-photo {
-    border-radius: 26px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-md);
-    aspect-ratio: 4 / 3;
-  }
-
-  .ws-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .ws-chips {
-    position: absolute;
-    top: 18px;
-    left: -14px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    z-index: 2;
-  }
-
-  .ws-chip {
-    background: var(--white);
-    color: var(--teal-ink);
-    border: 1px solid rgba(15, 79, 74, 0.14);
-    border-radius: var(--r-pill);
-    padding: 6px 14px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.25);
-  }
-
-  .ws-chip--teal {
-    background: var(--teal-ink);
-    color: var(--white);
-    border-color: var(--teal-ink);
-  }
-
-  .ws-phone-card {
-    position: absolute;
-    right: -12px;
-    bottom: 0;
-    width: 158px;
-    border-radius: 20px;
-    overflow: hidden;
-    background: var(--white);
-    border: 3px solid var(--white);
-    box-shadow: var(--shadow-lg);
-    z-index: 3;
-  }
-
-  .gain-block {
-    margin-top: clamp(3rem, 5vw, 4.5rem);
-  }
-
-  .gain-block h3 {
-    margin-bottom: 20px;
-    font-size: 1.45rem;
-  }
-
-  .gain-card {
-    background: var(--tint-green);
-    border: 1px solid rgba(106, 151, 89, 0.2);
-    border-radius: 20px;
-    padding: 24px 22px;
-  }
-
-  .gc-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    font-size: 1rem;
-    margin-bottom: 16px;
-  }
-
-  .gc-icon--teal { background: rgba(0, 184, 176, 0.16); color: var(--teal-ink); }
-  .gc-icon--green { background: rgba(106, 151, 89, 0.22); color: var(--green-deep); }
-  .gc-icon--amber { background: rgba(251, 173, 24, 0.24); color: var(--amber-deep); }
-  .gc-icon--terra { background: rgba(231, 93, 59, 0.18); color: var(--terra-deep); }
-
-  .gc-stat {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.8vw, 2.2rem);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--teal-ink);
-    line-height: 1.1;
-    margin-bottom: 8px;
-  }
-
-  .gc-desc {
-    font-size: 0.91rem;
-    color: var(--text-soft);
-    line-height: 1.48;
-  }
-
-  /* SECTION 3: Value Chain Vertical Cards */
-  .chain-grid {
+  .hx-spec-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
   }
 
-  .chain-card {
-    position: relative;
+  .hsb-item {
+    padding: 24px 20px;
+    border-right: 1px solid var(--line);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 390px;
-    border-radius: 22px;
-    overflow: hidden;
-    padding: 22px;
-    color: var(--white);
-    text-decoration: none;
-    box-shadow: var(--shadow-md);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    gap: 4px;
   }
 
-  .chain-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
+  .hsb-item:last-child {
+    border-right: none;
   }
 
-  .chain-card img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .chain-card:hover img {
-    transform: scale(1.04);
-  }
-
-  .cc-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(11, 38, 35, 0.72) 0%, rgba(11, 38, 35, 0.18) 50%, rgba(11, 38, 35, 0.86) 100%);
-    z-index: 1;
-  }
-
-  .cc-top,
-  .cc-bottom {
-    position: relative;
-    z-index: 2;
-  }
-
-  .cc-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .cc-title {
+  .hsb-num {
     font-family: var(--font-display);
-    font-size: 1.32rem;
+    font-size: clamp(1.45rem, 2.3vw, 1.85rem);
     font-weight: 700;
-    color: var(--white);
-  }
-
-  .cc-arrow {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.22);
-    backdrop-filter: blur(6px);
-    color: var(--white);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .chain-card:hover .cc-arrow {
-    background: var(--amber-brand);
+    font-variant-numeric: tabular-nums;
     color: var(--black);
-    transform: translateX(2px);
   }
 
-  .cc-bottom p {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.92);
-    line-height: 1.45;
+  .hsb-lbl {
+    font-size: 0.86rem;
+    color: var(--text-soft);
   }
 
-  /* SECTION 4: Dark Bento Island */
-  .dark-island {
-    background: linear-gradient(155deg, #0b332f 0%, #112220 100%);
-    color: var(--white);
-    border-radius: 32px;
-    padding: clamp(2.8rem, 5.5vw, 4.6rem) clamp(1.5rem, 4.5vw, 3.6rem);
-    box-shadow: var(--shadow-lg);
+  /* Sticky Walkthrough */
+  .hx-sticky-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
   }
 
-  .di-head {
-    max-width: 720px;
-    margin-bottom: 34px;
+  .hx-sticky-col {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
   }
 
-  .di-head h2 {
-    color: var(--white);
+  .hx-sticky-col h2 {
     margin-bottom: 14px;
   }
 
-  .di-head p {
-    color: #c8dcd8;
-    font-size: 1.05rem;
-  }
-
-  .di-card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .di-media {
+  .hx-composite {
     position: relative;
-    background: var(--cream);
-    height: 260px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
+    margin-top: 26px;
+    padding-bottom: 24px;
   }
 
-  .di-media img {
-    max-height: 100%;
-    width: auto;
-    object-fit: contain;
-    border-radius: 12px;
-  }
-
-  .di-media--hardware {
-    background: var(--white);
-    gap: 16px;
-  }
-
-  .di-sub-tag {
-    max-width: 140px;
-    max-height: 160px !important;
-  }
-
-  .di-foot {
-    padding: 20px 22px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .di-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .di-ico {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
-
-  .di-ico--teal { background: var(--teal-brand); color: var(--black); }
-  .di-ico--amber { background: var(--amber-brand); color: var(--black); }
-
-  .di-brand h3 {
-    color: var(--white);
-    font-size: 1.15rem;
-    margin-bottom: 2px;
-  }
-
-  .di-brand span {
-    font-size: 0.82rem;
-    color: #b7cbca;
-  }
-
-  .di-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  /* SECTION 5: Pill Tab Platform Showcase */
-  .pill-tabs-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 28px;
-  }
-
-  .pill-tab-track {
-    display: inline-flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px;
-    background: var(--cream);
-    border: 1px solid var(--line);
-    border-radius: var(--r-pill);
-  }
-
-  .pill-tab-btn {
-    padding: 10px 18px;
-    border-radius: var(--r-pill);
-    border: none;
-    background: transparent;
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .pill-tab-btn:hover {
-    color: var(--teal-ink);
-  }
-
-  .pill-tab-btn.is-active {
-    background: var(--teal-ink);
-    color: var(--white);
-  }
-
-  .pill-tab-panel {
-    background: rgba(106, 151, 89, 0.08);
-    border: 1px solid rgba(106, 151, 89, 0.2);
-    border-radius: 26px;
-    padding: clamp(1.8rem, 4vw, 3.2rem);
-  }
-
-  .ptp-grid {
-    display: grid;
-    grid-template-columns: 1.04fr 0.96fr;
-    gap: clamp(1.8rem, 4vw, 3.4rem);
-    align-items: center;
-  }
-
-  .ptp-copy h3 {
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    margin-bottom: 12px;
-  }
-
-  .ptp-summary {
-    color: var(--text-soft);
-    font-size: 1.02rem;
-    margin-bottom: 22px;
-  }
-
-  .ptp-checks {
-    margin-bottom: 26px;
-  }
-
-  .ptp-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .ptp-stage {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 320px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .ptp-stage img {
-    max-height: 310px;
-    width: auto;
-    object-fit: contain;
-    border-radius: 12px;
-  }
-
-  /* SECTION 6: Dual Visual Spotlight */
-  .dual-spot {
-    gap: 24px;
-  }
-
-  .spot-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .spot-media {
-    aspect-ratio: 16 / 10;
-    background: #0d1211;
-    overflow: hidden;
-  }
-
-  .spot-media video,
-  .spot-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .spot-photo-rel {
-    position: relative;
-  }
-
-  .spot-float-alert {
-    position: absolute;
-    left: 16px;
-    bottom: 16px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid var(--line);
+  .hc-tablet {
+    width: 90%;
     border-radius: 14px;
-    padding: 10px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    border: 1px solid var(--line);
     box-shadow: var(--shadow-md);
   }
 
-  .sfa-pill {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    color: var(--green-deep);
-    font-weight: 600;
+  .hc-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 142px;
+    border-radius: 16px;
+    border: 3px solid var(--white);
+    box-shadow: var(--shadow-lg);
   }
 
-  .spot-float-alert strong {
-    font-size: 0.88rem;
-    color: var(--teal-ink);
-  }
-
-  .spot-body {
-    padding: 26px 28px;
+  .hx-steps-col {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    gap: 18px;
   }
 
-  .spot-body h3 {
-    margin-bottom: 10px;
+  .hx-step-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--teal-brand);
+    border-radius: 14px;
+    padding: 26px 28px;
   }
 
-  .spot-body p {
+  .hx-step-card--amber { border-left-color: var(--amber-brand); }
+  .hx-step-card--green { border-left-color: var(--green); }
+  .hx-step-card--terra { border-left-color: var(--terra-brand); }
+
+  .hsc-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
     color: var(--text-soft);
-    flex: 1;
-    margin-bottom: 18px;
+    margin-bottom: 8px;
   }
 
-  .spot-link {
+  .hx-step-card h3 {
+    font-size: 1.32rem;
+    margin-bottom: 8px;
+  }
+
+  .hx-step-card p {
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
+
+  .hsc-link {
     font-weight: 600;
     color: var(--teal-deep);
     text-decoration: none;
   }
 
-  .spot-link:hover {
+  .hsc-link:hover {
     text-decoration: underline;
   }
 
-  /* SECTION 7: Comparison Table + 3 Steps */
-  .cmp-table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background: var(--white);
-    box-shadow: var(--shadow-md);
+  /* Sidebar Explorer */
+  .hx-sec-head {
+    max-width: 760px;
+    margin-bottom: 34px;
   }
 
-  .cmp-table {
-    width: 100%;
-    min-width: 680px;
-    border-collapse: collapse;
-    text-align: left;
+  .hx-sec-head h2 {
+    margin-bottom: 12px;
   }
 
-  .cmp-table th,
-  .cmp-table td {
-    padding: 18px 22px;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.95rem;
-  }
-
-  .cmp-table thead th {
-    background: var(--charcoal);
+  .hx-sec-head--light h2 {
     color: var(--white);
+  }
+
+  .hx-explorer {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .hx-tab-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hx-tab-btn {
+    text-align: left;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .hx-tab-btn:hover {
+    border-color: var(--black);
+  }
+
+  .hx-tab-btn.is-active {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+
+  .htb-label {
     font-family: var(--font-display);
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     font-weight: 600;
+    color: var(--black);
   }
 
-  .cmp-herdx-th {
-    background: var(--green-deep) !important;
-    color: var(--white) !important;
+  .hx-tab-btn.is-active .htb-label {
+    color: var(--white);
   }
 
-  .cmp-table tbody th {
-    color: var(--teal-ink);
-    font-weight: 700;
-  }
-
-  .cmp-muted {
+  .htb-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
     color: var(--text-soft);
   }
 
-  .cmp-herdx-td {
-    background: rgba(106, 151, 89, 0.1);
-    color: var(--teal-ink);
-    font-weight: 700;
+  .hx-tab-btn.is-active .htb-meta {
+    color: var(--amber-bright);
   }
 
-  .cmp-table tbody tr:last-child th,
-  .cmp-table tbody tr:last-child td {
-    border-bottom: none;
+  .hx-tab-stage {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(1.6rem, 3.5vw, 2.6rem);
+    box-shadow: var(--shadow-sm);
   }
 
-  .steps-sub {
-    text-align: center;
-    margin: 44px 0 24px;
-    font-size: 1.55rem;
+  .htp-layout {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: 28px;
+    align-items: center;
   }
 
-  .step-saas-card {
+  .htp-copy h3 {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    margin: 12px 0;
+  }
+
+  .htp-summary {
+    color: var(--text-soft);
+    margin-bottom: 18px;
+  }
+
+  .htp-checks {
+    margin-bottom: 24px;
+  }
+
+  .htp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .htp-media {
     background: var(--cream);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 26px 24px;
-  }
-
-  .ssc-num {
-    display: inline-flex;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--amber-brand);
-    color: var(--black);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    margin-bottom: 14px;
+    min-height: 290px;
   }
 
-  .step-saas-card h4 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    margin-bottom: 8px;
+  .htp-media img {
+    max-height: 280px;
+    width: auto;
+    object-fit: contain;
   }
 
-  .step-saas-card p {
-    font-size: 0.94rem;
-    color: var(--text-soft);
+  /* Sector Grid + Area Monitoring Feature */
+  .hx-sector-grid {
+    gap: 22px;
   }
 
-  /* SECTION 8: Quotes + Centered FAQs */
-  .quote-grid {
-    margin-bottom: clamp(3.5rem, 6vw, 5rem);
-  }
-
-  .saas-quote {
-    background: var(--white);
+  .hx-sector-card {
+    background: var(--cream);
     border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 30px;
-    box-shadow: var(--shadow-sm);
+    border-radius: 14px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
   }
 
-  .sq-mark {
-    font-family: var(--font-display);
-    font-size: 3rem;
-    line-height: 0.8;
-    color: var(--amber-brand);
-    margin-bottom: 12px;
+  .hsct-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
   }
 
-  .sq-text {
-    font-size: 1.06rem;
-    line-height: 1.65;
-    color: var(--text);
+  .hsct-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hsct-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
     flex: 1;
+  }
+
+  .hsct-body h3 {
+    margin-bottom: 8px;
+  }
+
+  .hsct-body p {
+    color: var(--text-soft);
+    flex: 1;
+    margin-bottom: 16px;
+  }
+
+  .hsct-link {
+    font-weight: 600;
+    color: var(--teal-deep);
+    text-decoration: none;
+  }
+
+  .hsct-link:hover {
+    text-decoration: underline;
+  }
+
+  .hx-am-banner {
+    margin-top: 24px;
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+  }
+
+  .hab-media {
+    height: 100%;
+    min-height: 260px;
+  }
+
+  .hab-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hab-copy {
+    padding: clamp(1.6rem, 3.5vw, 2.8rem);
+  }
+
+  .hab-copy h3 {
+    margin-bottom: 10px;
+  }
+
+  .hab-copy p {
+    color: var(--text-soft);
     margin-bottom: 20px;
   }
 
-  .saas-quote footer {
+  /* Video Proof */
+  .hx-video-proof {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(1.8rem, 4vw, 3.2rem);
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+  }
+
+  .hvp-player {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .hvp-player video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hvp-copy h3 {
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .hvp-copy p {
+    color: #c8d2cf;
+    margin-bottom: 20px;
+  }
+
+  .hvp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Quotes & FAQs */
+  .hx-quote-grid {
+    margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .hx-quote-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber-brand);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hqc-text {
+    font-size: 1.04rem;
+    line-height: 1.65;
+    color: var(--text);
+    flex: 1;
+    margin-bottom: 18px;
+  }
+
+  .hx-quote-card footer {
     display: flex;
     flex-direction: column;
     gap: 2px;
     border-top: 1px solid var(--line);
-    padding-top: 14px;
+    padding-top: 12px;
   }
 
-  .saas-quote footer strong {
-    color: var(--teal-ink);
+  .hx-quote-card strong {
+    color: var(--black);
   }
 
-  .saas-quote footer span {
+  .hx-quote-card span {
     font-size: 0.84rem;
     color: var(--text-soft);
   }
 
-  .faq-center-wrap {
+  .hx-faq-wrap {
     max-width: 860px;
-    margin: 0 auto;
   }
 
-  /* Responsive */
   @media (max-width: 1024px) {
-    .saas-hero-grid,
-    .what-grid,
-    .ptp-grid {
+    .hx-hero-grid,
+    .hx-sticky-grid,
+    .hx-explorer,
+    .htp-layout,
+    .hx-am-banner,
+    .hx-video-proof {
       grid-template-columns: 1fr;
     }
 
-    .chain-grid {
+    .hx-sticky-col {
+      position: static;
+    }
+
+    .hx-spec-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .ws-chips {
-      left: 12px;
+    .hsb-item {
+      border-bottom: 1px solid var(--line);
     }
 
-    .ws-phone-card {
-      right: 12px;
-      width: 132px;
+    .hx-tab-rail {
+      flex-direction: row;
+      flex-wrap: wrap;
     }
   }
 
-  @media (max-width: 640px) {
-    .saas-hero {
-      border-radius: 0 0 24px 24px;
-    }
-
-    .chain-grid {
+  @media (max-width: 600px) {
+    .hx-spec-grid {
       grid-template-columns: 1fr;
     }
 
-    .chain-card {
-      min-height: 290px;
+    .hsb-item {
+      border-right: none;
     }
 
-    .dark-island {
-      border-radius: 24px;
-    }
-
-    .pill-tab-track {
-      border-radius: 18px;
-    }
-
-    .hero-ui-stack {
-      padding: 8px 8px 54px 0;
+    .hc-phone {
+      width: 112px;
     }
   }
 </style>

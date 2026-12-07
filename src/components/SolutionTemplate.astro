@@ -93,11 +93,11 @@ const sideImg = getAsset(secondaryImage, secondaryAlt);
     </div>
   )}
 
-  <!-- Operational Pain Points Split Bento -->
+  <!-- Operational Pain Points Split -->
   <section class="section">
     <div class="wrap split-grid">
       <div>
-        <span class="pill-badge pill-badge--terra">Operational Context</span>
+        <span class="eyebrow eyebrow--terra">Operational Context</span>
         <h2>Where record gaps cost {solution.shortTitle.toLowerCase()} teams time and margin.</h2>
         <ul class="check-grid sol-pain-grid">
           {solution.painPoints.map((pt) => (
@@ -106,31 +106,25 @@ const sideImg = getAsset(secondaryImage, secondaryAlt);
         </ul>
       </div>
 
-      <div class="sol-bento-media">
-        <div class="photo-contain sol-side-frame">
-          <img
-            src={sideImg.src}
-            alt={secondaryAlt}
-            width={sideImg.width}
-            height={sideImg.height}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="sol-media-chip">
-          <span class="hsc-tag">{solution.shortTitle} Ready</span>
-          <span>Connected Chute, Pasture &amp; Web Records</span>
-        </div>
+      <div class="photo-contain sol-side-frame">
+        <img
+          src={sideImg.src}
+          alt={secondaryAlt}
+          width={sideImg.width}
+          height={sideImg.height}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
   </section>
 
-  <!-- 2x2 Hairline Capabilities Matrix (Cattlytics Enterprise/Solutions grid pattern) -->
+  <!-- 2x2 Hairline Capabilities Matrix -->
   <section class="section section-white" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
     <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge">Verified Platform Capabilities</span>
-        <h2>Built for every workflow in <span class="hl-underline">{solution.title.toLowerCase()}.</span></h2>
+      <div class="section-intro">
+        <span class="eyebrow">Verified Platform Capabilities</span>
+        <h2>Built for every workflow in {solution.title.toLowerCase()}.</h2>
       </div>
 
       <div class="cap-matrix">
@@ -148,8 +142,8 @@ const sideImg = getAsset(secondaryImage, secondaryAlt);
   <!-- Step-by-Step Operational Workflow -->
   <section class="section">
     <div class="wrap">
-      <div class="section-intro-center">
-        <span class="pill-badge pill-badge--green">Operational Workflow</span>
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--green">Operational Workflow</span>
         <h2>Four steps from arrival to closeout.</h2>
       </div>
 
@@ -165,24 +159,22 @@ const sideImg = getAsset(secondaryImage, secondaryAlt);
     </div>
   </section>
 
-  <!-- Recommended Hardware & Software Dark Bento -->
-  <section class="section-dark-pad">
+  <!-- Recommended Hardware & Software -->
+  <section class="section section-dark">
     <div class="wrap">
-      <div class="rec-island">
-        <div class="rec-island-head">
-          <span class="pill-badge pill-badge--dark">Hardware &amp; Software Pairing</span>
-          <h2>Build the exact {solution.shortTitle.toLowerCase()} kit your crew needs.</h2>
-        </div>
+      <div class="section-intro">
+        <span class="eyebrow eyebrow--light">Hardware &amp; Software Pairing</span>
+        <h2>Build the exact {solution.shortTitle.toLowerCase()} kit your crew needs.</h2>
+      </div>
 
-        <div class="grid-3">
-          {solution.recommendedProducts.map((rec) => (
-            <div class="rec-dark-card">
-              <h3>{rec.name}</h3>
-              <p>{rec.reason}</p>
-              <a href={rec.href} class="rec-dark-link">Explore product →</a>
-            </div>
-          ))}
-        </div>
+      <div class="grid-3">
+        {solution.recommendedProducts.map((rec) => (
+          <div class="rec-dark-card">
+            <h3>{rec.name}</h3>
+            <p>{rec.reason}</p>
+            <a href={rec.href} class="rec-dark-link">Explore product →</a>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -190,10 +182,8 @@ const sideImg = getAsset(secondaryImage, secondaryAlt);
   <!-- Solution FAQs -->
   <section class="section">
     <div class="wrap" style="max-width: 880px;">
-      <div class="section-intro-center">
-        <span class="pill-badge">{solution.shortTitle} FAQs</span>
-        <h2>Common questions from {solution.shortTitle.toLowerCase()} producers.</h2>
-      </div>
+      <span class="eyebrow">{solution.shortTitle} FAQs</span>
+      <h2 style="margin-bottom: 24px;">Common questions from {solution.shortTitle.toLowerCase()} producers.</h2>
       <FaqAccordion
         items={solution.faqs.map((f, idx) => ({
           id: `${solution.slug}-faq-${idx}`,

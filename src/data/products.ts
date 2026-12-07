@@ -116,7 +116,7 @@ export const PRODUCTS_CATALOG: ProductSummary[] = [
   },
   {
     slug: 'area-monitoring',
-    href: '/products/area-monitoring/',
+    href: '/solutions/area-monitoring/',
     name: 'Intelligent Area Monitoring',
     category: 'Connected Solutions',
     tagline: 'Automated 24/7 water and feed attendance alerts synced to your pocket.',

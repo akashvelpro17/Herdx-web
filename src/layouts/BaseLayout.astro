@@ -79,11 +79,9 @@ const {
     <script is:inline>
       (() => {
         const header = document.getElementById('site-header');
-        const pill = header ? header.querySelector('.nav-pill') : null;
         const updateHeader = () => {
           if (!header) return;
-          const h = pill ? pill.offsetHeight + 24 : header.offsetHeight;
-          document.documentElement.style.setProperty('--header-h', `${h}px`);
+          document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
           header.classList.toggle('is-scrolled', window.scrollY > 24);
         };
         updateHeader();
